@@ -1,0 +1,85 @@
+% =========================================================================
+% RGH v4 Architecture in TikZ (IEEE / ACM Research Paper Style)
+% Compile with pdflatex / xelatex
+% =========================================================================
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    node distance=0.8cm and 0.6cm,
+    font=\small\sffamily,
+    block/.style={rectangle, draw=black!70, fill=gray!5, rounded corners=3pt, line width=0.8pt, align=center, inner sep=5pt},
+    anchorblock/.style={rectangle, draw=amber!80!black, fill=amber!10, rounded corners=3pt, line width=0.9pt, align=center, inner sep=5pt},
+    resblock/.style={rectangle, draw=blue!70!black, fill=blue!8, rounded corners=3pt, line width=0.9pt, align=center, inner sep=5pt},
+    gateblock/.style={rectangle, draw=red!70!black, fill=red!8, rounded corners=3pt, line width=0.9pt, align=center, inner sep=5pt},
+    op/.style={circle, draw=black!80, fill=white, line width=1pt, inner sep=2.5pt, font=\bfseries\normalsize}
+]
+
+    % Stage 1: Retrieval
+    \node[block, fill=blue!5] (als) {ALS CF\\ \scriptsize Top-60};
+    \node[block, fill=blue!5, right=0.3cm of als] (gcn) {LightGCN\\ \scriptsize Top-60};
+    \node[block, fill=teal!10, draw=teal!70!black, right=0.3cm of gcn] (txt) {SBERT\\ \scriptsize Top-60};
+    \node[block, fill=amber!10, draw=amber!70!black, right=0.3cm of txt] (pop) {Popularity\\ \scriptsize Top-15};
+
+    \node[block, fill=purple!5, draw=purple!70!black, right=0.8cm of $(gcn.east)!0.5!(txt.east)$] (union) {
+        \textbf{Candidate Union} $\mathcal{U}$\\
+        \scriptsize $|\mathcal{U}| \approx 140 - 220$
+    };
+
+    \draw[->, line width=0.8pt] (als.east) -- (union.west);
+    \draw[->, line width=0.8pt] (gcn.east) -- (union.west);
+    \draw[->, line width=0.8pt] (txt.east) -- (union.west);
+    \draw[->, line width=0.8pt] (pop.east) -- (union.west);
+
+    % Input vector h(u, i)
+    \node[block, fill=gray!10, right=0.8cm of union] (hvec) {
+        \textbf{Pairwise Feature Vector} $\mathbf{h}(u, i) \in \mathbb{R}^6$\\
+        \scriptsize $[z_{\text{ALS}}, z_{\text{BPR}}, z_{\text{GCN}}, z_{\text{txt}}, (z_{\text{ALS}} - z_{\text{GCN}}), (z_{\text{ALS}} \cdot z_{\text{txt}})]^T$
+    };
+    \draw[->, line width=1pt] (union.east) -- node[above, font=\scriptsize] {Norm $z_k$} (hvec.west);
+
+    % Stage 2: Three Branches
+    \node[anchorblock, above right=0.6cm and 1.2cm of hvec, minimum width=6cm] (anchor) {
+        \textbf{1. Linear CF Anchor} (Safety Baseline)\\
+        $s_{\text{anchor}} = a_{\text{cf}} z_{\text{cf}} + a_{\text{gcn}} z_{\text{gcn}} + a_{\text{txt}} z_{\text{txt}}$\\
+        \scriptsize Learned: $a_{\text{cf}} = 0.735, a_{\text{gcn}} = 0.499, a_{\text{txt}} = 0.299$
+    };
+
+    \node[resblock, right=1.2cm of hvec, minimum width=6cm] (res) {
+        \textbf{2. Non-linear Residual Network} $\Delta$\\
+        $\Delta(u, i) = \text{MLP}(\text{DCN}_2(\mathbf{h})) \in \mathbb{R}^1$\\
+        \scriptsize DCN 2 layers ($6 \to 6$) + MLP: $6 \to 64 \to 32 \to 1$
+    };
+
+    \node[gateblock, below right=0.6cm and 1.2cm of hvec, minimum width=6cm] (gate) {
+        \textbf{3. Adaptive Per-Pair Gate} $g(u, i)$\\
+        $g(u, i) = \sigma(\mathbf{w}_g^T \text{ReLU}(\mathbf{W}_1 \mathbf{h} + \mathbf{b}_1) + b_g)$\\
+        \scriptsize Initialized $b_g = -2.50 \implies g \approx 0.08$ at start
+    };
+
+    \draw[->, line width=0.9pt, draw=amber!80!black] (hvec.east) |- (anchor.west);
+    \draw[->, line width=0.9pt, draw=blue!80!black] (hvec.east) -- (res.west);
+    \draw[->, line width=0.9pt, draw=red!80!black] (hvec.east) |- (gate.west);
+
+    % Gate Multiplier
+    \node[op, right=0.8cm of $(res.east)!0.5!(gate.east)$] (mult) {$\otimes$};
+    \draw[->, line width=0.9pt, draw=blue!80!black] (res.east) -| (mult.north);
+    \draw[->, line width=0.9pt, draw=red!80!black] (gate.east) -| (mult.south);
+
+    % Anchor + Residual
+    \node[op, right=1.2cm of anchor] (add) {$\oplus$};
+    \draw[->, line width=1pt, draw=amber!80!black] (anchor.east) -- (add.west);
+    \draw[->, line width=1pt] (mult.east) -| node[right, font=\scriptsize\bfseries] {$g \cdot \Delta$} (add.south);
+
+    % Output
+    \node[block, fill=teal!15, draw=teal!80!black, right=0.8cm of add, font=\bfseries] (score) {
+        $\hat{s}(u, i) = s_{\text{anchor}} + g \cdot \Delta$\\
+        \scriptsize HR@10: 0.7983 (+5.68 pts)
+    };
+    \draw[->, line width=1.2pt] (add.east) -- (score.west);
+
+\end{tikzpicture}
+\caption{Architecture of the proposed \textbf{CF-Anchored Residual Gated Hybrid (RGH v4)}. The linear anchor protects against collaborative filtering degradation, while the adaptive gate $g(u,i)$ with negative initialization guarantees safe integration of non-linear residual signals.}
+\label{fig:rgh_v4}
+\end{figure*}
