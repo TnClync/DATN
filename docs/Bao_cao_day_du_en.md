@@ -107,7 +107,7 @@ Recommender Systems (RS) are a core component of e-commerce, where product catal
 ## 1.3 Main contributions of the thesis
 
 - **RGH (CF-Anchored Residual Gated Hybrid)**: a CF-anchored + gated residual + DCN-V2 + listwise loss architecture; v4 (after fixing the CF ↔ graph space mapping) achieves HR@10 = **0.7983**, NDCG@10 = 0.6374 on holdout N=7500 — **+5.68 points** over LightGCN (0.7415) and **+0.3196** over ALS measured on the same benchmark (0.4787, 62.29% user coverage).
-- **Late Fusion V3** (`score = w_als·z_als + w_bpr·z_bpr + w_txt·z_txt`, simplex tune 0.05 on validation by HR@10) and **Early Fusion V3** (1669-dim input, DCN cross 3 layers + deep MLP, listwise CE 1 pos + 40 negs).
+- **Late Fusion V3** (`score = w_als·z_als + w_bpr·z_bpr + w_txt·z_txt`, simplex tune 0.05 on validation by HR@10) and **Early Fusion V3** (1671-dim input, DCN cross 3 layers + deep MLP, listwise CE 1 pos + 40 negs).
 - **LambdaRank Two-Stage** (HR@10 = 0.8028) and **Stacked Ensemble** (HR@10 = 0.8016) — two alternatives close to RGH (gap under 0.5 points), showing that the main signal lies in **feature fusion**, not only in network architecture.
 - **Rigorous protocol**: tune on validation, test once, bootstrap CI, paired Wilcoxon, ablation H1–H6, error analysis.
 - **Metadata rebuild** from `nguynteo/finaldata` via ASIN (public PySpark CPU kernel) — addressing the weak content branch caused by faulty DB metadata.
@@ -467,9 +467,9 @@ score(u,i) = 0.35·z_cf + 0.35·z_bpr + 0.30·z_txt
 ## 6.3 Early Fusion V3 — the main deployment model
 
 ![Early Fusion V3](figures/fig_6_4_early_fusion.png)
-*Figure 6.4 — Early Fusion V3: a 1,669-dimensional vector enters two parallel branches (3-layer cross network and deep MLP 512→256→128), summed with a residual readout, then optimized by listwise sampled softmax.*
+*Figure 6.4 — Early Fusion V3: a 1,671-dimensional vector enters two parallel branches (3-layer cross network and deep MLP 512→256→128), summed with a residual readout, then optimized by listwise sampled softmax.*
 
-**1,669-dimensional input — and why not just 3 dimensions:**
+**1,671-dimensional input — and why not just 3 dimensions:**
 
 | Component | Dimensions | Why needed |
 |---|---:|---|
@@ -478,18 +478,18 @@ score(u,i) = 0.35·z_cf + 0.35·z_bpr + 0.30·z_txt
 | `u_txt ‖ i_txt` | 768 + 768 | Text semantics; L2-normalized before concatenation |
 | `z_cf, z_bpr, z_txt` | 3 | Per-user normalized scores — so the model can **compare** the three branches |
 | `log1p(pop)/max`, `log1p(hist)/max` | 2 | Context: item popularity and user history length |
-| **Total** | **1,669** | `2·(32+32+768) + 5 = 1,669` |
+| **Total** | **1,671** | `2·(32+33+768) + 5 = 1,671` |
 
 The most important design decision: **concatenate raw embeddings instead of only 3 fusion scores**. If only 3 scores were provided, the model could only learn *linear weights* — equivalent to Late Fusion. Keeping raw embeddings allows the cross network to learn interactions like "when CF score is high **and** the item belongs to category X, trust CF more" — a type of interaction Late Fusion cannot represent.
 
 **Architecture (as in code `kaggle/account12_early_fusion_v3/train_early_fusion_v3.py`):**
 
 ```
-x₀ = input (1,669)
+x₀ = input (1,671)
 # branch 1 — cross network, 3 layers, residual
-xₗ₊₁ = x₀ ⊙ tanh(Wₗ xₗ) + xₗ          Wₗ: 1,669 × 1,669, no bias, init N(0, 0.02)
+xₗ₊₁ = x₀ ⊙ tanh(Wₗ xₗ) + xₗ          Wₗ: 1,671 × 1,671, no bias, init N(0, 0.02)
 # branch 2 — deep MLP
-h = ReLU(W₁x + b₁)  [1,669 → 512]  → dropout 0.2
+h = ReLU(W₁x + b₁)  [1,671 → 512]  → dropout 0.2
   = ReLU(W₂h + b₂)  [512 → 256]    → dropout 0.1
   = ReLU(W₃h + b₃)  [256 → 128]    → W₄ [128 → 1]
 # readout
@@ -645,7 +645,7 @@ If only the best model were selected, the report would stop at Early Fusion. RGH
 
 # CHAPTER 8 — EXPERIMENTAL RESULTS AND ANALYSIS
 
-## 8.1 Summary table (sample — final numbers filled)
+## 8.1 Summary table
 
 | Model | Protocol | HR@10 | NDCG@10 | MRR | Δ vs ALS | Δ vs Ensemble |
 |---|---|---|---|---|---|---|
@@ -880,7 +880,7 @@ Kernel `eval-per-user-datn` provides win/loss/tie statistics (Section 8.6c), ena
 
 **Typical error interpretations (inferred from coverage and signals):**
 - **EF loses to ALS (~377 users):** likely users with very dense CF history and noisy/indistinct content features; the deep model sometimes "over-corrects" on auxiliary signals.
-- **Where EF wins most over ALS:** users with little history or missing CF factors (37.71% in the CF space) — SBERT, popularity, and history-length branches in the 1,669-d vector still provide signal.
+- **Where EF wins most over ALS:** users with little history or missing CF factors (37.71% in the CF space) — SBERT, popularity, and history-length branches in the 1,671-d vector still provide signal.
 - **RGH loses ~0.4 points to GBDT:** on the same 6 features, LightGBM (LambdaRank) captures tabular nonlinear interactions no worse than a small DCN; suggests the performance ceiling on this feature set is ~0.80–0.803.
 
 ## 9.3 Analysis by coverage and cold-ish users
@@ -920,7 +920,7 @@ The deployed system follows exactly the architecture evaluated offline (Figures 
 
 1. **Stage 1 — Retrieval:** retrieve candidates from available embedding/factor sources (ALS/BPR, LightGCN, SBERT ANN/FAISS) → union → dedup → ~100–250 candidates.
 2. **Stage 2 — Scoring:**
-   - *Main model (Early Fusion V3):* build a 1,669-d vector for each (user, candidate), L2-normalize embeddings and z-score scores per user, one forward pass for the candidate batch.
+   - *Main model (Early Fusion V3):* build a 1,671-d vector for each (user, candidate), L2-normalize embeddings and z-score scores per user, one forward pass for the candidate batch.
    - *Research model (RGH v4):* compute `z_cf, z_gcn, z_txt`, 6-d vector, `score = a_cf·z_cf + a_gcn·z_gcn + a_txt·z_txt + g·Δ`.
 3. **Fallback:** for users without CF factors (37.71%), the CF branch returns 0 and the model relies on BPR/SBERT/popularity/history — no error is returned.
 
@@ -1098,7 +1098,7 @@ DATN/
 | **LightGCN** | 32-d, 2–3 graph propagation layers |
 | **SBERT v2** | `sentence-transformers` (768-d encoder), metadata-only (title/brand/category/description), user = mean(train history) |
 | **Late Fusion V3** | `score = 0.35·z_cf + 0.35·z_bpr + 0.30·z_txt`; simplex grid step 0.05, selected by HR@10 on validation |
-| **Early Fusion V3** | input 1,669-d; cross 3 layers (1,669×1,669, no bias, init N(0,0.02), tanh); deep 1669→512→256→128→1, dropout 0.2/0.1; listwise CE, 1 pos + 40 neg, batch 64 groups; AdamW lr 1e-3, wd 1e-4, grad-clip 1.0; ≤10 epochs, selected by NDCG@10 on validation |
+| **Early Fusion V3** | input 1,671-d; cross 3 layers (1,671×1,671, no bias, init N(0,0.02), tanh); deep 1671→512→256→128→1, dropout 0.2/0.1; listwise CE, 1 pos + 40 neg, batch 64 groups; AdamW lr 1e-3, wd 1e-4, grad-clip 1.0; ≤10 epochs, selected by NDCG@10 on validation |
 | **RGH v4** | 6 features `[z_als,z_bpr,z_gcn,z_txt,z_als−z_gcn,z_als·z_txt]`; anchor init a_cf 0.60 / a_gcn 0.30 / a_txt 0.10 (learned → 0.735 / 0.499 / 0.299); 2 cross layers (tanh) + MLP 6→64→32→1, dropout 0.1; gate 6→32→1, bias −2.5; AdamW lr/weight decay per kernel, cosine schedule, 20 epochs; listwise/softmax objective |
 | **LambdaRank / Stacked** | Same 6 features; LightGBM LambdaRank (NDCG@10); meta-learner on OOF predictions |
 

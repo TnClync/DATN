@@ -28,7 +28,7 @@
 
     % Layer 2: Concat
     \node[rectangle, draw=black!60, fill=gray!10, rounded corners=2pt, line width=1pt, minimum width=13.5cm, minimum height=0.7cm, above=0.7cm of $(bpr.north)!0.5!(sbert.north)$] (concat) {
-        \textbf{Concatenated Feature Representation} $\mathbf{x}_0 \in \mathbb{R}^{1669}$
+        \textbf{Concatenated Feature Representation} $\mathbf{x}_0 \in \mathbb{R}^{1671}$
     };
 
     \draw[->, line width=0.8pt] (als.north) -- (als.north |- concat.south);
@@ -59,7 +59,7 @@
     % Stream B: Deep MLP (Right)
     \coordinate (deep_start) at ($(concat.north)!0.3!(concat.north east)$);
     \node[deepblock, above=0.8cm of deep_start, minimum width=5.5cm] (d1) {
-        \textbf{Dense Layer 1}: $\mathbb{R}^{1669} \to \mathbb{R}^{512}$ (ReLU, Drop 0.2)
+        \textbf{Dense Layer 1}: $\mathbb{R}^{1671} \to \mathbb{R}^{512}$ (ReLU, Drop 0.2)
     };
     \node[deepblock, above=0.5cm of d1, minimum width=5.5cm] (d2) {
         \textbf{Dense Layer 2}: $\mathbb{R}^{512} \to \mathbb{R}^{256}$ (ReLU, Drop 0.1)

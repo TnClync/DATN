@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ..config import FACTORS_DIR, SBERT_DIR, FAISS_DIR, MODELS_DIR, NUM_ITEMS, SBERT_DIM
+from ..config import ARTIFACTS_DIR, FACTORS_DIR, SBERT_DIR, FAISS_DIR, MODELS_DIR, NUM_ITEMS, SBERT_DIM
 from ..models import cf as cf_mod
 from ..models import late_fusion as lf
 from ..models import sbert as sbert_mod
@@ -19,17 +19,36 @@ from ..models import two_stage as ts
 try:  # torch is optional: CF/SBERT/late-fusion still work without it
     import torch
     from ..models.gated_fusion import AdaptiveLightGate
-    from ..models.early_fusion import DeepCrossFusion
+    from ..models.early_fusion import DeepCrossFusion, EarlyFusionV3
     from ..models.graph_models import (GraphLightGate, UserTower, ItemTower,
                                       TransformerFusion)
 except Exception:  # pragma: no cover
     torch = None
     AdaptiveLightGate = None
     DeepCrossFusion = None
+    EarlyFusionV3 = None
     GraphLightGate = None
     UserTower = None
     ItemTower = None
     TransformerFusion = None
+
+
+def _l2n(x: np.ndarray) -> np.ndarray:
+    x = np.asarray(x, dtype=np.float32)
+    n = np.linalg.norm(x, axis=-1, keepdims=True)
+    return x / np.maximum(n, 1e-8)
+
+
+def _zscore(v: np.ndarray) -> np.ndarray:
+    v = np.asarray(v, dtype=np.float32)
+    m, s = float(v.mean()), float(v.std())
+    return np.zeros_like(v) if s < 1e-8 else (v - m) / (s + 1e-8)
+
+
+# log1p(max train positives per user) from the training split; EF V3's history
+# feature was normalised by this exact constant in the Kaggle kernel.
+EF_V3_HIST_MAX = 9.073145132798338
+EF_V3_POP_MAX = 10.364387512207031
 
 
 class RecommenderPipeline:
@@ -48,6 +67,8 @@ class RecommenderPipeline:
         self.faiss_index = None
         self.gate_model = None
         self.deep_model = None
+        self.ef_v3_model = None
+        self.ef_v3_item_pop = None
         self.graph_gate_model = None
         self.user_tower = None
         self.item_tower = None
@@ -156,6 +177,26 @@ class RecommenderPipeline:
             except Exception as e:
                 self.deep_model = None
                 self.head_status["deep_early"] = f"unavailable: {e}"
+
+            # Early Fusion V3 — the report's main deployed model. Reuses ALS/BPR
+            # factors and the 768-d combined SBERT space, so it must exist for
+            # both to be usable. Input layout: cf_u, cf_i, bpr_u, bpr_i,
+            # sbert_u, sbert_i, z_cf, z_bpr, z_txt, pop, hist (1671-d).
+            try:
+                ckpt = ARTIFACTS_DIR / "early_fusion_v3" / "early_fusion_v3.pt"
+                if ckpt.exists() and EarlyFusionV3 is not None and self.sbert_emb_768 is not None:
+                    sd = torch.load(ckpt, map_location="cpu")
+                    sd = sd.get("state_dict", sd) if isinstance(sd, dict) else sd
+                    in_d = int(sd["cross.0.weight"].shape[1])
+                    self.ef_v3_model = EarlyFusionV3(in_dim=in_d)
+                    self.ef_v3_model.load_state_dict(sd)
+                    self.ef_v3_model.eval()
+                    self.ef_v3_item_pop = np.load(ARTIFACTS_DIR / "item_popularity.npy")
+                    self.head_status["early_fusion_v3"] = f"loaded(in_dim={in_d})"
+            except Exception as e:
+                self.ef_v3_model = None
+                self.ef_v3_item_pop = None
+                self.head_status["early_fusion_v3"] = f"unavailable: {e}"
 
             # Graph Light Gated
             try:
@@ -323,7 +364,8 @@ class RecommenderPipeline:
                 cf_map = dict(zip(cf_items, cf_scores_list))
                 scores = np.array([cf_map.get(int(i), 0.0) for i in cands_arr], dtype=np.float32)
                 raw_recs = [int(cands_arr[i]) for i in np.argsort(-scores)[:k]]
-        elif model in ("light_gated", "deep_early", "graph_light_gated", "two_tower", "transformer"):
+        elif model in ("early_fusion_v3", "light_gated", "deep_early", "graph_light_gated",
+                       "two_tower", "transformer"):
             raw_recs = self._deep_hybrid_recs(user_idx, hist_rows, cf_items, cf_scores_list,
                                               sb_items, sb_scores_list, model, k, alpha)
         elif model == "ensemble":
@@ -395,6 +437,8 @@ class RecommenderPipeline:
     def _deep_scores(self, model: str, user_idx: int, hist_rows, cands_arr: np.ndarray,
                      alpha: float) -> np.ndarray | None:
         """Raw candidate scores for one deep hybrid head (None when unavailable)."""
+        if model == "early_fusion_v3":
+            return self._ef_v3_scores(user_idx, hist_rows, cands_arr)
         graph_models = ("graph_light_gated", "two_tower", "transformer")
         sb_emb = self.sbert_emb_768 if model in graph_models else self.sbert_emb
         if model in graph_models and sb_emb is None:
@@ -465,6 +509,55 @@ class RecommenderPipeline:
                     torch.tensor(feats[None, :, :], dtype=torch.float32)).numpy().reshape(-1)
         # fall back to the classic linear fusion of this head's inputs
         return lf.classic_late_fusion(cf_raw, sb_raw, alpha=alpha, beta=1 - alpha)
+
+    def _ef_v3_scores(self, user_idx: int, hist_rows, cands_arr: np.ndarray) -> np.ndarray | None:
+        """Early Fusion V3 logits for one candidate set."""
+        if self.ef_v3_model is None or self.ef_v3_item_pop is None or torch is None:
+            return None
+        u_row = self._user_row_idx(user_idx)
+        ua_f, ia_f = self._cf_mats("als")
+        ub_f, ib_f = self._cf_mats("bpr")
+        if u_row < 0 or ua_f is None or ia_f is None or ub_f is None or ib_f is None:
+            return None
+        if u_row >= len(ua_f) or u_row >= len(ub_f):
+            return None
+
+        ua = _l2n(np.asarray(ua_f[u_row], dtype=np.float32))
+        ia = _l2n(np.asarray(ia_f[cands_arr], dtype=np.float32))
+        ub = _l2n(np.asarray(ub_f[u_row], dtype=np.float32))
+        ib = _l2n(np.asarray(ib_f[cands_arr], dtype=np.float32))
+
+        sdim = int(self.sbert_emb_768.shape[1])
+        it = _l2n(np.asarray(self.sbert_emb_768[cands_arr], dtype=np.float32))
+        ut = self._user_sbert_vec(hist_rows, emb=self.sbert_emb_768)
+        if ut is None:
+            ut = np.zeros(sdim, dtype=np.float32)
+
+        s_cf = ia @ ua
+        s_bpr = ib @ ub
+        s_txt = it @ ut
+
+        n = len(cands_arr)
+        pop = np.asarray(self.ef_v3_item_pop[cands_arr], dtype=np.float32) / EF_V3_POP_MAX
+        # shortcut: user_history.db caps history at 50 items, so hist is slightly low
+        # for very active users; upgrade by storing full per-user positive counts.
+        hist = np.full(n, np.log1p(len(hist_rows)) / EF_V3_HIST_MAX, dtype=np.float32)
+        feats = np.concatenate([
+            np.broadcast_to(ua, (n, len(ua))),
+            ia,
+            np.broadcast_to(ub, (n, len(ub))),
+            ib,
+            np.broadcast_to(ut, (n, len(ut))),
+            it,
+            _zscore(s_cf)[:, None],
+            _zscore(s_bpr)[:, None],
+            _zscore(s_txt)[:, None],
+            pop[:, None],
+            hist[:, None],
+        ], axis=1)
+
+        with torch.no_grad():
+            return self.ef_v3_model(torch.from_numpy(feats)).numpy()
 
     def _scalar_scores(self, name: str, user_idx: int, hist_rows, cands_arr: np.ndarray,
                        alpha: float) -> np.ndarray | None:

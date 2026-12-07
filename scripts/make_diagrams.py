@@ -275,28 +275,28 @@ def fig_early_fusion():
           sub="Mô hình triển khai chính — Recall@10 = 0,9004 (CI95 [0,8922; 0,9084])")
 
     box(ax, 2, 55, 26, 36,
-        "Vector đầu vào 1.669-d\n\n"
+        "Vector đầu vào 1.671-d\n\n"
         "u_als (32) ‖ i_als (32)\n"
-        "u_bpr (32) ‖ i_bpr (32)\n"
+        "u_bpr (33) ‖ i_bpr (33)\n"
         "u_txt (768) ‖ i_txt (768)\n"
         "z_cf, z_bpr, z_txt (3)\n"
         "log1p(pop), log1p(hist) (2)\n\n"
         "L2-norm cho embedding,\nz-score per-user cho điểm",
         BLUE, NAVY, fs=8.0)
     box(ax, 2, 34, 26, 17,
-        "Vì sao 1.669 chiều?\n2·(32+32+768) + 5 = 1.669\n→ giữ nguyên thông tin thô\nthay vì chỉ 3 điểm fusion",
+        "Vì sao 1.671 chiều?\n2·(32+33+768) + 5 = 1.671\n→ giữ nguyên thông tin thô\nthay vì chỉ 3 điểm fusion",
         LIGHT, GOLD, fs=7.9)
 
     box(ax, 32, 62, 30, 29,
         "Cross network — 3 lớp\n\n"
-        "x₀ = input (1.669)\n"
+        "x₀ = input (1.671)\n"
         "xₗ₊₁ = x₀ ⊙ tanh(Wₗ xₗ) + xₗ\n"
-        "Wₗ: 1.669 → 1.669, không bias\n\n"
+        "Wₗ: 1.671 → 1.671, không bias\n\n"
         "học tương tác bậc cao giữa\nCF và content",
         BLUE, NAVY, fs=8.0)
     box(ax, 32, 26, 30, 31,
         "Deep MLP\n\n"
-        "1.669 → 512 → ReLU → dropout 0,2\n"
+        "1.671 → 512 → ReLU → dropout 0,2\n"
         "→ 256 → ReLU → dropout 0,1\n"
         "→ 128 → ReLU → 1\n\n"
         "AdamW · lr 1e-3 · wd 1e-4\ngrad-clip 1,0 · ≤ 10 epoch",

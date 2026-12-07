@@ -125,7 +125,7 @@ def build_clean_architecture():
     # 1A. User Sphere (Left)
     draw_box(ax, 50, 80, 630, 320, bg=C_USER_BG, border=C_USER_BORDER, lw=1.3, r=10)
     ax.text(70, 375, "1. USER PROFILE SPACE", fontsize=12, fontweight="bold", color=C_USER_DARK)
-    ax.text(660, 375, "User u (832 dims)", ha="right", fontsize=9.5, fontweight="bold", color=C_USER_DARK)
+    ax.text(660, 375, "User u (833 dims)", ha="right", fontsize=9.5, fontweight="bold", color=C_USER_DARK)
 
     # Subcards inside User Sphere
     draw_box(ax, 70, 220, 280, 130, bg=C_WHITE, border=C_USER_BORDER, lw=0.9, r=6)
@@ -159,13 +159,13 @@ def build_clean_architecture():
             ha="center", fontsize=10.5, fontweight="bold", color="#B45309")
     ax.text(1100, 138, "Harmonizes raw dot-product scores across Collaborative Filtering and Text Semantics",
             ha="center", fontsize=8.8, color=C_SLATE_MID)
-    ax.text(1100, 110, r"Total Dimensionality:  $832 \text{ (User)} + 832 \text{ (Item)} + 5 \text{ (Context)} = \mathbf{1,669\text{ Dimensions}}$",
+    ax.text(1100, 110, r"Total Dimensionality:  $833 \text{ (User)} + 833 \text{ (Item)} + 5 \text{ (Context)} = \mathbf{1,671\text{ Dimensions}}$",
             ha="center", fontsize=9.5, fontweight="bold", color="#78350F")
 
     # 1C. Item Candidate Sphere (Right)
     draw_box(ax, 1520, 80, 630, 320, bg=C_ITEM_BG, border=C_ITEM_BORDER, lw=1.3, r=10)
     ax.text(1540, 375, "3. ITEM CANDIDATE SPACE", fontsize=12, fontweight="bold", color=C_ITEM_DARK)
-    ax.text(2130, 375, "Candidate i (832 dims)", ha="right", fontsize=9.5, fontweight="bold", color=C_ITEM_DARK)
+    ax.text(2130, 375, "Candidate i (833 dims)", ha="right", fontsize=9.5, fontweight="bold", color=C_ITEM_DARK)
 
     draw_box(ax, 1540, 220, 280, 130, bg=C_WHITE, border=C_USER_BORDER, lw=0.9, r=6)
     ax.text(1550, 325, "Candidate Latent Factors", fontsize=9.5, fontweight="bold", color=C_USER_DARK)
@@ -221,7 +221,7 @@ def build_clean_architecture():
     # Layer 1 (y: 575 -> 695)
     draw_box(ax, 80, 575, 960, 120, bg=C_WHITE, border=C_CROSS_BORDER, lw=1.1, r=8)
     ax.text(100, 672, "Cross Layer 1 (Order-2 Interactions)", fontsize=10, fontweight="bold", color=C_CROSS_DARK)
-    ax.text(1020, 672, r"$\mathbf{W}_0 \in \mathbb{R}^{1669 \times 1669}$", ha="right", fontsize=9, color=C_SLATE_MID)
+    ax.text(1020, 672, r"$\mathbf{W}_0 \in \mathbb{R}^{1671 \times 1671}$", ha="right", fontsize=9, color=C_SLATE_MID)
     ax.text(560, 632, r"$\mathbf{x}_1 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_0 \mathbf{x}_0) + \mathbf{x}_0$", fontsize=12, fontweight="bold", color="#6D28D9", ha="center")
     ax.text(560, 595, "Computes explicit pairwise feature crossing between latent CF factors and text tokens", ha="center", fontsize=8.8, color=C_SLATE_MID)
 
@@ -230,7 +230,7 @@ def build_clean_architecture():
     # Layer 2 (y: 730 -> 850)
     draw_box(ax, 80, 730, 960, 120, bg=C_WHITE, border=C_CROSS_BORDER, lw=1.1, r=8)
     ax.text(100, 827, "Cross Layer 2 (Order-3 Interactions)", fontsize=10, fontweight="bold", color=C_CROSS_DARK)
-    ax.text(1020, 827, r"$\mathbf{W}_1 \in \mathbb{R}^{1669 \times 1669}$", ha="right", fontsize=9, color=C_SLATE_MID)
+    ax.text(1020, 827, r"$\mathbf{W}_1 \in \mathbb{R}^{1671 \times 1671}$", ha="right", fontsize=9, color=C_SLATE_MID)
     ax.text(560, 787, r"$\mathbf{x}_2 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_1 \mathbf{x}_1) + \mathbf{x}_1$", fontsize=12, fontweight="bold", color="#6D28D9", ha="center")
     ax.text(560, 750, "Forms 3-way interactions: CF user behavior × Item metadata category × Interaction z-score", ha="center", fontsize=8.8, color=C_SLATE_MID)
 
@@ -239,7 +239,7 @@ def build_clean_architecture():
     # Layer 3 (y: 885 -> 1005)
     draw_box(ax, 80, 885, 960, 120, bg=C_WHITE, border=C_CROSS_BORDER, lw=1.1, r=8)
     ax.text(100, 982, "Cross Layer 3 (Order-4 Interactions)", fontsize=10, fontweight="bold", color=C_CROSS_DARK)
-    ax.text(1020, 982, r"$\mathbf{W}_2 \in \mathbb{R}^{1669 \times 1669}$", ha="right", fontsize=9, color=C_SLATE_MID)
+    ax.text(1020, 982, r"$\mathbf{W}_2 \in \mathbb{R}^{1671 \times 1671}$", ha="right", fontsize=9, color=C_SLATE_MID)
     ax.text(560, 942, r"$\mathbf{x}_3 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_2 \mathbf{x}_2) + \mathbf{x}_2$", fontsize=12, fontweight="bold", color="#6D28D9", ha="center")
     ax.text(560, 905, "Achieves high-degree non-linear cross resonance with strict identity residual preservation", ha="center", fontsize=8.8, color=C_SLATE_MID)
 
@@ -247,7 +247,7 @@ def build_clean_architecture():
 
     # Readout A (y: 1040 -> 1090)
     draw_box(ax, 80, 1040, 960, 50, bg="#EDE9FE", border="#8B5CF6", lw=1.2, r=6)
-    ax.text(560, 1065, r"Global Mean Pooling Readout:  $\bar{x}_{\mathrm{cross}} = \frac{1}{D} \sum_{k=1}^{1669} x_{3,k} \in \mathbb{R}^1$",
+    ax.text(560, 1065, r"Global Mean Pooling Readout:  $\bar{x}_{\mathrm{cross}} = \frac{1}{D} \sum_{k=1}^{1671} x_{3,k} \in \mathbb{R}^1$",
             ha="center", va="center", fontsize=10.5, fontweight="bold", color=C_CROSS_DARK)
 
     # Stream B (Right)
@@ -258,7 +258,7 @@ def build_clean_architecture():
     # Dense 1 (y: 575 -> 695)
     draw_box(ax, 1160, 575, 960, 120, bg=C_WHITE, border=C_DEEP_BORDER, lw=1.1, r=8)
     ax.text(1180, 672, "Dense Layer 1 (Wide Compression)", fontsize=10, fontweight="bold", color=C_DEEP_DARK)
-    ax.text(2100, 672, r"$1669 \to 512$", ha="right", fontsize=9.5, fontweight="bold", color=C_SLATE_MID)
+    ax.text(2100, 672, r"$1671 \to 512$", ha="right", fontsize=9.5, fontweight="bold", color=C_SLATE_MID)
     ax.text(1640, 632, r"$\mathbf{h}_1 = \mathrm{Dropout}_{0.2}\left(\mathrm{ReLU}(\mathbf{W}_1 \mathbf{x}_0 + \mathbf{b}_1)\right) \in \mathbb{R}^{512}$", fontsize=11.5, fontweight="bold", color="#3730A3", ha="center")
     ax.text(1640, 595, "Substantial linear projection with 20% feature dropout to prevent co-adaptation", ha="center", fontsize=8.8, color=C_SLATE_MID)
 
@@ -347,7 +347,7 @@ def build_clean_architecture():
         r"$\mathbf{Dataset:}$ Amazon Reviews (15.7M ratings)   $\vert$   "
         r"$\mathbf{Catalog:}$ 2,464,371 items   $\vert$   "
         r"$\mathbf{Users:}$ 2,559,404   $\vert$   "
-        r"$\mathbf{Input:}$ $D = 1669$   $\vert$   "
+        r"$\mathbf{Input:}$ $D = 1671$   $\vert$   "
         r"$\mathbf{Cross:}$ 3 Layers   $\vert$   "
         r"$\mathbf{MLP:}$ 512-256-128-1   $\vert$   "
         r"$\mathbf{Temperature:}$ $\tau = 0.20$   $\vert$   "

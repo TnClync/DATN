@@ -34,8 +34,11 @@ models/content_based/
 outputs/*.csv
 outputs/bpr_mf/
 
-# Large artifacts / generated
-models/
+# Large artifacts / generated (root only; src/models is source code)
+/models/
+.scratch/
+2023/
+*.tsbuildinfo
 data/
 graphify-out/
 artifacts/

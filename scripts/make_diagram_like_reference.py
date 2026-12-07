@@ -261,7 +261,7 @@ def build_diagram():
     ax.text(514, 1040, "Input\nprojection\n& multi-modal\nfusion", ha="center", va="center", fontsize=10.5, fontweight="bold", color="#1E3A8A")
     
     # Sub-chips in input projection
-    chips = ["L2 Embedding\nnormalization", "Feature\nconcatenation", "1,669-d\nDense\nprojection"]
+    chips = ["L2 Embedding\nnormalization", "Feature\nconcatenation", "1,671-d\nDense\nprojection"]
     for ci, ctext in enumerate(chips):
         cy = 890 - ci * 85
         p_c = FancyBboxPatch((462, cy), 105, 55, boxstyle="round,pad=0,rounding_size=5",
@@ -269,7 +269,7 @@ def build_diagram():
         ax.add_patch(p_c)
         ax.text(514, cy + 27, ctext, ha="center", va="center", fontsize=8.5, color="#1E3A8A", zorder=5)
 
-    ax.text(514, 630, r"$\mathbf{x}_0 \in \mathbb{R}^{1669}$", ha="center", va="center", fontsize=10.5, fontweight="bold", color="#1E3A8A")
+    ax.text(514, 630, r"$\mathbf{x}_0 \in \mathbb{R}^{1671}$", ha="center", va="center", fontsize=10.5, fontweight="bold", color="#1E3A8A")
     draw_arrow(ax, (577, 850), (615, 850), color="#1E3A8A", lw=2.2)
     ax.text(596, 863, r"$\mathbf{x}_0$", fontsize=11, fontweight="bold", color="#1E3A8A", ha="center")
 
@@ -353,7 +353,7 @@ def build_diagram():
     # Mathematical tensor equation inside
     ax.text(610, 345, r"$\mathbf{x}_k = \mathbf{x}_0 \odot (\mathbf{W}_{k-1} \mathbf{x}_{k-1}) + \mathbf{x}_{k-1}$",
             ha="center", va="center", fontsize=10.5, fontweight="bold", color="#0C4A6E")
-    ax.text(610, 305, r"$\mathbf{W}_{k-1} \in \mathbb{R}^{1669 \times 1669}$ (without bias)",
+    ax.text(610, 305, r"$\mathbf{W}_{k-1} \in \mathbb{R}^{1671 \times 1671}$ (without bias)",
             ha="center", va="center", fontsize=8.5, color=C_SLATE_MID)
     ax.text(610, 275, r"Element-wise gate: $\tanh(\cdot) \odot \sigma(\cdot)$",
             ha="center", va="center", fontsize=8.5, color="#0284C7")
@@ -500,7 +500,7 @@ def build_diagram():
     draw_card(ax, 350, 18, 1200, 42, bg="#F9FAFB", border="#D1D5DB", lw=1.0, r=6)
     legend_text = (
         r"$\mathbf{B}$: batch size   $\vert$   "
-        r"$\mathbf{D} = 1669$: input feature dimension   $\vert$   "
+        r"$\mathbf{D} = 1671$: input feature dimension   $\vert$   "
         r"$\mathbf{2.46M}$: item catalog   $\vert$   "
         r"$\mathbf{64\text{-}d}$: CF latent space   $\vert$   "
         r"$\mathbf{768\text{-}d}$: SBERT text representation   $\vert$   "
