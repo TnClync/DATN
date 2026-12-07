@@ -102,24 +102,10 @@ def resolve_customer(customer_input: str | int | None, user_idx_input: int | Non
     return "A37OJC78HSOXXN", 5, "Warm-Start"
 
 
-_ITEM_IDS_CACHE = None
-
-def _orig_item_idx(item_idx: int) -> int:
-    global _ITEM_IDS_CACHE
-    try:
-        if _ITEM_IDS_CACHE is None:
-            _ITEM_IDS_CACHE = np.load(ARTIFACTS_DIR / "factors" / "als_item_ids.npy", mmap_mode="r")
-        ids = _ITEM_IDS_CACHE
-        if 0 <= item_idx < len(ids):
-            return int(ids[item_idx])
-    except Exception:
-        pass
-    return int(item_idx)
-
-
 def get_item_metadata(item_idx: int) -> dict[str, Any]:
-    # item_idx is a COMPACT row index. Map to original item id first.
-    orig_idx = _orig_item_idx(item_idx)
+    # Public API uses ORIGINAL item ids: pipeline.recommend already maps compact rows
+    # through item_ids before returning. Do not map again (double mapping shows wrong items).
+    orig_idx = int(item_idx)
     # Real metadata from SQLite DB (built from raw nguynteo/item-profile). No fabrication.
     try:
         conn = sqlite3.connect(str(ARTIFACTS_DIR / "item_metadata.db"))
@@ -128,8 +114,8 @@ def get_item_metadata(item_idx: int) -> dict[str, Any]:
         conn.close()
         if row:
             meta = {k: ("" if row[k] is None else row[k]) for k in row.keys()}
-            meta["item_idx"] = int(item_idx)          # compact id (used by app/models)
-            meta["orig_item_idx"] = int(orig_idx)     # original catalog id
+            meta["item_idx"] = int(item_idx)
+            meta["orig_item_idx"] = int(orig_idx)
             if not meta.get("title"):
                 meta["title"] = f"Item {item_idx}"
             meta.setdefault("in_stock", True)
@@ -189,8 +175,10 @@ def health():
 
 @app.get("/metrics")
 def metrics():
-    """Latest full-test eval summary for the dashboard."""
+    """Report-consistent eval summary (5000 / 20000 users) for the dashboard."""
     for p in [
+        ARTIFACTS_DIR / "results" / "per_user_stats.json",
+        Path(__file__).resolve().parents[2] / "docs" / "results" / "per_user_stats.json",
         ARTIFACTS_DIR / "results" / "latest_eval_summary.json",
         RESULTS_DIR / "latest_eval_summary.json",
         Path(__file__).resolve().parents[2] / "docs" / "results" / "latest_eval_summary.json",
@@ -207,6 +195,7 @@ def metrics():
 def models():
     return {
         "models": [
+            {"id": "early_fusion_v3", "name": "Early Fusion V3 (DCN, main model)", "type": "Deep Hybrid", "desc": "DCN cross-network over ALS/BPR/SBERT embeddings + z-scores + popularity (Recall@10 0.9004, N=5000)"},
             {"id": "late_fusion", "name": "Late Fusion (ALS + SBERT)", "type": "Hybrid", "desc": "Linear combination with dynamic weight alpha"},
             {"id": "light_gated", "name": "Light Gated Late Fusion", "type": "Deep Hybrid", "desc": "Neural gate learns a per-(user,item) fusion weight"},
             {"id": "deep_early", "name": "Deep Early Fusion (DCN)", "type": "Deep Hybrid", "desc": "Cross-network over [user_cf, item_cf, item_sbert]"},
@@ -320,7 +309,7 @@ def recommend(req: RecommendRequest):
     latency_ms = round((time.perf_counter() - t0) * 1000, 2)
 
     ms = getattr(pl, "head_status", {}) or {}
-    graph_models = ("graph_light_gated", "two_tower", "transformer")
+    graph_models = ("early_fusion_v3", "graph_light_gated", "two_tower", "transformer")
     sb_mat = getattr(pl, "sbert_emb_768" if req.model in graph_models else "sbert_emb", None)
     sdim = int(sb_mat.shape[1]) if sb_mat is not None and hasattr(sb_mat, "shape") else None
     return {

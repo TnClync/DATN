@@ -125,7 +125,7 @@ xây dựng & đánh giá baseline CF thuần (ALS, BPR, LightGCN), baseline con
 ### 6.1 Nội dung
 - 6.1 Candidate Union (Stage 1): Top-K ALS ∪ LightGCN ∪ TEXT ∪ POP; training: luôn chèn positive; Recall@K union là upper bound.
 - 6.2 Residual Reranker (Stage 2): per-user z-score; `score = a_cf·z_cf + a_gcn·z_gcn + a_txt·z_txt + g(h)·Δ(h)`; gate init b = −2 → g ≈ 0.12; Δ = DCN-V2 cross (3 layers, tanh) + deep MLP residual (256→128).
-- 6.3 Fusion V2 (Hai_model_fusion_v2): Late Fusion V2 (`w_als·z_als + w_bpr·z_bpr + w_txt·z_txt`, simplex tune 0.05 trên validation theo HR@10); Early Fusion V2 (1669-dim input; DCN cross 3 layers; listwise CE 1 pos + 40 negs; AdamW; early stop NDCG@10).
+- 6.3 Fusion V2 (Hai_model_fusion_v2): Late Fusion V2 (`w_als·z_als + w_bpr·z_bpr + w_txt·z_txt`, simplex tune 0.05 trên validation theo HR@10); Early Fusion V2 (1671-dim input; DCN cross 3 layers; listwise CE 1 pos + 40 negs; AdamW; early stop NDCG@10).
 - 6.4 LambdaRank Two-Stage (LightGBM): rerank features CF+CB; NDCG@10 tối ưu; khoảng ngang RGH (0.7565).
 - 6.5 Stacked Ensemble: meta-learner trên OOF predictions (ALS, BPR, RGH, SBERT).
 

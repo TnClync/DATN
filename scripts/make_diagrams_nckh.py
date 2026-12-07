@@ -115,7 +115,7 @@ def make_early_fusion_nckh():
     # Section 0: Caption / Title Header (Clean academic styling)
     ax.text(0.5, 0.965, "Early Fusion V3: Deep & Cross Network with Listwise Optimization",
             ha="center", va="center", fontsize=14, fontweight="bold", color=C_SLATE_DARK)
-    ax.text(0.5, 0.940, r"Input Dimension $D = 1669$ $\cdot$ 3-Layer Cross Network $\cdot$ 4-Layer Deep MLP $\cdot$ Listwise Softmax ($\tau = 0.2$)",
+    ax.text(0.5, 0.940, r"Input Dimension $D = 1671$ $\cdot$ 3-Layer Cross Network $\cdot$ 4-Layer Deep MLP $\cdot$ Listwise Softmax ($\tau = 0.2$)",
             ha="center", va="center", fontsize=9.5, color=C_SLATE_MID)
 
     # ----------------- LAYER 1: Raw Inputs & Embeddings -----------------
@@ -145,7 +145,7 @@ def make_early_fusion_nckh():
 
     # ----------------- LAYER 2: Feature Concatenation Bar -----------------
     draw_rect(ax, 0.05, 0.235, 0.90, 0.045, C_SLATE_LIGHT, C_SLATE_MID, lw=1.4, r=0.008)
-    ax.text(0.5, 0.257, r"Concatenated Feature Vector $\mathbf{x}_0 = [\mathbf{u}_{\mathrm{CF}} \Vert \mathbf{v}_{\mathrm{CF}} \Vert \mathbf{u}_{\mathrm{BPR}} \Vert \mathbf{v}_{\mathrm{BPR}} \Vert \mathbf{u}_{\mathrm{txt}} \Vert \mathbf{v}_{\mathrm{txt}} \Vert \mathbf{z} \Vert \mathbf{ctx}] \in \mathbb{R}^{1669}$",
+    ax.text(0.5, 0.257, r"Concatenated Feature Vector $\mathbf{x}_0 = [\mathbf{u}_{\mathrm{CF}} \Vert \mathbf{v}_{\mathrm{CF}} \Vert \mathbf{u}_{\mathrm{BPR}} \Vert \mathbf{v}_{\mathrm{BPR}} \Vert \mathbf{u}_{\mathrm{txt}} \Vert \mathbf{v}_{\mathrm{txt}} \Vert \mathbf{z} \Vert \mathbf{ctx}] \in \mathbb{R}^{1671}$",
             ha="center", va="center", fontsize=9.5, fontweight="bold", color=C_SLATE_DARK)
 
     # Bifurcation arrows from Concat to Cross Network & Deep MLP
@@ -155,7 +155,7 @@ def make_early_fusion_nckh():
     # ----------------- LAYER 3A: Cross Network (Left Stream) -----------------
     draw_rect(ax, 0.05, 0.33, 0.43, 0.40, C_PURPLE_LIGHT, C_PURPLE_BORDER, lw=1.2, r=0.012)
     ax.text(0.07, 0.705, "STREAM A: EXPLICIT DCN-V2 CROSS NETWORK", fontsize=9, fontweight="bold", color=C_PURPLE_DARK)
-    ax.text(0.07, 0.685, r"Recursive formula: $\mathbf{x}_{l+1} = \mathbf{x}_0 \odot (\mathbf{W}_l \mathbf{x}_l) + \mathbf{x}_l$, $\mathbf{W}_l \in \mathbb{R}^{1669 \times 1669}$",
+    ax.text(0.07, 0.685, r"Recursive formula: $\mathbf{x}_{l+1} = \mathbf{x}_0 \odot (\mathbf{W}_l \mathbf{x}_l) + \mathbf{x}_l$, $\mathbf{W}_l \in \mathbb{R}^{1671 \times 1671}$",
             fontsize=8.2, color=C_PURPLE_DARK)
 
     cross_layers = [
@@ -191,7 +191,7 @@ def make_early_fusion_nckh():
             fontsize=8.2, color=C_BLUE_DARK)
 
     mlp_layers = [
-        ("Dense Layer 1", r"$\mathbf{h}_1 = \mathrm{ReLU}(\mathbf{W}_1 \mathbf{x}_0 + \mathbf{b}_1)$", r"$1669 \to 512$", "Dropout(p=0.2)", 0.615),
+        ("Dense Layer 1", r"$\mathbf{h}_1 = \mathrm{ReLU}(\mathbf{W}_1 \mathbf{x}_0 + \mathbf{b}_1)$", r"$1671 \to 512$", "Dropout(p=0.2)", 0.615),
         ("Dense Layer 2", r"$\mathbf{h}_2 = \mathrm{ReLU}(\mathbf{W}_2 \mathbf{h}_1 + \mathbf{b}_2)$", r"$512 \to 256$", "Dropout(p=0.1)", 0.525),
         ("Dense Layer 3", r"$\mathbf{h}_3 = \mathrm{ReLU}(\mathbf{W}_3 \mathbf{h}_2 + \mathbf{b}_3)$", r"$256 \to 128$", "None", 0.435),
         ("Readout Layer", r"$s_{\mathrm{deep}} = \mathbf{W}_4 \mathbf{h}_3 + b_4$", r"$128 \to 1$", "Scalar score", 0.355),

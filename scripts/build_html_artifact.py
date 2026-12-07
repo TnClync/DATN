@@ -84,7 +84,7 @@ template = """<!DOCTYPE html>
     <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
       <div class="bg-white border border-slate-200 rounded-lg p-3 shadow-sm">
         <div class="text-xs font-semibold text-blue-700 mb-1">Layer 1: Embedding Tế Bào</div>
-        <p class="text-xs text-slate-600 leading-relaxed">Phân ô trực quan ALS (32-d), BPR (32-d), SBERT (768-d) & Context (5-d). Vector dense gộp: 1669 chiều.</p>
+        <p class="text-xs text-slate-600 leading-relaxed">Phân ô trực quan ALS (32-d), BPR (32-d), SBERT (768-d) & Context (5-d). Vector dense gộp: 1671 chiều.</p>
       </div>
       <div class="bg-white border border-slate-200 rounded-lg p-3 shadow-sm">
         <div class="text-xs font-semibold text-purple-700 mb-1">Stream A: DCN-V2 Feature Cross</div>

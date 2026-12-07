@@ -48,13 +48,13 @@
 *Hình 2 — Kiến trúc RGH v4: neo CF + gate + residual (hai tầng).*
 
 ![Early Fusion V3](figures/fig_6_4_early_fusion.png)
-*Hình 3 — Early Fusion V3: vector 1.669-d → DCN cross 3 lớp + MLP → listwise softmax.*
+*Hình 3 — Early Fusion V3: vector 1.671-d → DCN cross 3 lớp + MLP → listwise softmax.*
 
 ![Late Fusion V3](figures/fig_6_3_late_fusion.png)
 *Hình 4 — Late Fusion V3: z-score per-user, trộn 0,35/0,35/0,30.*
 
 - **Late Fusion V3 (tuyến tính):** `score = 0,35·z_cf + 0,35·z_bpr + 0,30·z_txt` (trọng số tune trên validation).
-- **Early Fusion V3 (triển khai chính):** vector 1.669-d (embeddings L2-norm + z-scores + pop/hist) → DCN cross 3 lớp + MLP 512→256→128→1 → `deep + mean(cross)` → listwise sampled softmax (1 pos + 40 neg).
+- **Early Fusion V3 (triển khai chính):** vector 1.671-d (embeddings L2-norm + z-scores + pop/hist) → DCN cross 3 lớp + MLP 512→256→128→1 → `deep + mean(cross)` → listwise sampled softmax (1 pos + 40 neg).
 - **RGH v4 (nghiên cứu):** `score = a_cf·z_cf + a_gcn·z_gcn + a_txt·z_txt + g(h_u,h_i)·Δ` — neo CF + gate per-(user,item) (bias −2,5) + residual DCN/MLP; listwise loss.
 - **LambdaRank Two-Stage** (LightGBM) và **Stacked Ensemble** — phương án thay thế low-latency.
 

@@ -50,11 +50,11 @@ score(u,i) = w_als·z_cf + w_bpr·z_bpr + w_txt·z_txt
 ### Kiến trúc
 
 ```text
-Input z(x) = [u_als||i_als||u_bpr||i_bpr||u_txt||i_txt   (L2-norm, 1664-d)
+Input z(x) = [u_als||i_als||u_bpr||i_bpr||u_txt||i_txt   (L2-norm, 1666-d)
               z_cf, z_bpr, z_txt                          (per-user, 3-d)
-              log1p(pop)/log1p(maxpop), log1p(hist)/log1p(maxhist)  (2-d)]   → 1669-d
+              log1p(pop)/log1p(maxpop), log1p(hist)/log1p(maxhist)  (2-d)]   → 1671-d
         ↓
-DCN cross (3 layers, tanh, no bias)  +  Deep MLP 1669→512→256→ReLU→128→1
+DCN cross (3 layers, tanh, no bias)  +  Deep MLP 1671→512→256→ReLU→128→1
         ↓
 score = deep(x) + mean(x_cross)      (residual cross readout)
 ```

@@ -64,6 +64,8 @@ python scripts/download_demo_artifacts.py
 - Tổng dung lượng: **~3.9 GB** (EF V3 model 36MB + SBERT embeddings 1.9GB + ALS/BPR factors 328MB + item metadata DB 725MB + user history DB 343MB + FAISS index 293MB + IDs/popularity).
 - Thời gian: 10–30 phút tuỳ tốc độ mạng.
 - Artifact sẽ nằm tại `artifacts/` (cùng cấp với `src/`).
+- `item_metadata.db` trên HF là bản cũ 725 MB (title phủ thấp); bản **metadata v4** dùng trong báo cáo nặng 8,1 GB, sinh từ kernel Kaggle `nguynteo/rebuild-item-metadata-datn` — tải về thay thế nếu cần đúng số liệu Ch.3 (title 99,95%).
+- `early_fusion_v3` cần thêm `artifacts/sbert/sbert_item_embeddings_768_f16.npy` (~3.8 GB). File này hiện chưa có trên HF; nếu thiếu, EF V3 sẽ báo `unavailable` và các model khác vẫn chạy bình thường.
 
 > **Nếu Hugging Face bị chặn (firewall):** tải thủ công từ https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data → giải nén vào `artifacts/`.
 
@@ -84,9 +86,9 @@ python scripts/run_demo.py --customer-id 12345 --top-k 10
 **Tham số:**
 | Tham số | Mặc định | Mô tả |
 |---|---|---|
-| `--customer-id` | 0 | User index (0 … 2.559.403) |
+| `--customer-id` | 12345 | User index phải có trong `user_ids` (0 … 2.559.403) |
 | `--top-k` | 10 | Số gợi ý trả về |
-| `--model` | als | Model: `als`, `bpr`, `late_fusion`, `early_fusion` |
+| `--model` | als | Model: `als`, `bpr`, `late_fusion`, `sbert`, `early_fusion_v3`, `deep_early`, … |
 
 **Ví dụ:**
 ```bash
@@ -106,9 +108,11 @@ uvicorn src.api.main:app --host 0.0.0.0 --port 8000
 - Endpoints:
   - `GET /health` — kiểm tra tình trạng
   - `GET /models` — danh sách model
-  - `POST /recommend` — gợi ý (customer_id, model, top_k, alpha)
-  - `GET /compare` — bảng so sánh model
-  - `GET /customer/{id}` — thông tin customer
+  - `POST /recommend` — gợi ý (customer_id hoặc user_idx, model, k, alpha)
+  - `GET /metrics` — metrics chuẩn từ `docs/results/per_user_stats.json` (5k/20k user)
+  - `GET /users/sample` — danh sách user mẫu
+  - `GET /items/{item_idx}` — metadata item
+  - `POST /simulate` — mô phỏng nhanh trên cache (không phải số liệu báo cáo)
 
 ### 3.3 Chạy từ Docker (tuỳ chọn)
 ```bash

@@ -7,12 +7,13 @@ Usage:
 
     # 2. Chạy demo
     python scripts/run_demo.py --customer-id 12345 --top-k 10
-    python scripts/run_demo.py --customer-id 12345 --model early_fusion --top-k 10
+    python scripts/run_demo.py --customer-id 12345 --model early_fusion_v3 --top-k 10
 """
 from __future__ import annotations
 
 import argparse
 import os
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -26,9 +27,10 @@ from src.serving.pipeline import RecommenderPipeline
 
 def main():
     ap = argparse.ArgumentParser(description="Demo inference recommender")
-    ap.add_argument("--customer-id", type=int, default=0, help="User index")
+    ap.add_argument("--customer-id", type=int, default=12345, help="User index (phải có trong user_ids)")
     ap.add_argument("--top-k", type=int, default=10, help="Số gợi ý")
-    ap.add_argument("--model", type=str, default="als", help="Model: als, bpr, late_fusion, early_fusion")
+    ap.add_argument("--model", type=str, default="als",
+                    help="Model: als, bpr, late_fusion, sbert, early_fusion_v3, deep_early, ...")
     args = ap.parse_args()
 
     if not ARTIFACTS_DIR.exists():
@@ -36,32 +38,40 @@ def main():
         print("Chạy trước: python scripts/download_demo_artifacts.py")
         sys.exit(1)
 
-    print(f"Đang tải pipeline (model={args.model})...")
-    pipe = RecommenderPipeline(cf_model_name=args.model, use_reranker=False)
+    model = "early_fusion_v3" if args.model == "early_fusion" else args.model
+    cf_name = "bpr" if model == "bpr" else "als"
+    print(f"Đang tải pipeline (model={model})...")
+    pipe = RecommenderPipeline(cf_model_name=cf_name, use_reranker=False)
     pipe.load()
 
     if not pipe._available:
         print("ERROR: Pipeline không khả dụng. Kiểm tra artifacts.")
         sys.exit(1)
 
-    print(f"\nGợi ý cho user_idx={args.customer_id}, top-{args.top_k}:")
-    print("-" * 60)
+    history: list[int] = []
+    hdb = ARTIFACTS_DIR / "user_history.db"
+    if hdb.exists():
+        try:
+            conn = sqlite3.connect(str(hdb))
+            row = conn.execute("SELECT items FROM history WHERE user_idx = ?",
+                               (args.customer_id,)).fetchone()
+            conn.close()
+            if row and row[0] is not None:
+                import numpy as np
+                history = [int(x) for x in np.frombuffer(row[0], dtype=np.int32)]
+        except Exception:
+            history = []
 
-    # Simple recommendation using CF factors
-    user_vec = pipe._user_cf_vec(args.customer_id)
-    if pipe.item_factors is not None:
-        scores = pipe.item_factors @ user_vec
-        top_idx = np.argsort(-scores)[:args.top_k]
-        for rank, idx in enumerate(top_idx, 1):
-            item_orig = int(pipe.item_ids[idx]) if pipe.item_ids is not None else int(idx)
-            print(f"  {rank:2d}. item_idx={idx:8d}  (orig={item_orig})  score={scores[idx]:.4f}")
-    else:
-        print("  Không có item factors.")
-
+    print(f"\nGợi ý cho user_idx={args.customer_id}, top-{args.top_k} (model={model}):")
     print("-" * 60)
-    print(f"Head status: {pipe.head_status}")
+    items = pipe.recommend(args.customer_id, user_history=history, k=args.top_k, model=model)
+    if not items:
+        print("  Không có gợi ý.")
+    for rank, item in enumerate(items, 1):
+        print(f"  {rank:2d}. item_id={item}")
+    print("-" * 60)
+    print(f"History: {len(history)} items | Head status: {pipe.head_status}")
 
 
 if __name__ == "__main__":
-    import numpy as np
     main()

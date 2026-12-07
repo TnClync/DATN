@@ -96,7 +96,7 @@ def build_visual_diagram():
     # =========================================================================
     draw_rect(ax, 50, 50, 1800, 210, bg="#F8FAFC", border=C_LINE_LIGHT, lw=1.0, r=8, z=1)
     ax.text(70, 235, "Layer 1: Multi-Modal Feature Embedding Layer", fontsize=12, fontweight="bold", color="#0F172A")
-    ax.text(1830, 235, r"Embedding Dimension $D = 1669$", ha="right", fontsize=11, fontweight="bold", color="#1E40AF")
+    ax.text(1830, 235, r"Embedding Dimension $D = 1671$", ha="right", fontsize=11, fontweight="bold", color="#1E40AF")
 
     # Fields list: (Title, Subtext, Shape, Cells, Color, X_pos, Width)
     fields = [
@@ -123,7 +123,7 @@ def build_visual_diagram():
     # 2. FEATURE CONCATENATION BAR (y: 280 -> 330)
     # =========================================================================
     draw_rect(ax, 100, 280, 1700, 50, bg=C_WHITE, border=C_LINE, lw=1.4, r=6, z=3)
-    ax.text(950, 305, r"Concatenated Dense Vector $\mathbf{x}_0 = [\mathbf{u}_{\mathrm{ALS}} \parallel \mathbf{v}_{\mathrm{ALS}} \parallel \mathbf{u}_{\mathrm{BPR}} \parallel \mathbf{v}_{\mathrm{BPR}} \parallel \mathbf{u}_{\mathrm{txt}} \parallel \mathbf{v}_{\mathrm{txt}} \parallel \mathbf{c}_{\mathrm{ctx}}] \in \mathbb{R}^{1669}$",
+    ax.text(950, 305, r"Concatenated Dense Vector $\mathbf{x}_0 = [\mathbf{u}_{\mathrm{ALS}} \parallel \mathbf{v}_{\mathrm{ALS}} \parallel \mathbf{u}_{\mathrm{BPR}} \parallel \mathbf{v}_{\mathrm{BPR}} \parallel \mathbf{u}_{\mathrm{txt}} \parallel \mathbf{v}_{\mathrm{txt}} \parallel \mathbf{c}_{\mathrm{ctx}}] \in \mathbb{R}^{1671}$",
             ha="center", va="center", fontsize=11, fontweight="bold", color="#0F172A", zorder=4)
 
     # Bifurcation arrows from concat into Two Parallel Streams
@@ -208,7 +208,7 @@ def build_visual_diagram():
 
     # Global Mean Pooling Readout
     draw_rect(ax, 80, 865, 820, 50, bg=C_WHITE, border=C_CROSS_BORDER, lw=1.2, r=6)
-    ax.text(490, 890, r"Global Mean Pooling Readout:  $\bar{x}_{\mathrm{cross}} = \frac{1}{D} \sum_{k=1}^{1669} x_{3,k} \in \mathbb{R}^1$",
+    ax.text(490, 890, r"Global Mean Pooling Readout:  $\bar{x}_{\mathrm{cross}} = \frac{1}{D} \sum_{k=1}^{1671} x_{3,k} \in \mathbb{R}^1$",
             ha="center", va="center", fontsize=10.5, fontweight="bold", color=C_CROSS_DARK)
     draw_arrow(ax, (590, 840), (590, 865), color=C_CROSS_BORDER, lw=1.4)
 
@@ -219,7 +219,7 @@ def build_visual_diagram():
 
     # Visual Neural Network Layers with ACTUAL NEURON CIRCLES and SYNAPSES!
     mlp_tiers = [
-        ("Dense Layer 1 (1669 → 512, ReLU, Drop 0.2)", 512, 7, 435),
+        ("Dense Layer 1 (1671 → 512, ReLU, Drop 0.2)", 512, 7, 435),
         ("Dense Layer 2 (512 → 256, ReLU, Drop 0.1)", 256, 5, 585),
         ("Dense Layer 3 (256 → 128, ReLU)", 128, 4, 735),
     ]

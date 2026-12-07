@@ -16,6 +16,7 @@ import ModelArchitectureDiagram from './components/ModelArchitectureDiagram';
 import type { Product, SampleUser, ResolvedUser, SimResult } from './types';
 
 const MODELS = [
+  { id: 'early_fusion_v3', name: 'Early Fusion V3 (DCN, main model)', type: 'Deep Hybrid', desc: 'DCN over ALS/BPR/SBERT + z-scores + popularity (Recall@10 0.9004, N=5000)' },
   { id: 'ensemble', name: 'Stacked Ensemble (all models)', type: 'Deep Hybrid', desc: 'Weighted blend of the trained models (CF + SBERT + graph + deep heads)' },
   { id: 'light_gated', name: 'Light Gated Late Fusion', type: 'Deep Hybrid', desc: 'Neural gate learns a per-(user,item) fusion weight' },
   { id: 'deep_early', name: 'Deep Early Fusion (DCN)', type: 'Deep Hybrid', desc: 'Cross-network over [user_cf, item_cf, item_sbert]' },

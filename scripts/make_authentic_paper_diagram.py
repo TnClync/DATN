@@ -77,7 +77,7 @@ def build_paper_diagram():
     # =========================================================================
     draw_rect(ax, 60, 60, 1480, 175, bg=C_FILL_MAIN, border=C_LINE_LIGHT, lw=1.0, r=6, z=1)
     ax.text(80, 215, "Feature Embedding & Representation Layer", fontsize=11, fontweight="bold", color=C_TEXT_MAIN)
-    ax.text(1520, 215, r"$\mathbf{x}_0 \in \mathbb{R}^{1669}$", ha="right", fontsize=11, fontweight="bold", color=C_TEXT_MAIN)
+    ax.text(1520, 215, r"$\mathbf{x}_0 \in \mathbb{R}^{1671}$", ha="right", fontsize=11, fontweight="bold", color=C_TEXT_MAIN)
 
     # 4 Input Embedding Blocks
     # [1] ALS CF
@@ -115,7 +115,7 @@ def build_paper_diagram():
 
     # Concat bar
     draw_rect(ax, 150, 280, 1300, 45, bg=C_WHITE, border=C_LINE, lw=1.2, r=4)
-    ax.text(800, 302, r"$\mathbf{x}_0 = [\mathbf{u}_{\mathrm{ALS}} \parallel \mathbf{v}_{\mathrm{ALS}} \parallel \mathbf{u}_{\mathrm{BPR}} \parallel \mathbf{v}_{\mathrm{BPR}} \parallel \mathbf{u}_{\mathrm{txt}} \parallel \mathbf{v}_{\mathrm{txt}} \parallel \mathbf{c}_{\mathrm{ctx}}] \in \mathbb{R}^{1669}$",
+    ax.text(800, 302, r"$\mathbf{x}_0 = [\mathbf{u}_{\mathrm{ALS}} \parallel \mathbf{v}_{\mathrm{ALS}} \parallel \mathbf{u}_{\mathrm{BPR}} \parallel \mathbf{v}_{\mathrm{BPR}} \parallel \mathbf{u}_{\mathrm{txt}} \parallel \mathbf{v}_{\mathrm{txt}} \parallel \mathbf{c}_{\mathrm{ctx}}] \in \mathbb{R}^{1671}$",
             ha="center", va="center", fontsize=10.5, fontweight="bold", color=C_TEXT_MATH)
 
     # Split arrows into Two Streams
@@ -133,33 +133,33 @@ def build_paper_diagram():
     # Cross Layer 1 (y: 425 -> 530)
     draw_rect(ax, 180, 425, 560, 105, bg=C_WHITE, border=C_LINE, lw=1.0, r=4)
     ax.text(205, 508, "Cross Layer 1", fontsize=9.5, fontweight="bold")
-    ax.text(720, 508, r"$\mathbf{W}_0 \in \mathbb{R}^{1669 \times 1669}$", ha="right", fontsize=8.5, color=C_TEXT_MUTED)
+    ax.text(720, 508, r"$\mathbf{W}_0 \in \mathbb{R}^{1671 \times 1671}$", ha="right", fontsize=8.5, color=C_TEXT_MUTED)
     ax.text(460, 475, r"$\mathbf{x}_1 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_0 \mathbf{x}_0) + \mathbf{x}_0$", fontsize=11, fontweight="bold", color=C_TEXT_MATH, ha="center")
-    ax.text(460, 443, r"Degree-2 explicit feature crosses ($\mathbf{x}_1 \in \mathbb{R}^{1669}$)", fontsize=8.5, color=C_TEXT_MUTED, ha="center")
+    ax.text(460, 443, r"Degree-2 explicit feature crosses ($\mathbf{x}_1 \in \mathbb{R}^{1671}$)", fontsize=8.5, color=C_TEXT_MUTED, ha="center")
 
     draw_arrow(ax, (460, 530), (460, 560))
 
     # Cross Layer 2 (y: 560 -> 665)
     draw_rect(ax, 180, 560, 560, 105, bg=C_WHITE, border=C_LINE, lw=1.0, r=4)
     ax.text(205, 643, "Cross Layer 2", fontsize=9.5, fontweight="bold")
-    ax.text(720, 643, r"$\mathbf{W}_1 \in \mathbb{R}^{1669 \times 1669}$", ha="right", fontsize=8.5, color=C_TEXT_MUTED)
+    ax.text(720, 643, r"$\mathbf{W}_1 \in \mathbb{R}^{1671 \times 1671}$", ha="right", fontsize=8.5, color=C_TEXT_MUTED)
     ax.text(460, 610, r"$\mathbf{x}_2 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_1 \mathbf{x}_1) + \mathbf{x}_1$", fontsize=11, fontweight="bold", color=C_TEXT_MATH, ha="center")
-    ax.text(460, 578, r"Degree-3 explicit feature crosses ($\mathbf{x}_2 \in \mathbb{R}^{1669}$)", fontsize=8.5, color=C_TEXT_MUTED, ha="center")
+    ax.text(460, 578, r"Degree-3 explicit feature crosses ($\mathbf{x}_2 \in \mathbb{R}^{1671}$)", fontsize=8.5, color=C_TEXT_MUTED, ha="center")
 
     draw_arrow(ax, (460, 665), (460, 695))
 
     # Cross Layer 3 (y: 695 -> 800)
     draw_rect(ax, 180, 695, 560, 105, bg=C_WHITE, border=C_LINE, lw=1.0, r=4)
     ax.text(205, 778, "Cross Layer 3", fontsize=9.5, fontweight="bold")
-    ax.text(720, 778, r"$\mathbf{W}_2 \in \mathbb{R}^{1669 \times 1669}$", ha="right", fontsize=8.5, color=C_TEXT_MUTED)
+    ax.text(720, 778, r"$\mathbf{W}_2 \in \mathbb{R}^{1671 \times 1671}$", ha="right", fontsize=8.5, color=C_TEXT_MUTED)
     ax.text(460, 745, r"$\mathbf{x}_3 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_2 \mathbf{x}_2) + \mathbf{x}_2$", fontsize=11, fontweight="bold", color=C_TEXT_MATH, ha="center")
-    ax.text(460, 713, r"Degree-4 explicit feature crosses ($\mathbf{x}_3 \in \mathbb{R}^{1669}$)", fontsize=8.5, color=C_TEXT_MUTED, ha="center")
+    ax.text(460, 713, r"Degree-4 explicit feature crosses ($\mathbf{x}_3 \in \mathbb{R}^{1671}$)", fontsize=8.5, color=C_TEXT_MUTED, ha="center")
 
     draw_arrow(ax, (460, 800), (460, 825))
 
     # Readout A: Global Mean Pooling
     draw_rect(ax, 180, 825, 560, 42, bg=C_WHITE, border=C_LINE, lw=1.0, r=4)
-    ax.text(460, 846, r"$\bar{x}_{\mathrm{cross}} = \frac{1}{D} \sum_{k=1}^{1669} x_{3,k} \in \mathbb{R}^1$",
+    ax.text(460, 846, r"$\bar{x}_{\mathrm{cross}} = \frac{1}{D} \sum_{k=1}^{1671} x_{3,k} \in \mathbb{R}^1$",
             ha="center", va="center", fontsize=9.5, fontweight="bold", color=C_TEXT_MATH)
 
     # ----------------- STREAM B: Deep MLP Network (Right) -----------------
@@ -170,7 +170,7 @@ def build_paper_diagram():
     # Dense 1 (y: 425 -> 530)
     draw_rect(ax, 860, 425, 560, 105, bg=C_WHITE, border=C_LINE, lw=1.0, r=4)
     ax.text(885, 508, "Dense Layer 1", fontsize=9.5, fontweight="bold")
-    ax.text(1400, 508, r"$1669 \to 512$", ha="right", fontsize=8.5, color=C_TEXT_MUTED)
+    ax.text(1400, 508, r"$1671 \to 512$", ha="right", fontsize=8.5, color=C_TEXT_MUTED)
     ax.text(1140, 475, r"$\mathbf{h}_1 = \mathrm{Dropout}_{0.2}(\mathrm{ReLU}(\mathbf{W}_1 \mathbf{x}_0 + \mathbf{b}_1))$", fontsize=10.5, fontweight="bold", color=C_TEXT_MATH, ha="center")
     ax.text(1140, 443, r"Linear projection + ReLU + 20% Dropout ($\mathbf{h}_1 \in \mathbb{R}^{512}$)", fontsize=8.5, color=C_TEXT_MUTED, ha="center")
 

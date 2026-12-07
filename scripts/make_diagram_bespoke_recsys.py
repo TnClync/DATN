@@ -3,7 +3,7 @@
 Bespoke Publication-Quality Architecture Diagram for Deep Hybrid Recommender (Early Fusion V3).
 Original design tailored specifically for E-Commerce Recommendation:
 - Dual-Tower Multi-Modal Input Space (User Sphere & Item Candidate Sphere)
-- 1,669-dimensional Feature Concatenation & L2-Normalization Bar
+- 1,671-dimensional Feature Concatenation & L2-Normalization Bar
 - Symmetrical Dual-Stream Engine:
     * Left Stream: Explicit High-Order DCN-V2 Feature Cross Network (Vertical Stacking with recursive loops)
     * Right Stream: Pyramid Deep MLP Non-Linear Representation Network (Tapering Dense Blocks)
@@ -181,7 +181,7 @@ def build_bespoke_diagram():
     ax.text(60, 138, r"• Train history sequence $\mathcal{H}_u = (i_1, i_2, \dots, i_t)$, $t = |\mathcal{H}_u| \geq 3$ interactions", fontsize=8.2, color=C_SLATE_DARK)
     ax.text(60, 118, "• Active User Base: 2,559,404 users across Amazon categories (15.7M ratings)", fontsize=8.2, color=C_SLATE_MID)
     ax.text(60, 98, "• Leak-Free Constraint: Profiles strictly built on train splits; val/test strictly held out", fontsize=8.2, color="#047857")
-    ax.text(60, 78, r"• User Representation Dimension: $32 + 32 + 768 = \mathbf{832\text{ dimensions}}$", fontsize=8.5, fontweight="bold", color=C_USER_DARK)
+    ax.text(60, 78, r"• User Representation Dimension: $32 + 33 + 768 = \mathbf{833\text{ dimensions}}$", fontsize=8.5, fontweight="bold", color=C_USER_DARK)
 
     # 1B. Item Candidate Space (Bottom Right)
     draw_container(ax, 1390, 40, 580, 310, "B. ITEM CANDIDATE MULTI-MODAL SPACE", "Candidate i", C_ITEM_BG, C_ITEM_BORDER)
@@ -212,7 +212,7 @@ def build_bespoke_diagram():
     ax.text(1420, 138, r"• Candidate Pool: $\mathcal{U} = \mathrm{Top60(ALS)} \cup \mathrm{Top60(GCN)} \cup \mathrm{Top60(SBERT)} \cup \mathrm{Top15(Pop)}$", fontsize=8.2, color=C_SLATE_DARK)
     ax.text(1420, 118, "• Total Item Catalog: 2,464,371 items (Metadata rebuild v4: 3.69M records)", fontsize=8.2, color=C_SLATE_MID)
     ax.text(1420, 98, r"• Deduplicated candidate set size: $|\mathcal{U}| \approx 140 - 220$ items per user query", fontsize=8.2, color="#1D4ED8")
-    ax.text(1420, 78, r"• Item Representation Dimension: $32 + 32 + 768 = \mathbf{832\text{ dimensions}}$", fontsize=8.5, fontweight="bold", color=C_ITEM_DARK)
+    ax.text(1420, 78, r"• Item Representation Dimension: $32 + 33 + 768 = \mathbf{833\text{ dimensions}}$", fontsize=8.5, fontweight="bold", color=C_ITEM_DARK)
 
     # 1C. Interaction & Statistics Bridge (Center Bottom)
     draw_container(ax, 640, 40, 720, 310, "C. DYNAMIC INTERACTION & CONTEXT ENGINE", "Context z", C_CTX_BG, C_CTX_BORDER)
@@ -232,7 +232,7 @@ def build_bespoke_diagram():
             ha="center", fontsize=8.2, color=C_SLATE_MID)
     ax.text(1000, 102, "Popularity & Activity priors: log1p(item_interaction_count) and log1p(user_history_length)",
             ha="center", fontsize=8.2, color=C_SLATE_DARK)
-    ax.text(1000, 78, r"Total Dimensionality:  $832 \text{ (User)} + 832 \text{ (Item)} + 5 \text{ (Context)} = \mathbf{1,669\text{ Dimensions}}$",
+    ax.text(1000, 78, r"Total Dimensionality:  $833 \text{ (User)} + 833 \text{ (Item)} + 5 \text{ (Context)} = \mathbf{1,671\text{ Dimensions}}$",
             ha="center", fontsize=9.5, fontweight="bold", color="#78350F")
 
     # =========================================================================
@@ -262,7 +262,7 @@ def build_bespoke_diagram():
     draw_arrow(ax, (1680, 350), (1680, 390), color=C_ITEM_DARK, lw=1.6)
 
     # Output annotation of Concat Bar
-    ax.text(1000, 465, r"$\mathbf{x}_0 = [\mathbf{u}_{\mathrm{ALS}} \parallel \mathbf{v}_{\mathrm{ALS}} \parallel \mathbf{u}_{\mathrm{BPR}} \parallel \mathbf{v}_{\mathrm{BPR}} \parallel \mathbf{u}_{\mathrm{txt}} \parallel \mathbf{v}_{\mathrm{txt}} \parallel \mathbf{z} \parallel \mathbf{ctx}] \in \mathbb{R}^{1669}$",
+    ax.text(1000, 465, r"$\mathbf{x}_0 = [\mathbf{u}_{\mathrm{ALS}} \parallel \mathbf{v}_{\mathrm{ALS}} \parallel \mathbf{u}_{\mathrm{BPR}} \parallel \mathbf{v}_{\mathrm{BPR}} \parallel \mathbf{u}_{\mathrm{txt}} \parallel \mathbf{v}_{\mathrm{txt}} \parallel \mathbf{z} \parallel \mathbf{ctx}] \in \mathbb{R}^{1671}$",
             ha="center", fontsize=10.5, fontweight="bold", color="#0F172A")
 
     # =========================================================================
@@ -276,7 +276,7 @@ def build_bespoke_diagram():
     ax.add_patch(p_cl1)
     ax.text(130, 925, "Cross Layer 1 (Degree-2 Feature Cross)", fontsize=9.5, fontweight="bold", color=C_CROSS_DARK)
     ax.text(500, 898, r"$\mathbf{x}_1 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_0 \mathbf{x}_0) + \mathbf{x}_0$", fontsize=11, fontweight="bold", color="#6D28D9", ha="center")
-    ax.text(870, 925, r"$\mathbf{W}_0 \in \mathbb{R}^{1669 \times 1669}$", ha="right", fontsize=8.5, color=C_SLATE_MID)
+    ax.text(870, 925, r"$\mathbf{W}_0 \in \mathbb{R}^{1671 \times 1671}$", ha="right", fontsize=8.5, color=C_SLATE_MID)
     ax.text(500, 868, "Binds pairwise combinations of CF latent factors and semantic text tokens", ha="center", fontsize=8, color=C_SLATE_MID)
 
     # Cross Layer 2
@@ -284,7 +284,7 @@ def build_bespoke_diagram():
     ax.add_patch(p_cl2)
     ax.text(130, 790, "Cross Layer 2 (Degree-3 Feature Cross)", fontsize=9.5, fontweight="bold", color=C_CROSS_DARK)
     ax.text(500, 763, r"$\mathbf{x}_2 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_1 \mathbf{x}_1) + \mathbf{x}_1$", fontsize=11, fontweight="bold", color="#6D28D9", ha="center")
-    ax.text(870, 790, r"$\mathbf{W}_1 \in \mathbb{R}^{1669 \times 1669}$", ha="right", fontsize=8.5, color=C_SLATE_MID)
+    ax.text(870, 790, r"$\mathbf{W}_1 \in \mathbb{R}^{1671 \times 1671}$", ha="right", fontsize=8.5, color=C_SLATE_MID)
     ax.text(500, 733, "Propagates triplet interactions: CF behavior × Category semantics × Popularity", ha="center", fontsize=8, color=C_SLATE_MID)
 
     # Cross Layer 3
@@ -292,7 +292,7 @@ def build_bespoke_diagram():
     ax.add_patch(p_cl3)
     ax.text(130, 655, "Cross Layer 3 (Degree-4 Feature Cross)", fontsize=9.5, fontweight="bold", color=C_CROSS_DARK)
     ax.text(500, 628, r"$\mathbf{x}_3 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_2 \mathbf{x}_2) + \mathbf{x}_2$", fontsize=11, fontweight="bold", color="#6D28D9", ha="center")
-    ax.text(870, 655, r"$\mathbf{W}_2 \in \mathbb{R}^{1669 \times 1669}$", ha="right", fontsize=8.5, color=C_SLATE_MID)
+    ax.text(870, 655, r"$\mathbf{W}_2 \in \mathbb{R}^{1671 \times 1671}$", ha="right", fontsize=8.5, color=C_SLATE_MID)
     ax.text(500, 598, "Captures high-order multi-modal resonance without combinatorial explosion", ha="center", fontsize=8, color=C_SLATE_MID)
 
     # Arrows between Cross layers
@@ -307,19 +307,19 @@ def build_bespoke_diagram():
     p_cpool = FancyBboxPatch((110, 515), 780, 45, boxstyle="round,pad=0,rounding_size=6",
                              facecolor="#EDE9FE", edgecolor="#8B5CF6", lw=1.0, zorder=3)
     ax.add_patch(p_cpool)
-    ax.text(500, 537, r"Global Mean Readout:  $\bar{x}_{\mathrm{cross}} = \frac{1}{D} \sum_{k=1}^{1669} x_{3,k} \in \mathbb{R}^1$",
+    ax.text(500, 537, r"Global Mean Readout:  $\bar{x}_{\mathrm{cross}} = \frac{1}{D} \sum_{k=1}^{1671} x_{3,k} \in \mathbb{R}^1$",
             ha="center", fontsize=9.8, fontweight="bold", color=C_CROSS_DARK)
     draw_arrow(ax, (500, 580), (500, 560), color=C_CROSS_DARK, lw=1.5)
 
     # Branch B: Deep Non-Linear Feature Representation (Right Engine)
     draw_container(ax, 1080, 500, 840, 500, "STREAM B: PYRAMID DEEP NON-LINEAR REPRESENTATION (MLP)", "Implicit Dense Layers", C_DEEP_BG, C_DEEP_BORDER)
 
-    # Dense 1: 1669 -> 512
+    # Dense 1: 1671 -> 512
     p_dl1 = FancyBboxPatch((1110, 850), 780, 95, boxstyle="round,pad=0,rounding_size=8", facecolor=C_WHITE, edgecolor=C_DEEP_BORDER, lw=1.1, zorder=3)
     ax.add_patch(p_dl1)
     ax.text(1130, 925, "Dense Layer 1 (Dimension Compression)", fontsize=9.5, fontweight="bold", color=C_DEEP_DARK)
     ax.text(1500, 898, r"$\mathbf{h}_1 = \mathrm{Dropout}_{0.2}\left(\mathrm{ReLU}(\mathbf{W}_1 \mathbf{x}_0 + \mathbf{b}_1)\right) \in \mathbb{R}^{512}$", fontsize=10.5, fontweight="bold", color="#3730A3", ha="center")
-    ax.text(1870, 925, r"$1669 \to 512$", ha="right", fontsize=9, fontweight="bold", color=C_SLATE_MID)
+    ax.text(1870, 925, r"$1671 \to 512$", ha="right", fontsize=9, fontweight="bold", color=C_SLATE_MID)
     ax.text(1500, 868, "Substantial non-linear dimensional projection with aggressive 20% feature dropout", ha="center", fontsize=8, color=C_SLATE_MID)
 
     # Dense 2: 512 -> 256
@@ -416,7 +416,7 @@ def build_bespoke_diagram():
     ribbon_str = (
         r"$\mathbf{Catalog:}$ 2,464,371 items   $\vert$   "
         r"$\mathbf{Users:}$ 2,559,404   $\vert$   "
-        r"$\mathbf{Input:}$ $\mathbf{x}_0 \in \mathbb{R}^{1669}$   $\vert$   "
+        r"$\mathbf{Input:}$ $\mathbf{x}_0 \in \mathbb{R}^{1671}$   $\vert$   "
         r"$\mathbf{Cross:}$ 3 Layers (Degree 4)   $\vert$   "
         r"$\mathbf{Deep:}$ 512-256-128-1   $\vert$   "
         r"$\mathbf{Softmax:}$ $\tau = 0.20$   $\vert$   "

@@ -19,6 +19,7 @@ def test_models():
     assert r.status_code == 200
     ids = [m["id"] for m in r.json()["models"]]
     assert "late_fusion" in ids
+    assert "early_fusion_v3" in ids
 
 
 def test_recommend():

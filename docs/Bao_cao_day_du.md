@@ -107,7 +107,7 @@ Hệ thống khuyến nghị (Recommender System — RS) là thành phần cốt
 ## 1.3 Đóng góp chính của đồ án
 
 - **RGH (CF-Anchored Residual Gated Hybrid)**: kiến trúc neo CF + gated residual + DCN-V2 + listwise loss; bản v4 (sau khi sửa mapping không gian CF ↔ graph) đạt HR@10 = **0.7983**, NDCG@10 = 0.6374 trên holdout N=7500 — **+5,68 điểm** so với LightGCN (0.7415) và **+0,3196** so với ALS đo trên cùng benchmark (0.4787, coverage 62,29% user).
-- **Late Fusion V2** (`score = w_als·z_als + w_bpr·z_bpr + w_txt·z_txt`, simplex tune 0.05 trên validation theo HR@10) và **Early Fusion V2** (1669-dim input, DCN cross 3 layers + deep MLP, listwise CE 1 pos + 40 negs).
+- **Late Fusion V2** (`score = w_als·z_als + w_bpr·z_bpr + w_txt·z_txt`, simplex tune 0.05 trên validation theo HR@10) và **Early Fusion V2** (1671-dim input, DCN cross 3 layers + deep MLP, listwise CE 1 pos + 40 negs).
 - **LambdaRank Two-Stage** (HR@10 = 0.8028) và **Stacked Ensemble** (HR@10 = 0.8016) — hai phương án thay thế sát nút RGH (chênh dưới 0,5 điểm), cho thấy tín hiệu chính nằm ở **feature fusion**, không chỉ ở kiến trúc mạng.
 - **Protocol nghiêm ngặt**: tune trên validation, test 1 lần, bootstrap CI, paired Wilcoxon, ablation H1–H6, error analysis.
 - **Rebuild metadata** từ `nguynteo/finaldata` qua asin (kernel PySpark CPU public) — giải quyết content branch yếu do DB metadata lỗi.
@@ -467,9 +467,9 @@ score(u,i) = 0,35·z_cf + 0,35·z_bpr + 0,30·z_txt
 ## 6.3 Early Fusion V3 — mô hình triển khai chính
 
 ![Early Fusion V3](figures/fig_6_4_early_fusion.png)
-*Hình 6.4 — Early Fusion V3: vector 1.669 chiều đi vào hai nhánh song song (cross network 3 lớp và deep MLP 512→256→128), cộng residual rồi tối ưu bằng listwise sampled softmax.*
+*Hình 6.4 — Early Fusion V3: vector 1.671 chiều đi vào hai nhánh song song (cross network 3 lớp và deep MLP 512→256→128), cộng residual rồi tối ưu bằng listwise sampled softmax.*
 
-**Đầu vào 1.669 chiều — và vì sao không phải 3 chiều:**
+**Đầu vào 1.671 chiều — và vì sao không phải 3 chiều:**
 
 | Thành phần | Số chiều | Vì sao cần |
 |---|---:|---|
@@ -478,18 +478,18 @@ score(u,i) = 0,35·z_cf + 0,35·z_bpr + 0,30·z_txt
 | `u_txt ‖ i_txt` | 768 + 768 | Ngữ nghĩa văn bản; L2-norm trước khi ghép |
 | `z_cf, z_bpr, z_txt` | 3 | Điểm đã chuẩn hoá per-user — để mô hình **so sánh** được ba nhánh |
 | `log1p(pop)/max`, `log1p(hist)/max` | 2 | Bối cảnh: item phổ biến và độ dài lịch sử user |
-| **Tổng** | **1.669** | `2·(32+32+768) + 5 = 1.669` |
+| **Tổng** | **1.671** | `2·(32+33+768) + 5 = 1.671` |
 
 Quyết định thiết kế quan trọng nhất: **ghép embedding thô thay vì chỉ 3 điểm fusion**. Nếu chỉ đưa 3 điểm vào, mô hình chỉ có thể học *trọng số tuyến tính* — đúng bằng Late Fusion. Việc giữ embedding thô cho phép cross network học tương tác kiểu "khi CF score cao **và** item thuộc category X thì tin CF hơn" — loại tương tác mà Late Fusion không biểu diễn được.
 
 **Kiến trúc (đúng như code `kaggle/account12_early_fusion_v3/train_early_fusion_v3.py`):**
 
 ```
-x₀ = input (1.669)
+x₀ = input (1.671)
 # nhánh 1 — cross network, 3 lớp, residual
-xₗ₊₁ = x₀ ⊙ tanh(Wₗ xₗ) + xₗ          Wₗ: 1.669 × 1.669, không bias, init N(0, 0.02)
+xₗ₊₁ = x₀ ⊙ tanh(Wₗ xₗ) + xₗ          Wₗ: 1.671 × 1.671, không bias, init N(0, 0.02)
 # nhánh 2 — deep MLP
-h = ReLU(W₁x + b₁)  [1.669 → 512]  → dropout 0,2
+h = ReLU(W₁x + b₁)  [1.671 → 512]  → dropout 0,2
   = ReLU(W₂h + b₂)  [512 → 256]    → dropout 0,1
   = ReLU(W₃h + b₃)  [256 → 128]    → W₄ [128 → 1]
 # readout
@@ -646,7 +646,7 @@ Nếu chỉ chọn mô hình tốt nhất, báo cáo sẽ dừng ở Early Fusio
 
 # CHƯƠNG 8 — KẾT QUẢ THỰC NGHIỆM VÀ LẬP LUẬN
 
-## 8.1 Bảng tổng hợp (mẫu — điền số cuối)
+## 8.1 Bảng tổng hợp kết quả
 
 | Model | Giao thức | HR@10 | NDCG@10 | MRR | Δ vs ALS | Δ vs Ensemble |
 |---|---|---|---|---|---|---|
@@ -884,7 +884,7 @@ Kernel `eval-per-user-datn` cung cấp thống kê thắng/thua/hoà (mục 8.6c
 
 **Diễn giải lỗi điển hình (suy ra từ coverage và tín hiệu):**
 - **EF thua ALS (~377 user):** khả năng thuộc nhóm có lịch sử CF rất dày và đặc trưng content nhiễu/không phân biệt; mô hình deep đôi khi "over-correct" trên tín hiệu phụ.
-- **EF thắng ALS nhiều nhất ở đâu:** user ít lịch sử hoặc thiếu factor CF (37,71% trong không gian CF) — các nhánh SBERT, popularity, history length trong vector 1.669-d vẫn cung cấp tín hiệu.
+- **EF thắng ALS nhiều nhất ở đâu:** user ít lịch sử hoặc thiếu factor CF (37,71% trong không gian CF) — các nhánh SBERT, popularity, history length trong vector 1.671-d vẫn cung cấp tín hiệu.
 - **RGH thua GBDT ~0,4 điểm:** cùng 6 đặc trưng, LightGBM (LambdaRank) nắm bắt tương tác phi tuyến tabular tốt không kém DCN nhỏ; cho thấy trần hiệu năng trên feature set này ~0,80–0,803.
 
 ## 9.3 Phân tích theo coverage và cold-ish user
@@ -924,7 +924,7 @@ Hệ thống triển khai tuân thủ đúng kiến trúc đã đánh giá offli
 
 1. **Stage 1 — Retrieval:** lấy ứng viên từ các nguồn đã có sẵn embedding/factor (ALS/BPR, LightGCN, SBERT ANN/FAISS) → union → dedup → ~100–250 ứng viên.
 2. **Stage 2 — Scoring:**
-   - *Mô hình chính (Early Fusion V3):* dựng vector 1.669-d cho từng (user, candidate), chuẩn hoá L2 cho embedding và z-score per-user cho điểm, một forward pass cho batch ứng viên.
+   - *Mô hình chính (Early Fusion V3):* dựng vector 1.671-d cho từng (user, candidate), chuẩn hoá L2 cho embedding và z-score per-user cho điểm, một forward pass cho batch ứng viên.
    - *Mô hình nghiên cứu (RGH v4):* tính `z_cf, z_gcn, z_txt`, vector 6-d, `score = a_cf·z_cf + a_gcn·z_gcn + a_txt·z_txt + g·Δ`.
 3. **Fallback:** với user không có factor CF (37,71%), nhánh CF trả 0 và mô hình dựa vào BPR/SBERT/popularity/history — không trả về lỗi.
 
@@ -1102,7 +1102,7 @@ DATN/
 | **LightGCN** | 32-d, 2–3 lớp lan truyền đồ thị |
 | **SBERT v2** | `sentence-transformers` (encoder 768-d), metadata-only (title/brand/category/description), user = mean(train history) |
 | **Late Fusion V3** | `score = 0,35·z_cf + 0,35·z_bpr + 0,30·z_txt`; grid simplex step 0,05, chọn HR@10 validation |
-| **Early Fusion V3** | input 1.669-d; cross 3 lớp (1.669×1.669, no bias, init N(0,0.02), tanh); deep 1669→512→256→128→1, dropout 0,2/0,1; listwise CE, 1 pos + 40 neg, batch 64 nhóm; AdamW lr 1e-3, wd 1e-4, grad-clip 1,0; ≤10 epoch, chọn NDCG@10 validation |
+| **Early Fusion V3** | input 1.671-d; cross 3 lớp (1.671×1.671, no bias, init N(0,0.02), tanh); deep 1671→512→256→128→1, dropout 0,2/0,1; listwise CE, 1 pos + 40 neg, batch 64 nhóm; AdamW lr 1e-3, wd 1e-4, grad-clip 1,0; ≤10 epoch, chọn NDCG@10 validation |
 | **RGH v4** | 6 đặc trưng `[z_als,z_bpr,z_gcn,z_txt,z_als−z_gcn,z_als·z_txt]`; neo khởi tạo a_cf 0,60 / a_gcn 0,30 / a_txt 0,10 (học được → 0,735 / 0,499 / 0,299); 2 lớp cross (tanh) + MLP 6→64→32→1, dropout 0,1; gate 6→32→1, bias −2,5; AdamW lr/weight decay theo kernel, cosine schedule, 20 epoch; listwise/softmax objective |
 | **LambdaRank / Stacked** | Cùng 6 đặc trưng; LightGBM LambdaRank (NDCG@10); meta-learner trên OOF predictions |
 
