@@ -1,0 +1,100 @@
+% =========================================================================
+% Early Fusion V3 Architecture in TikZ (IEEE / ACM Research Paper Style)
+% Compile with pdflatex / xelatex
+% Required packages: \usepackage{tikz}, \usetikzlibrary{shapes,arrows.meta,positioning,calc,fit}
+% =========================================================================
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    node distance=0.8cm and 0.6cm,
+    font=\small\sffamily,
+    % Styles
+    block/.style={rectangle, draw=blue!60!black, fill=blue!5, rounded corners=3pt, line width=0.8pt, align=center, inner sep=5pt},
+    crossblock/.style={rectangle, draw=purple!70!black, fill=purple!5, rounded corners=3pt, line width=0.8pt, align=center, inner sep=4pt},
+    deepblock/.style={rectangle, draw=blue!80!black, fill=blue!8, rounded corners=3pt, line width=0.8pt, align=center, inner sep=4pt},
+    op/.style={circle, draw=orange!80!black, fill=orange!15, line width=1pt, inner sep=2pt, font=\bfseries\normalsize},
+    lossblock/.style={rectangle, draw=red!70!black, fill=red!5, rounded corners=4pt, line width=1pt, align=center, inner sep=6pt},
+    dimtag/.style={font=\scriptsize\color{black!70}},
+    commenttag/.style={font=\scriptsize\color{blue!70!black}}
+]
+
+    % Layer 1: Inputs
+    \node[block, fill=blue!5] (als) {$\mathbf{u}_{\text{ALS}} \parallel \mathbf{v}_{\text{ALS}}$\\ \dimtag{64-d}};
+    \node[block, fill=blue!5, right=0.35cm of als] (bpr) {$\mathbf{u}_{\text{BPR}} \parallel \mathbf{v}_{\text{BPR}}$\\ \dimtag{64-d}};
+    \node[block, fill=teal!10, draw=teal!60!black, right=0.35cm of bpr] (sbert) {$\mathbf{u}_{\text{txt}} \parallel \mathbf{v}_{\text{txt}}$\\ \dimtag{1536-d (SBERT)}};
+    \node[block, fill=amber!10, draw=amber!60!black, right=0.35cm of sbert] (stats) {$\mathbf{z}_{\text{scores}} \parallel \mathbf{ctx}$\\ \dimtag{5-d}};
+
+    % Layer 2: Concat
+    \node[rectangle, draw=black!60, fill=gray!10, rounded corners=2pt, line width=1pt, minimum width=13.5cm, minimum height=0.7cm, above=0.7cm of $(bpr.north)!0.5!(sbert.north)$] (concat) {
+        \textbf{Concatenated Feature Representation} $\mathbf{x}_0 \in \mathbb{R}^{1669}$
+    };
+
+    \draw[->, line width=0.8pt] (als.north) -- (als.north |- concat.south);
+    \draw[->, line width=0.8pt] (bpr.north) -- (bpr.north |- concat.south);
+    \draw[->, line width=0.8pt] (sbert.north) -- (sbert.north |- concat.south);
+    \draw[->, line width=0.8pt] (stats.north) -- (stats.north |- concat.south);
+
+    % Stream A: Cross Network (Left)
+    \coordinate (cross_start) at ($(concat.north west)!0.3!(concat.north)$);
+    \node[crossblock, above=0.8cm of cross_start, minimum width=5.5cm] (c1) {
+        \textbf{Cross Layer 1}: $\mathbf{x}_1 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_0 \mathbf{x}_0) + \mathbf{x}_0$
+    };
+    \node[crossblock, above=0.5cm of c1, minimum width=5.5cm] (c2) {
+        \textbf{Cross Layer 2}: $\mathbf{x}_2 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_1 \mathbf{x}_1) + \mathbf{x}_1$
+    };
+    \node[crossblock, above=0.5cm of c2, minimum width=5.5cm] (c3) {
+        \textbf{Cross Layer 3}: $\mathbf{x}_3 = \mathbf{x}_0 \odot \tanh(\mathbf{W}_2 \mathbf{x}_2) + \mathbf{x}_2$
+    };
+    \node[crossblock, fill=purple!15, above=0.5cm of c3, minimum width=5.5cm] (c_pool) {
+        \textbf{Global Mean Pooling}: $\bar{x}_{\text{cross}} = \frac{1}{D}\sum_{k=1}^D x_{3,k} \in \mathbb{R}^1$
+    };
+
+    \draw[->, line width=1pt, draw=purple!80!black] (cross_start) -- (c1.south);
+    \draw[->, line width=1pt, draw=purple!80!black] (c1.north) -- (c2.south);
+    \draw[->, line width=1pt, draw=purple!80!black] (c2.north) -- (c3.south);
+    \draw[->, line width=1pt, draw=purple!80!black] (c3.north) -- (c_pool.south);
+
+    % Stream B: Deep MLP (Right)
+    \coordinate (deep_start) at ($(concat.north)!0.3!(concat.north east)$);
+    \node[deepblock, above=0.8cm of deep_start, minimum width=5.5cm] (d1) {
+        \textbf{Dense Layer 1}: $\mathbb{R}^{1669} \to \mathbb{R}^{512}$ (ReLU, Drop 0.2)
+    };
+    \node[deepblock, above=0.5cm of d1, minimum width=5.5cm] (d2) {
+        \textbf{Dense Layer 2}: $\mathbb{R}^{512} \to \mathbb{R}^{256}$ (ReLU, Drop 0.1)
+    };
+    \node[deepblock, above=0.5cm of d2, minimum width=5.5cm] (d3) {
+        \textbf{Dense Layer 3}: $\mathbb{R}^{256} \to \mathbb{R}^{128}$ (ReLU)
+    };
+    \node[deepblock, fill=blue!15, above=0.5cm of d3, minimum width=5.5cm] (d_out) {
+        \textbf{Linear Readout}: $s_{\text{deep}} = \mathbf{w}^T \mathbf{h}_3 + b \in \mathbb{R}^1$
+    };
+
+    \draw[->, line width=1pt, draw=blue!80!black] (deep_start) -- (d1.south);
+    \draw[->, line width=1pt, draw=blue!80!black] (d1.north) -- (d2.south);
+    \draw[->, line width=1pt, draw=blue!80!black] (d2.north) -- (d3.south);
+    \draw[->, line width=1pt, draw=blue!80!black] (d3.north) -- (d_out.south);
+
+    % Add Readout
+    \coordinate (mid_top) at ($(c_pool.north)!0.5!(d_out.north)$);
+    \node[op, above=0.8cm of mid_top] (add) {$\oplus$};
+
+    \draw[->, line width=1pt, draw=purple!80!black] (c_pool.north) |- (add.west);
+    \draw[->, line width=1pt, draw=blue!80!black] (d_out.north) |- (add.east);
+
+    % Loss layer
+    \node[lossblock, above=0.8cm of add, minimum width=12cm] (loss) {
+        \textbf{Listwise Sampled Softmax Optimization} ($\tau = 0.20$)\\[3pt]
+        $\mathcal{L}_{\text{listwise}} = -\log \dfrac{\exp(\hat{s}(u, i^+) / \tau)}{\sum_{j \in \mathcal{C}_u} \exp(\hat{s}(u, j) / \tau)}$, \quad $\mathcal{C}_u = \{i^+\} \cup \{i^-_1, \dots, i^-_{40}\}$
+    };
+    \draw[->, line width=1.2pt, draw=orange!80!black] (add.north) -- node[right, font=\small\bfseries] {$\hat{s}(u,i)$} (loss.south);
+
+    % Grouping boxes
+    \node[draw=purple!40, dashed, rounded corners=5pt, fit=(c1) (c_pool), inner sep=8pt, label={[font=\scriptsize\bfseries\color{purple!80!black}, anchor=north west]north west:Stream A: DCN-V2 Feature Cross}] {};
+    \node[draw=blue!40, dashed, rounded corners=5pt, fit=(d1) (d_out), inner sep=8pt, label={[font=\scriptsize\bfseries\color{blue!80!black}, anchor=north east]north east:Stream B: Deep Non-linear Representation}] {};
+
+\end{tikzpicture}
+\caption{Overall Architecture of the proposed \textbf{Early Fusion V3} model. Embeddings from CF, pairwise BPR, and semantic text representations are concatenated into a unified vector, passed synchronously through an explicit feature-cross network and a deep MLP, and optimized listwise over hard negative sets.}
+\label{fig:early_fusion_v3}
+\end{figure*}
