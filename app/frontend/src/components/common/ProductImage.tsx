@@ -22,7 +22,7 @@ export const ProductImage: React.FC<ProductImageProps> = ({
 
     if (item.image_url) add(item.image_url);
     if (item.imageURL) {
-      const m = item.imageURL.match(/https?:\/\/[^\s'",|\]]+/);
+      const m = item.imageURL.match(/https?:\/\/[^\s'"|\]]+/);
       if (m) {
         const orig = m[0].replace(/^http:\/\//, 'https://');
         if (orig.includes('images/I/')) {
