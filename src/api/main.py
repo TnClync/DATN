@@ -103,6 +103,13 @@ def resolve_customer(customer_input: str | int | None, user_idx_input: int | Non
     return "A37OJC78HSOXXN", 5, "Warm-Start"
 
 
+def _upgrade_amazon_thumb(url: str) -> str:
+    """Upgrade tiny Amazon thumbnail suffixes (e.g. ._SS40_.) to ._SL500_."""
+    if "images/I/" in url:
+        return re.sub(r"\._[^/]+_\.(jpg|jpeg|png|webp)$", r"._SL500_.\1", url, flags=re.IGNORECASE)
+    return url
+
+
 def _resolve_image_url(meta: dict[str, Any]) -> str:
     """Return a usable product image URL from metadata or Amazon ASIN fallback."""
     raw = str(meta.get("imageURL") or "").strip()
@@ -112,9 +119,9 @@ def _resolve_image_url(meta: dict[str, Any]) -> str:
             url = m.group(0)
             if url.startswith("http://"):
                 url = "https://" + url[len("http://"):]
-            return url
+            return _upgrade_amazon_thumb(url)
     asin = str(meta.get("asin") or "").strip()
-    if asin and len(asin) >= 8 and not asin.isdigit() or (len(asin) == 10):
+    if asin and (len(asin) == 10 or (len(asin) >= 8 and not asin.isdigit())):
         return f"https://images-na.ssl-images-amazon.com/images/P/{asin}.01._SCLZZZZZZZ_.jpg"
     return ""
 
