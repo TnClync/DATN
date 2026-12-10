@@ -4,7 +4,17 @@ Tài liệu tóm tắt **tất cả yêu cầu** (nơi lưu code/dữ liệu, ph
 
 ---
 
-## 1. Dữ liệu & Code đang lưu ở đâu?
+## 1. Link Download Trực Tiếp
+
+- **Code (GitHub Repo)**: https://github.com/TnClync/DATN
+- **Code (Tải file `.zip` trực tiếp)**: https://github.com/TnClync/DATN/archive/refs/heads/main.zip
+- **Dữ liệu & Model Artifacts (Hugging Face, ~3.9 GB)**: https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data
+- **Duyệt & tải từng file artifact (Hugging Face)**: https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main
+- **Kaggle Kernels (nơi train & build metadata v4)**: https://www.kaggle.com/minhteonguyn
+
+---
+
+## 2. Dữ liệu & Code đang lưu ở đâu?
 
 | Thành phần | Nơi lưu trữ | Cách pull về |
 |---|---|---|
@@ -19,7 +29,7 @@ Tài liệu tóm tắt **tất cả yêu cầu** (nơi lưu code/dữ liệu, ph
 
 ---
 
-## 2. Yêu cầu hệ thống
+## 3. Yêu cầu hệ thống
 
 - **Python**: `3.10+` (đã test tốt trên `3.10` / `3.11`)
 - **RAM**: tối thiểu `8 GB` (khuyến nghị `16 GB`)
@@ -29,7 +39,7 @@ Tài liệu tóm tắt **tất cả yêu cầu** (nơi lưu code/dữ liệu, ph
 
 ---
 
-## 3. Thư viện Python (`requirements.txt`)
+## 4. Thư viện Python (`requirements.txt`)
 
 - `numpy>=1.26`, `pandas>=2.0`, `pyarrow>=15.0`, `scipy>=1.11`
 - `implicit>=0.7`, `sentence-transformers>=2.7`, `faiss-cpu>=1.8`, `torch>=2.2`
@@ -38,7 +48,7 @@ Tài liệu tóm tắt **tất cả yêu cầu** (nơi lưu code/dữ liệu, ph
 
 ---
 
-## 4. Các bước Pull về & Chạy Demo
+## 5. Các bước Pull về & Chạy Demo
 
 ### Bước 1: Pull code
 ```bash
