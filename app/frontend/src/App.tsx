@@ -13,6 +13,7 @@ import { fetchSampleUsers, fetchRecommendations, fetchMetrics, runSimulation } f
 import { BENCHMARK_METRICS, PENDING_MODELS } from './data/benchmark';
 import ArchitectureDiagram from './components/ArchitectureDiagram';
 import ModelArchitectureDiagram from './components/ModelArchitectureDiagram';
+import { ProductImage } from './components/common/ProductImage';
 import type { Product, SampleUser, ResolvedUser, SimResult } from './types';
 
 const MODELS = [
@@ -278,10 +279,10 @@ export default function App() {
                 <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
                   {(searchQuery ? itemsMeta.filter(it => [it.title,it.brand,it.category].join(' ').toLowerCase().includes(searchQuery.toLowerCase())) : itemsMeta).map((item, idx) => (
                     <div key={item.item_idx} className={`${card} border rounded-xl overflow-hidden hover:shadow-md transition-shadow cursor-pointer`} onClick={() => setSelectedItem(item)}>
-                      <div className={`h-36 ${isDark ? 'bg-slate-800' : 'bg-slate-100'} flex items-center justify-center relative`}>
-                        <Package className="h-12 w-12 text-slate-300" />
+                      <div className={`h-40 ${isDark ? 'bg-slate-800/80' : 'bg-white'} flex items-center justify-center relative border-b ${border}`}>
+                        <ProductImage item={item} />
                         <button onClick={(e) => { e.stopPropagation(); toggleWishlist(item); }}
-                          className={`absolute top-2 right-2 p-1.5 rounded-full ${isDark ? 'bg-slate-900' : 'bg-white'} border ${border}`}>
+                          className={`absolute top-2 right-2 p-1.5 rounded-full ${isDark ? 'bg-slate-900' : 'bg-white'} border ${border} shadow-sm`}>
                           <Heart className={`h-4 w-4 ${wishlist.has(item.item_idx) ? 'text-pink-500 fill-pink-500' : 'text-slate-400'}`} />
                         </button>
                       </div>
@@ -449,11 +450,16 @@ export default function App() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setSelectedItem(null)}>
           <div className={`${card} border rounded-xl max-w-2xl w-full p-5 max-h-[85vh] overflow-y-auto`} onClick={e => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-3 mb-3">
-              <div>
-                <h3 className="text-lg font-bold">{selectedItem.title || `Item ${selectedItem.item_idx}`}</h3>
-                <div className={`text-[11px] ${muted}`}>Item ID (compact): {selectedItem.item_idx}{selectedItem.orig_item_idx != null ? ` · Orig ID: ${selectedItem.orig_item_idx}` : ''}</div>
+              <div className="flex items-start gap-3">
+                <div className={`w-20 h-24 shrink-0 rounded-lg border ${border} ${isDark ? 'bg-slate-800' : 'bg-white'} flex items-center justify-center overflow-hidden`}>
+                  <ProductImage item={selectedItem} className="w-full h-full object-contain p-1" iconClassName="h-8 w-8 text-slate-300" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold">{selectedItem.title || `Item ${selectedItem.item_idx}`}</h3>
+                  <div className={`text-[11px] ${muted}`}>Item ID (compact): {selectedItem.item_idx}{selectedItem.orig_item_idx != null ? ` · Orig ID: ${selectedItem.orig_item_idx}` : ''}</div>
+                </div>
               </div>
-              <button onClick={() => setSelectedItem(null)} className={`px-2 py-1 rounded border ${border} text-sm`}>Close</button>
+              <button onClick={() => setSelectedItem(null)} className={`px-2 py-1 rounded border ${border} text-sm shrink-0`}>Close</button>
             </div>
             <div className="text-sm grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
               {selectedItem.brand && <div><span className={muted}>Brand:</span> {selectedItem.brand}</div>}

@@ -7,6 +7,8 @@ export interface Product {
   category: string;
   price: string;
   description: string;
+  imageURL?: string;
+  image_url?: string;
   rating?: number;
   reviews_count?: number;
   tags?: string[];
