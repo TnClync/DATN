@@ -23,7 +23,13 @@ export const ProductImage: React.FC<ProductImageProps> = ({
     if (item.image_url) add(item.image_url);
     if (item.imageURL) {
       const m = item.imageURL.match(/https?:\/\/[^\s'",|\]]+/);
-      if (m) add(m[0].replace(/^http:\/\//, 'https://'));
+      if (m) {
+        const orig = m[0].replace(/^http:\/\//, 'https://');
+        if (orig.includes('images/I/')) {
+          add(orig.replace(/\._[^/]+_\.(jpg|jpeg|png|webp)$/i, '._SL500_.$1'));
+        }
+        add(orig);
+      }
     }
 
     const asin = (item.asin || '').trim();
