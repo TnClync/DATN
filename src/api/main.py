@@ -114,7 +114,7 @@ def _resolve_image_url(meta: dict[str, Any]) -> str:
     """Return a usable product image URL from metadata or Amazon ASIN fallback."""
     raw = str(meta.get("imageURL") or "").strip()
     if raw:
-        m = re.search(r"https?://[^\s'\",|\]]+", raw)
+        m = re.search(r"https?://[^\s'\"|\]]+", raw)
         if m:
             url = m.group(0)
             if url.startswith("http://"):
