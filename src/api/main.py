@@ -9,6 +9,7 @@ from __future__ import annotations
 import html
 import json
 import random
+import re
 import sqlite3
 import time
 from pathlib import Path
@@ -102,6 +103,22 @@ def resolve_customer(customer_input: str | int | None, user_idx_input: int | Non
     return "A37OJC78HSOXXN", 5, "Warm-Start"
 
 
+def _resolve_image_url(meta: dict[str, Any]) -> str:
+    """Return a usable product image URL from metadata or Amazon ASIN fallback."""
+    raw = str(meta.get("imageURL") or "").strip()
+    if raw:
+        m = re.search(r"https?://[^\s'\",|\]]+", raw)
+        if m:
+            url = m.group(0)
+            if url.startswith("http://"):
+                url = "https://" + url[len("http://"):]
+            return url
+    asin = str(meta.get("asin") or "").strip()
+    if asin and len(asin) >= 8 and not asin.isdigit() or (len(asin) == 10):
+        return f"https://images-na.ssl-images-amazon.com/images/P/{asin}.01._SCLZZZZZZZ_.jpg"
+    return ""
+
+
 def get_item_metadata(item_idx: int) -> dict[str, Any]:
     # Public API uses ORIGINAL item ids: pipeline.recommend already maps compact rows
     # through item_ids before returning. Do not map again (double mapping shows wrong items).
@@ -118,6 +135,7 @@ def get_item_metadata(item_idx: int) -> dict[str, Any]:
             meta["orig_item_idx"] = int(orig_idx)
             if not meta.get("title"):
                 meta["title"] = f"Item {item_idx}"
+            meta["image_url"] = _resolve_image_url(meta)
             meta.setdefault("in_stock", True)
             return meta
     except Exception:
