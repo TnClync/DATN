@@ -38,6 +38,7 @@ outputs/bpr_mf/
 /models/
 .scratch/
 2023/
+trival/
 *.tsbuildinfo
 data/
 graphify-out/
