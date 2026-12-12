@@ -47,7 +47,7 @@ def main():
     print(f"\nTải xong! Artifact nằm tại: {local_dir}/artifacts/")
     print("\nChạy demo:")
     print(f"  cd {target.parent}")
-    print("  uv run uvicorn src.api.main:app --host 0.0.0.0 --port 8000")
+    print("  uvicorn src.api.main:app --host 0.0.0.0 --port 8000")
     print("  # Web UI: http://localhost:8000")
 
 

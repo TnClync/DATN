@@ -928,7 +928,7 @@ The deployed system follows exactly the architecture evaluated offline (Figures 
 
 | Property | Value |
 |---|---|
-| Run | `uv run uvicorn src.api.main:app --host 0.0.0.0 --port 8000` |
+| Run | `uvicorn src.api.main:app --host 0.0.0.0 --port 8000` |
 | Web UI | http://localhost:8000 |
 | Swagger | http://localhost:8000/docs |
 | Model loading | Lazy load (loaded on first request) to reduce startup time |
@@ -1140,7 +1140,7 @@ python3 scripts/md_to_docx_template.py docs/Bao_cao_day_du_en.md docs/Bao_cao_TD
 graphify update .
 
 # Run API demo
-uv run uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+uvicorn src.api.main:app --host 0.0.0.0 --port 8000
 # Web UI: http://localhost:8000 | Swagger: /docs
 ```
 

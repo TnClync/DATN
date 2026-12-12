@@ -46,6 +46,8 @@ Tài liệu tóm tắt **tất cả yêu cầu** (nơi lưu code/dữ liệu, ph
 - `fastapi>=0.110`, `uvicorn>=0.29`, `pydantic>=2.6`
 - `huggingface_hub>=0.23`, `tqdm>=4.66`
 
+Chỉ demo inference thì dừng ở đây. Muốn tái lập báo cáo (train RGH, sinh hình/docx) hoặc chạy test: `pip install -r requirements-dev.txt`.
+
 ---
 
 ## 5. Các bước Pull về & Chạy Demo
