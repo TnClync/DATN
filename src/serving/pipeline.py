@@ -65,6 +65,7 @@ class RecommenderPipeline:
         self.sbert_emb_768 = None  # float16 mmap (combined metadata|reviewer, 768-d)
         self.sbert_index_ids = None  # FAISS row -> compact item row
         self.faiss_index = None
+        self.faiss_index_768 = None
         self.gate_model = None
         self.deep_model = None
         self.ef_v3_model = None
@@ -129,13 +130,17 @@ class RecommenderPipeline:
             self.faiss_index = None
             self.sbert_index_ids = None
 
-        # 768-d combined (metadata | reviewer) embeddings used by the graph hybrids
+        # 768-d combined (metadata | reviewer) embeddings used by the graph hybrids & SBERT V2
         try:
             p768 = SBERT_DIR / "sbert_item_embeddings_768_f16.npy"
             if p768.exists():
                 self.sbert_emb_768 = np.load(p768, mmap_mode="r")
+                idx768 = FAISS_DIR / "sbert_768_faiss.index"
+                if idx768.exists():
+                    self.faiss_index_768 = sbert_mod.load_faiss_index(str(idx768))
         except Exception:
             self.sbert_emb_768 = None
+            self.faiss_index_768 = None
 
         # Graph factors (LightGCN) — needed for graph-based deep hybrids
         try:
@@ -315,12 +320,15 @@ class RecommenderPipeline:
         return cf_mod.topk_cf(self.user_factors, self.item_factors, row, k=k, exclude=exclude)
 
     def sbert_topk(self, hist_rows: list[int] | None, k: int = 200):
-        if self.faiss_index is None:
+        use_v2 = self.faiss_index_768 is not None and self.sbert_emb_768 is not None
+        idx = self.faiss_index_768 if use_v2 else self.faiss_index
+        emb = self.sbert_emb_768 if use_v2 else self.sbert_emb
+        if idx is None:
             return [], []
-        q = self._user_sbert_vec(hist_rows)
+        q = self._user_sbert_vec(hist_rows, emb=emb)
         if q is None:
             return [], []
-        items, scores = sbert_mod.sbert_topk(self.faiss_index, q, k=k)
+        items, scores = sbert_mod.sbert_topk(idx, q, k=k)
         if self.sbert_index_ids is not None and len(items):
             items = [int(self.sbert_index_ids[i]) if 0 <= i < len(self.sbert_index_ids) else int(i)
                      for i in items]

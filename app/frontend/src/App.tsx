@@ -35,7 +35,7 @@ export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [activeTab, setActiveTab] = useState<'store' | 'leaderboard' | 'simulator' | 'architecture'>('store');
   const [customerId, setCustomerId] = useState<string>('A37OJC78HSOXXN');
-  const [model, setModel] = useState<string>('light_gated');
+  const [model, setModel] = useState<string>('early_fusion_v3');
   const [alpha, setAlpha] = useState<number>(0.65);
   const [topK, setTopK] = useState<number>(10);
   const [itemsMeta, setItemsMeta] = useState<Product[]>([]);
@@ -152,147 +152,174 @@ export default function App() {
 
   return (
     <div className={`min-h-screen ${bg}`}>
-      {/* Header */}
+      {/* Compact Single-Row Header */}
       <header className={`sticky top-0 z-30 border-b ${isDark ? 'bg-slate-950/90 border-slate-800' : 'bg-white/90 border-slate-200'} backdrop-blur`}>
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 font-extrabold text-lg tracking-tight">
-            <Package className="h-6 w-6 text-indigo-600" />
-            <span>HYBRID.<span className="text-indigo-600">REC</span></span>
+        <div className="max-w-7xl mx-auto px-3 h-12 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1.5 font-extrabold text-base tracking-tight shrink-0">
+              <Package className="h-5 w-5 text-indigo-600" />
+              <span>HYBRID.<span className="text-indigo-600">REC</span></span>
+            </div>
+            <nav className="hidden sm:flex items-center gap-1">
+              {[
+                { id: 'store', label: 'Storefront' },
+                { id: 'leaderboard', label: 'Benchmarks' },
+                { id: 'simulator', label: 'Simulator' },
+                { id: 'architecture', label: 'Architecture' },
+              ].map(t => (
+                <button key={t.id} onClick={() => setActiveTab(t.id as any)}
+                  className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+                    activeTab === t.id
+                      ? 'bg-indigo-600 text-white'
+                      : `${muted} hover:bg-slate-200/60 dark:hover:bg-slate-800`
+                  }`}>
+                  {t.label}
+                </button>
+              ))}
+            </nav>
           </div>
-          <div className={`hidden md:flex flex-1 max-w-md items-center gap-2 px-3 py-2 rounded-lg border ${border} ${isDark ? 'bg-slate-900' : 'bg-slate-100'}`}>
-            <Search className="h-4 w-4 text-slate-400" />
-            <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="flex-1 bg-transparent outline-none text-sm" placeholder="Search recommended products..." />
+          <div className={`hidden md:flex flex-1 max-w-xs items-center gap-1.5 px-2.5 py-1 rounded-md border ${border} ${isDark ? 'bg-slate-900' : 'bg-slate-100'}`}>
+            <Search className="h-3.5 w-3.5 text-slate-400" />
+            <input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} className="flex-1 bg-transparent outline-none text-xs" placeholder="Filter results..." />
           </div>
-          <div className="flex items-center gap-2">
-            <button onClick={() => { setShowWishlist(true); setShowCart(false); }} className={`p-2 rounded-lg border ${border} relative`} title="Wishlist">
-              <Heart className={`h-5 w-5 ${wishlist.size ? 'text-pink-500 fill-pink-500' : ''}`} />
-              {wishlist.size > 0 && <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-pink-500 text-white text-[10px] flex items-center justify-center">{wishlist.size}</span>}
+          <div className="flex items-center gap-1.5">
+            <button onClick={() => { setShowWishlist(true); setShowCart(false); }} className={`p-1.5 rounded-md border ${border} relative`} title="Wishlist">
+              <Heart className={`h-4 w-4 ${wishlist.size ? 'text-pink-500 fill-pink-500' : ''}`} />
+              {wishlist.size > 0 && <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-pink-500 text-white text-[9px] flex items-center justify-center">{wishlist.size}</span>}
             </button>
-            <button onClick={() => { setShowCart(true); setShowWishlist(false); }} className={`p-2 rounded-lg border ${border} relative`} title="Cart">
-              <ShoppingCart className="h-5 w-5" />
-              {cartCount > 0 && <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-indigo-600 text-white text-[10px] flex items-center justify-center">{cartCount}</span>}
+            <button onClick={() => { setShowCart(true); setShowWishlist(false); }} className={`p-1.5 rounded-md border ${border} relative`} title="Cart">
+              <ShoppingCart className="h-4 w-4" />
+              {cartCount > 0 && <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-indigo-600 text-white text-[9px] flex items-center justify-center">{cartCount}</span>}
             </button>
-            <button onClick={() => setTheme(isDark ? 'light' : 'dark')} className={`p-2 rounded-lg border ${border}`}>
-              {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            <button onClick={() => setTheme(isDark ? 'light' : 'dark')} className={`p-1.5 rounded-md border ${border}`} title="Toggle theme">
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
         </div>
-        <nav className={`border-t ${border}`}>
-          <div className="max-w-7xl mx-auto px-4 flex gap-1">
-            {[
-              { id: 'store', label: 'Storefront' },
-              { id: 'leaderboard', label: 'Benchmarks' },
-              { id: 'simulator', label: 'A/B Simulator' },
-              { id: 'architecture', label: 'Architecture' },
-            ].map(t => (
-              <button key={t.id} onClick={() => setActiveTab(t.id as any)}
-                className={`py-3 px-4 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === t.id ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-slate-500 hover:text-slate-900'
-                }`}>
-                {t.label}
-              </button>
-            ))}
-          </div>
-        </nav>
+        <div className="sm:hidden flex gap-1 px-3 pb-2 overflow-x-auto">
+          {[
+            { id: 'store', label: 'Store' },
+            { id: 'leaderboard', label: 'Benchmarks' },
+            { id: 'simulator', label: 'Simulator' },
+            { id: 'architecture', label: 'Arch' },
+          ].map(t => (
+            <button key={t.id} onClick={() => setActiveTab(t.id as any)}
+              className={`px-2.5 py-1 rounded text-xs font-medium ${activeTab === t.id ? 'bg-indigo-600 text-white' : muted}`}>
+              {t.label}
+            </button>
+          ))}
+        </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 py-6">
+      <main className="max-w-7xl mx-auto px-3 py-3">
         {activeTab === 'store' && (
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            {/* Sidebar */}
-            <aside className="lg:col-span-1 space-y-4">
-              <div className={`${card} border rounded-xl p-4`}>
-                <h3 className="text-sm font-bold mb-3">Recommendation Studio</h3>
-                <label className="text-xs font-medium text-slate-500 block mb-1">Customer ID</label>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+            {/* Compact Sidebar */}
+            <aside className="lg:col-span-3 space-y-2.5">
+              <div className={`${card} border rounded-lg p-3`}>
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-600">Recommendation Studio</h3>
+                  {latencyMs > 0 && <span className={`text-[10px] font-mono ${muted}`}>{latencyMs}ms</span>}
+                </div>
+                <label className="text-[11px] font-medium text-slate-500 block mb-0.5">Customer ID</label>
                 <input value={customerId} onChange={e => setCustomerId(e.target.value)}
-                  className={`w-full px-3 py-2 rounded-lg border ${border} ${isDark ? 'bg-slate-800' : 'bg-slate-50'} text-sm mb-3`} />
-                <label className="text-xs font-medium text-slate-500 block mb-1">Model</label>
+                  className={`w-full px-2.5 py-1.5 rounded-md border ${border} ${isDark ? 'bg-slate-800' : 'bg-slate-50'} text-xs mb-2`} />
+                <label className="text-[11px] font-medium text-slate-500 block mb-0.5">Model</label>
                 <select value={model} onChange={e => setModel(e.target.value)}
-                  className={`w-full px-3 py-2 rounded-lg border ${border} ${isDark ? 'bg-slate-800' : 'bg-slate-50'} text-sm mb-3`}>
+                  className={`w-full px-2.5 py-1.5 rounded-md border ${border} ${isDark ? 'bg-slate-800' : 'bg-slate-50'} text-xs mb-2`}>
                   {MODELS.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
                 </select>
-                <label className="text-xs font-medium text-slate-500 block mb-1">Alpha (CF weight): {Math.round(alpha * 100)}%</label>
-                <input type="range" min="0" max="0.8" step="0.05" value={alpha}
-                  onChange={e => { const v = parseFloat(e.target.value); setAlpha(v); fetchRecs(customerId, model, v); }}
-                  className="w-full mb-1" />
-                {model === 'late_fusion' && <div className="text-[10px] text-amber-600 mb-3">Linear α·CF + (1−α)·SBERT. Note: α=1 collapses to pure CF (no fusion).</div>}
-                {model !== 'late_fusion' && <div className="mb-2" />}
-                <label className="text-xs font-medium text-slate-500 block mb-1">Top K: {topK}</label>
-                <input type="range" min="4" max="20" step="2" value={topK}
-                  onChange={e => setTopK(Number(e.target.value))}
-                  className="w-full mb-3" />
-                <label className="text-xs font-medium text-slate-500 block mb-1">User History (item IDs, optional)</label>
+                <div className="grid grid-cols-2 gap-2 mb-2">
+                  <div>
+                    <label className="text-[11px] font-medium text-slate-500 block mb-0.5">Alpha: {Math.round(alpha * 100)}%</label>
+                    <input type="range" min="0" max="0.8" step="0.05" value={alpha}
+                      onChange={e => { const v = parseFloat(e.target.value); setAlpha(v); fetchRecs(customerId, model, v); }}
+                      className="w-full" />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-medium text-slate-500 block mb-0.5">Top K: {topK}</label>
+                    <input type="range" min="4" max="20" step="2" value={topK}
+                      onChange={e => setTopK(Number(e.target.value))}
+                      className="w-full" />
+                  </div>
+                </div>
+                {model === 'late_fusion' && <div className="text-[10px] text-amber-600 mb-2">α·CF + (1−α)·SBERT</div>}
+                <label className="text-[11px] font-medium text-slate-500 block mb-0.5">History IDs (optional)</label>
                 <input value={historyInput} onChange={e => setHistoryInput(e.target.value)}
                   placeholder="e.g. 12, 45, 103"
-                  className={`w-full px-3 py-2 rounded-lg border ${border} ${isDark ? 'bg-slate-800' : 'bg-slate-50'} text-sm mb-3`} />
-                <div className="flex gap-2">
+                  className={`w-full px-2.5 py-1.5 rounded-md border ${border} ${isDark ? 'bg-slate-800' : 'bg-slate-50'} text-xs mb-2.5`} />
+                <div className="flex gap-1.5">
                   <button onClick={() => fetchRecs(customerId, model, alpha)}
-                    className="flex-1 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors">
+                    className="flex-1 py-1.5 rounded-md bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition-colors">
                     {isLoading ? 'Loading...' : 'Get Recommendations'}
                   </button>
                   <button onClick={() => { setHistoryInput(''); setSearchQuery(''); setCartItems([]); setWishlistItems([]); setSelectedItem(null); setShowCart(false); setShowWishlist(false); }}
-                    className={`px-3 py-2 rounded-lg border ${border} text-sm`} title="Reset UI state"><RotateCcw className="h-4 w-4" /></button>
+                    className={`px-2.5 py-1.5 rounded-md border ${border} text-xs`} title="Reset UI state"><RotateCcw className="h-3.5 w-3.5" /></button>
                 </div>
-                {recError && <div className="mt-3 text-xs text-red-600 bg-red-50 border border-red-200 rounded p-2">{recError}</div>}
+                {recError && <div className="mt-2 text-[11px] text-red-600 bg-red-50 border border-red-200 rounded p-1.5">{recError}</div>}
                 {resolvedUser && (
-                  <div className={`mt-3 text-xs ${muted}`}>
-                    <div>User: {resolvedUser.customer_id}</div>
-                    <div>Status: {resolvedUser.user_status}</div>
-                    <div>Latency: {latencyMs}ms{sbertDim ? ` · SBERT ${sbertDim}-d` : ''}</div>
-                    <div>History: {historyInfo.size} items{historyInfo.source === 'train_split' ? ' (auto · train split)' : historyInfo.source === 'request' ? ' (from input)' : ' — content branch off'}</div>
-                    {modelStatus[model] && <div className="text-[10px] mt-1">Model: {modelStatus[model]}</div>}
+                  <div className={`mt-2.5 pt-2 border-t ${border} text-[11px] ${muted} space-y-0.5`}>
+                    <div className="flex justify-between">
+                      <span className="truncate font-mono">{resolvedUser.customer_id}</span>
+                      <span className="text-emerald-600 font-medium">{resolvedUser.user_status}</span>
+                    </div>
+                    <div>History: {historyInfo.size} ({historyInfo.source === 'train_split' ? 'auto' : historyInfo.source}){sbertDim ? ` · SBERT ${sbertDim}d` : ''}</div>
+                    {modelStatus[model] && <div className="text-[10px] truncate opacity-80">{modelStatus[model]}</div>}
                   </div>
                 )}
-                {wishlist.size > 0 && <div className={`mt-2 text-xs ${muted}`}>Wishlist: {wishlist.size} items</div>}
               </div>
-              {/* Sample users */}
-              <div className={`${card} border rounded-xl p-4`}>
-                <h3 className="text-sm font-bold mb-2">Sample Users</h3>
-                <div className="space-y-1">
+              {/* Sample users as compact chips */}
+              <div className={`${card} border rounded-lg p-3`}>
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Sample Users</h3>
+                <div className="flex flex-wrap gap-1">
                   {sampleUsers.slice(0, 6).map((u, i) => (
                     <button key={i} onClick={() => setCustomerId(u.customer_id)}
-                      className={`w-full text-left text-xs px-2 py-1.5 rounded hover:bg-slate-100 ${isDark ? 'hover:bg-slate-800' : ''}`}>
-                      {u.label || u.customer_id}
+                      className={`text-[11px] font-mono px-2 py-0.5 rounded border ${border} ${
+                        customerId === u.customer_id ? 'bg-indigo-600 text-white border-indigo-600' : (isDark ? 'hover:bg-slate-800' : 'hover:bg-slate-100')
+                      }`}>
+                      {(u.label || u.customer_id).slice(0, 12)}
                     </button>
                   ))}
                 </div>
               </div>
             </aside>
 
-            {/* Product grid */}
-            <section className="lg:col-span-3">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-bold">Recommended for You</h2>
-                <span className={`text-sm ${muted}`}>{(searchQuery ? itemsMeta.filter(it => [it.title,it.brand,it.category].join(' ').toLowerCase().includes(searchQuery.toLowerCase())) : itemsMeta).length} items{searchQuery ? ' (filtered)' : ''}</span>
+            {/* Compact Product grid */}
+            <section className="lg:col-span-9">
+              <div className="flex items-center justify-between mb-2">
+                <h2 className="text-base font-bold">Recommended for You</h2>
+                <span className={`text-xs ${muted}`}>{(searchQuery ? itemsMeta.filter(it => [it.title,it.brand,it.category].join(' ').toLowerCase().includes(searchQuery.toLowerCase())) : itemsMeta).length} items{searchQuery ? ' (filtered)' : ''}</span>
               </div>
               {isLoading ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-                  {Array.from({ length: 8 }).map((_, i) => (
-                    <div key={i} className={`${card} border rounded-xl p-4 animate-pulse`}>
-                      <div className="h-32 bg-slate-200 rounded-lg mb-3" />
-                      <div className="h-4 bg-slate-200 rounded mb-2" />
-                      <div className="h-3 bg-slate-200 rounded w-2/3" />
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2.5">
+                  {Array.from({ length: 10 }).map((_, i) => (
+                    <div key={i} className={`${card} border rounded-lg p-2.5 animate-pulse`}>
+                      <div className="h-28 bg-slate-200 rounded mb-2" />
+                      <div className="h-3 bg-slate-200 rounded mb-1.5" />
+                      <div className="h-2.5 bg-slate-200 rounded w-2/3" />
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-                  {(searchQuery ? itemsMeta.filter(it => [it.title,it.brand,it.category].join(' ').toLowerCase().includes(searchQuery.toLowerCase())) : itemsMeta).map((item, idx) => (
-                    <div key={item.item_idx} className={`${card} border rounded-xl overflow-hidden hover:shadow-md transition-shadow cursor-pointer`} onClick={() => setSelectedItem(item)}>
-                      <div className={`h-40 ${isDark ? 'bg-slate-800/80' : 'bg-white'} flex items-center justify-center relative border-b ${border}`}>
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2.5">
+                  {(searchQuery ? itemsMeta.filter(it => [it.title,it.brand,it.category].join(' ').toLowerCase().includes(searchQuery.toLowerCase())) : itemsMeta).map((item) => (
+                    <div key={item.item_idx} className={`${card} border rounded-lg overflow-hidden hover:shadow-md transition-shadow cursor-pointer flex flex-col`} onClick={() => setSelectedItem(item)}>
+                      <div className={`h-28 ${isDark ? 'bg-slate-800/80' : 'bg-white'} flex items-center justify-center relative border-b ${border}`}>
                         <ProductImage item={item} />
                         <button onClick={(e) => { e.stopPropagation(); toggleWishlist(item); }}
-                          className={`absolute top-2 right-2 p-1.5 rounded-full ${isDark ? 'bg-slate-900' : 'bg-white'} border ${border} shadow-sm`}>
-                          <Heart className={`h-4 w-4 ${wishlist.has(item.item_idx) ? 'text-pink-500 fill-pink-500' : 'text-slate-400'}`} />
+                          className={`absolute top-1.5 right-1.5 p-1 rounded-full ${isDark ? 'bg-slate-900' : 'bg-white'} border ${border} shadow-sm`}>
+                          <Heart className={`h-3.5 w-3.5 ${wishlist.has(item.item_idx) ? 'text-pink-500 fill-pink-500' : 'text-slate-400'}`} />
                         </button>
                       </div>
-                      <div className="p-3">
-                        <div className="text-[10px] font-medium text-indigo-600 uppercase tracking-wide mb-1">{item.category || 'Product'}</div>
-                        <h4 className="text-sm font-semibold line-clamp-2 mb-1">{item.title}</h4>
-                        {item.brand && <div className="text-xs text-slate-500 mb-1">{item.brand}</div>}
-                        <div className="flex items-center justify-between mt-2">
-                          {item.price && <span className="font-bold text-emerald-600">{item.price}</span>}
-                          <button onClick={(e) => { e.stopPropagation(); addToCart(item); }} className="text-xs px-2 py-1 rounded bg-indigo-600 text-white hover:bg-indigo-700">Add to Cart</button>
+                      <div className="p-2.5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <div className="text-[9px] font-semibold text-indigo-600 uppercase tracking-wide truncate mb-0.5">{item.category || 'Product'}</div>
+                          <h4 className="text-xs font-semibold line-clamp-2 leading-snug mb-1">{item.title}</h4>
+                          {item.brand && <div className="text-[11px] text-slate-500 truncate">{item.brand}</div>}
+                        </div>
+                        <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-slate-100 dark:border-slate-800">
+                          <span className="text-xs font-bold text-emerald-600">{item.price || '—'}</span>
+                          <button onClick={(e) => { e.stopPropagation(); addToCart(item); }} className="text-[11px] px-2 py-0.5 rounded bg-indigo-600 text-white hover:bg-indigo-700">+ Cart</button>
                         </div>
                       </div>
                     </div>
@@ -304,58 +331,57 @@ export default function App() {
         )}
 
         {activeTab === 'leaderboard' && (
-          <div className="space-y-6">
-            <div className={`text-xs ${muted} mb-1`}>Protocol: full test set · 1 positive + 99 negatives · shared 200k catalog · leak-free SBERT · min_interactions=3</div>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className={`${card} border rounded-xl p-4`}>
-                <div className="text-xs text-slate-500 mb-1">Best Deep Hybrid (Proposed)</div>
-                <div className="text-lg font-bold text-indigo-600">Light Gated Late Fusion</div>
-                <div className="text-xs text-emerald-600 font-mono mt-1">HR@10: 0.5245 · NDCG@10: 0.3499</div>
+          <div className="space-y-3">
+            <div className={`text-[11px] ${muted}`}>Protocol: 1 positive + 99 negatives · N=5000 users · min_interactions=3</div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+              <div className={`${card} border rounded-lg p-3`}>
+                <div className="text-[11px] text-slate-500">Main Model (Best Deep)</div>
+                <div className="text-sm font-bold text-indigo-600">DCN Early Fusion V3</div>
+                <div className="text-[11px] text-emerald-600 font-mono mt-0.5">Recall@10: 0.9004 · NDCG@10: 0.7305</div>
               </div>
-              <div className={`${card} border rounded-xl p-4`}>
-                <div className="text-xs text-slate-500 mb-1">Best Overall (HR@10)</div>
-                <div className="text-lg font-bold text-slate-700">ALS (CF)</div>
-                <div className="text-xs font-mono mt-1">HR@10: 0.6153 · Late Fusion α=1 ≡ ALS (no fusion)</div>
+              <div className={`${card} border rounded-lg p-3`}>
+                <div className="text-[11px] text-slate-500">Best Linear Hybrid</div>
+                <div className="text-sm font-bold">Late Fusion V3</div>
+                <div className="text-[11px] font-mono mt-0.5">Recall@10: 0.7736 · 0.35/0.35/0.30</div>
               </div>
-              <div className={`${card} border rounded-xl p-4`}>
-                <div className="text-xs text-slate-500 mb-1">Eval Users / Catalog</div>
-                <div className="text-lg font-bold">299,455 / 200k</div>
-                <div className="text-xs text-slate-500 font-mono mt-1">Eligible test users · shared retrieval catalog</div>
+              <div className={`${card} border rounded-lg p-3`}>
+                <div className="text-[11px] text-slate-500">Best CF Baseline</div>
+                <div className="text-sm font-bold">ALS + BPR Blend</div>
+                <div className="text-[11px] text-slate-500 font-mono mt-0.5">Recall@10: 0.7370 · ALS: 0.6752</div>
               </div>
-              <div className={`${card} border rounded-xl p-4`}>
-                <div className="text-xs text-slate-500 mb-1">Min Interactions</div>
-                <div className="text-lg font-bold">≥ 3</div>
-                <div className="text-xs text-slate-500 font-mono mt-1">Train threshold · 768-d SBERT (meta+reviewer)</div>
+              <div className={`${card} border rounded-lg p-3`}>
+                <div className="text-[11px] text-slate-500">Content Space</div>
+                <div className="text-sm font-bold">SBERT 768-d</div>
+                <div className="text-[11px] text-slate-500 font-mono mt-0.5">Metadata + Reviewer · 2.46M items</div>
               </div>
             </div>
 
-            <div className={`${card} border rounded-xl overflow-hidden`}>
+            <div className={`${card} border rounded-lg overflow-hidden`}>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead className={`${isDark ? 'bg-slate-800' : 'bg-slate-100'} text-xs uppercase`}>
+                <table className="w-full text-xs">
+                  <thead className={`${isDark ? 'bg-slate-800' : 'bg-slate-100'} text-[11px] uppercase`}>
                     <tr>
-                      <th className="py-3 px-4 text-left">Model</th>
-                      <th className="py-3 px-4 text-left">Type</th>
-                      <th className="py-3 px-4 cursor-pointer" onClick={() => handleSort('hr10')}>HR@10</th>
-                      <th className="py-3 px-4">NDCG@10</th>
-                      <th className="py-3 px-4">MRR</th>
-                      <th className="py-3 px-4 text-right">Time</th>
+                      <th className="py-2 px-3 text-left">Model</th>
+                      <th className="py-2 px-3 text-left">Type</th>
+                      <th className="py-2 px-3 cursor-pointer" onClick={() => handleSort('hr10')}>Recall@10</th>
+                      <th className="py-2 px-3">NDCG@10</th>
+                      <th className="py-2 px-3">MRR</th>
+                      <th className="py-2 px-3 text-right">Time</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {sortedLeaderboard.map((row: any, idx: number) => (
-                      <tr key={idx} className={row.bestDeep ? 'bg-indigo-50' : row.bestOverall ? 'bg-slate-50' : ''}>
-                        <td className="py-3 px-4 font-medium">
+                      <tr key={idx} className={row.bestDeep ? (isDark ? 'bg-indigo-950/40' : 'bg-indigo-50') : ''}>
+                        <td className="py-2 px-3 font-medium">
                           {row.model}
-                          {row.bestDeep && <span className="text-xs bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded ml-1">Proposed (Best Deep Hybrid)</span>}
-                          {row.bestOverall && <span className="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded ml-1">Best HR@10</span>}
-                          {row.note && <div className="text-[10px] text-slate-400 font-normal mt-0.5">{row.note}</div>}
+                          {row.bestDeep && <span className="text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded ml-1.5">Main Model</span>}
+                          {row.note && <div className="text-[10px] text-slate-400 font-normal">{row.note}</div>}
                         </td>
-                        <td className="py-3 px-4 text-slate-500 text-xs">{row.type}</td>
-                        <td className="py-3 px-4 font-bold text-indigo-600">{row.hr10.toFixed(4)}</td>
-                        <td className="py-3 px-4 text-emerald-600">{row.ndcg10.toFixed(4)}</td>
-                        <td className="py-3 px-4 text-pink-600">{row.mrr.toFixed(4)}</td>
-                        <td className="py-3 px-4 text-right text-slate-400">{row.timeSec}s</td>
+                        <td className="py-2 px-3 text-slate-500">{row.type}</td>
+                        <td className="py-2 px-3 font-bold text-indigo-600">{row.hr10.toFixed(4)}</td>
+                        <td className="py-2 px-3 text-emerald-600">{row.ndcg10.toFixed(4)}</td>
+                        <td className="py-2 px-3 text-pink-600">{row.mrr.toFixed(4)}</td>
+                        <td className="py-2 px-3 text-right text-slate-400">{row.timeSec}s</td>
                       </tr>
                     ))}
                   </tbody>
@@ -364,10 +390,10 @@ export default function App() {
             </div>
 
             {PENDING_MODELS.length > 0 && (
-              <div className={`${card} border rounded-xl p-4`}>
-                <h3 className="text-sm font-bold mb-2">Pending Models</h3>
+              <div className={`${card} border rounded-lg p-3`}>
+                <h3 className="text-xs font-bold mb-1">Pending Models</h3>
                 {PENDING_MODELS.map((m: any, i: number) => (
-                  <div key={i} className="text-xs text-slate-500 mb-1">{m.model} — {m.status}</div>
+                  <div key={i} className="text-[11px] text-slate-500">{m.model} — {m.status}</div>
                 ))}
               </div>
             )}
