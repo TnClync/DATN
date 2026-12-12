@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from tqdm import tqdm
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.config import VAL_DIR, TRAIN_DIR, NUM_USERS, NUM_ITEMS
 from src.data import ground_truth_by_user

@@ -60,7 +60,14 @@ cd DATN
 *(Nếu đã clone trước đó: `git pull origin main`)*
 
 ### Bước 2: Tạo môi trường & cài thư viện
-**Linux / macOS:**
+**Khuyên dùng (`uv`):**
+```bash
+uv sync
+# (Tuỳ chọn) cài thêm dev/test/report: uv sync --extra dev
+```
+
+**Hoặc dùng `pip` truyền thống:**
+*Linux / macOS:*
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate

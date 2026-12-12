@@ -16,7 +16,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 from tqdm import tqdm
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.config import TRAIN_DIR, VAL_DIR, FACTORS_DIR, MODELS_DIR, NUM_ITEMS, CF_FACTORS, SBERT_DIM
 from src.models.early_fusion import DeepEarlyFusion

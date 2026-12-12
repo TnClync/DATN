@@ -19,7 +19,7 @@ from docx.oxml import OxmlElement
 
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("docs/Bao_cao_day_du.md")
 DST = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("docs/Bao_cao_TDTU.docx")
-TEMPLATE = Path("docs/TemplateBaoCaoMonHoc_KhoaCNTT.dotx.docx")
+TEMPLATE = Path("docs/assets/TemplateBaoCaoMonHoc_KhoaCNTT.dotx.docx")
 TEMPLATE_DOCX = Path("/tmp/opencode/template.docx")
 
 os.makedirs("/tmp/opencode", exist_ok=True)
@@ -201,7 +201,7 @@ def write_title_page(cover=1):
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(0.35)
 
-    logo = Path("docs/tdtu_logo.png")
+    logo = Path("docs/assets/tdtu_logo.png")
     if not logo.exists():
         logo = SRC.parent / "tdtu_logo.png"
     if logo.exists():

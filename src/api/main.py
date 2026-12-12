@@ -465,7 +465,7 @@ class SimRequest(BaseModel):
 def simulate(req: SimRequest):
     cache = _load_sim_cache()
     if cache is None:
-        raise HTTPException(status_code=404, detail="simulation cache not found; run scripts/10_build_sim_cache.py")
+        raise HTTPException(status_code=404, detail="simulation cache not found; run scripts/pipeline/10_build_sim_cache.py")
     f = _load_sim_factors()
     n = min(max(50, req.users), len(cache["user_rows"]))
     K = min(max(19, req.negatives), 99)

@@ -1,7 +1,29 @@
 [project]
 name = "datn"
 version = "0.1.0"
-description = "Add your description here"
+description = "Deep Hybrid Recommender System (DATN)"
 readme = "README.md"
 requires-python = ">=3.10"
-# Dependencies live in requirements.txt (demo) and requirements-dev.txt (repro).
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "pyarrow>=15.0",
+    "scipy>=1.11",
+    "implicit>=0.7",
+    "tqdm>=4.66",
+    "sentence-transformers>=2.7",
+    "faiss-cpu>=1.8",
+    "torch>=2.2",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "pydantic>=2.6",
+    "huggingface_hub>=0.23",
+]
+
+[project.optional-dependencies]
+dev = [
+    "lightgbm>=4.0",
+    "python-docx>=1.2",
+    "matplotlib>=3.10",
+    "pytest>=8.0",
+]

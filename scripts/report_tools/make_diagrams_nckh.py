@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Circle
 import numpy as np
 
-OUT_DIR = Path(__file__).resolve().parents[1] / "docs" / "figures"
+OUT_DIR = Path(__file__).resolve().parents[2] / "docs" / "figures"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ----------------- Academic Styling Palette -----------------

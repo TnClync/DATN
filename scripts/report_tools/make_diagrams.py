@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-OUT = Path(__file__).resolve().parents[1] / "docs" / "figures"
+OUT = Path(__file__).resolve().parents[2] / "docs" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
 NAVY = "#1a365d"

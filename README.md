@@ -20,12 +20,11 @@ src/
   serving/pipeline.py  # inference 8GB-friendly
   api/main.py          # FastAPI
 scripts/
-  01_train_cf.py
-  02_build_sbert.py
-  03_baseline_late_fusion_eval.py
-  04_two_stage_rerank_eval.py
-  05_train_gated_fusion.py
-  06_train_deep_early_fusion.py
+  download_demo_artifacts.py
+  run_demo.py
+  pipeline/            # 01..11 pipeline local
+  report_tools/        # vẽ biểu đồ, xuất docx/html
+  experiments/         # thử nghiệm & thống kê
 app/frontend/          # React UI (Vite)
 tests/
 ```
@@ -34,17 +33,17 @@ tests/
 
 ```bash
 # 1. Train CF
-python scripts/01_train_cf.py --model als --factors 64 --iters 15
-python scripts/01_train_cf.py --model bpr --factors 64 --iters 30
+python scripts/pipeline/01_train_cf.py --model als --factors 64 --iters 15
+python scripts/pipeline/01_train_cf.py --model bpr --factors 64 --iters 30
 
 # 2. Build SBERT + FAISS
-python scripts/02_build_sbert.py
+python scripts/pipeline/02_build_sbert.py
 
 # 3-6. Eval / train fusion
-python scripts/03_baseline_late_fusion_eval.py --users 500
-python scripts/04_two_stage_rerank_eval.py --users 200
-python scripts/05_train_gated_fusion.py --epochs 5
-python scripts/06_train_deep_early_fusion.py --epochs 3
+python scripts/pipeline/03_baseline_late_fusion_eval.py --users 500
+python scripts/pipeline/04_two_stage_rerank_eval.py --users 200
+python scripts/pipeline/05_train_gated_fusion.py --epochs 5
+python scripts/pipeline/06_train_deep_early_fusion.py --epochs 3
 ```
 
 ## Deploy local (8GB)
