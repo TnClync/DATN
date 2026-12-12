@@ -932,7 +932,7 @@ Hệ thống triển khai tuân thủ đúng kiến trúc đã đánh giá offli
 
 | Thuộc tính | Giá trị |
 |---|---|
-| Chạy | `uv run uvicorn src.api.main:app --host 0.0.0.0 --port 8000` |
+| Chạy | `uvicorn src.api.main:app --host 0.0.0.0 --port 8000` |
 | Web UI | http://localhost:8000 |
 | Swagger | http://localhost:8000/docs |
 | Nạp mô hình | Lazy load (tải khi request đầu tiên) để giảm thời gian khởi động |
@@ -1145,7 +1145,7 @@ python -c "import json; print(json.load(open('artifacts/eval_inputs/per_user_sta
 graphify update .
 
 # Chạy API demo
-uv run uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+uvicorn src.api.main:app --host 0.0.0.0 --port 8000
 # Web UI: http://localhost:8000 | Swagger: /docs
 ```
 

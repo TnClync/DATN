@@ -32,16 +32,16 @@ Pipeline:
     save_factors()
 
 Usage:
-    uv run python scripts/bpr.py
+    python scripts/bpr.py
 
-    uv run python scripts/bpr.py \
+    python scripts/bpr.py \
         --factors 8 \
         --iters 15 \
         --lr 0.05 \
         --reg 0.01 \
         --threads 4
 
-    uv run python scripts/bpr.py \
+    python scripts/bpr.py \
         --min-user 3 \
         --min-item 5 \
         --kcore-rounds 2

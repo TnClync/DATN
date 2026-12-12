@@ -224,7 +224,7 @@ python -c "import json;d=json.load(open('.scratch/eval-per-user-datn_out/per_use
 graphify update .
 
 # Demo
-uv run uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+uvicorn src.api.main:app --host 0.0.0.0 --port 8000
 ```
 
 > `scripts/md_to_docx_template.py` đọc template `docs/TemplateBaoCaoMonHoc_KhoaCNTT.dotx.docx` và tự tạo bản `.docx` tạm ở `/tmp/opencode/template.docx`.
