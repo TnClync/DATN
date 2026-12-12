@@ -93,7 +93,7 @@ import pyarrow.parquet as pq
 from scipy.sparse import csr_matrix
 from tqdm import tqdm
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from src.config import (
