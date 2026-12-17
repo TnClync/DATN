@@ -52,3 +52,11 @@ kaggle_token.txt
 frontend/node_modules/
 node_modules/
 app/frontend/node_modules/
+
+# local scratch
+artifacts_combined/
+New Data/
+als_metrics_*.json
+bpr_metrics_*.json
+sasrec_metrics_*.json
+/tmp/

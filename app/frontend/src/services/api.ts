@@ -11,6 +11,26 @@ export async function fetchModels() {
   return res.json();
 }
 
+export async function login(username: string, password: string, register = false) {
+  const res = await fetch(register ? '/auth/register' : '/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password }),
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+export async function recordInteraction(token: string, item_idx: number, action = 'view') {
+  const res = await fetch('/interact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token, item_idx, action }),
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
 export async function fetchRecommendations(params: {
   customer_id?: string;
   user_idx?: number;
@@ -18,13 +38,15 @@ export async function fetchRecommendations(params: {
   k: number;
   alpha: number;
   history?: number[];
+  token?: string;
+  min_interactions?: number;
 }) {
   const res = await fetch('/recommend', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(params),
+    body: JSON.stringify({ ...params, min_interactions: params.min_interactions ?? 5 }),
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) throw new Error(await res.text());
   return res.json();
 }
 
