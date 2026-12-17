@@ -6,10 +6,12 @@ Primary User Input: customerID (e.g. 'A37OJC78HSOXXN' or numeric ID).
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import random
 import re
+import secrets
 import sqlite3
 import time
 from pathlib import Path
@@ -183,6 +185,8 @@ class RecommendRequest(BaseModel):
     k: int = 10
     alpha: float = 0.65
     history: list[int] | None = None
+    min_interactions: int = 5
+    token: str | None = None
 
 
 @app.get("/health")
@@ -220,23 +224,145 @@ def metrics():
 def models():
     return {
         "models": [
-            {"id": "early_fusion_v3", "name": "Early Fusion V3 (DCN, main model)", "type": "Deep Hybrid", "desc": "DCN cross-network over ALS/BPR/SBERT embeddings + z-scores + popularity (Recall@10 0.9004, N=5000)"},
-            {"id": "late_fusion", "name": "Late Fusion (ALS + SBERT)", "type": "Hybrid", "desc": "Linear combination with dynamic weight alpha"},
-            {"id": "light_gated", "name": "Light Gated Late Fusion", "type": "Deep Hybrid", "desc": "Neural gate learns a per-(user,item) fusion weight"},
-            {"id": "deep_early", "name": "Deep Early Fusion (DCN)", "type": "Deep Hybrid", "desc": "Cross-network over [user_cf, item_cf, item_sbert]"},
-            {"id": "graph_light_gated", "name": "Graph Light Gated", "type": "Deep Hybrid", "desc": "Light gate with LightGCN graph factors"},
-            {"id": "two_tower", "name": "Two-Tower", "type": "Deep Hybrid", "desc": "User tower · Item tower (graph + SBERT)"},
-            {"id": "ensemble", "name": "Stacked Ensemble (all models)", "type": "Deep Hybrid", "desc": "Weighted blend of the trained models, weights tuned by greedy selection on a held-out slice"},
-            {"id": "transformer", "name": "Transformer Fusion", "type": "Deep Hybrid", "desc": "Self-attention over candidates"},
-            {"id": "two_stage", "name": "Two-Stage Retrieval", "type": "Deep Hybrid", "desc": "CF + CB Candidate Union (300) -> Reranking"},
-            {"id": "als", "name": "Alternating Least Squares (ALS)", "type": "Collaborative", "desc": "Implicit matrix factorization (factors=32, min_interactions=3)"},
-            {"id": "bpr", "name": "Bayesian Personalized Ranking (BPR)", "type": "Collaborative", "desc": "Pairwise ranking optimization (factors=32, min_interactions=3)"},
-            {"id": "sbert", "name": "SBERT Content-Based", "type": "Content", "desc": "all-MiniLM-L6-v2 + FAISS IndexFlatIP"}
+            {"id": "lightgcn", "name": "LightGCN (graph CF)", "type": "Graph CF", "desc": "5-core combined, factors=64, 3 propagation layers"},
+            {"id": "als", "name": "ALS (implicit)", "type": "Collaborative", "desc": "5-core combined, factors=64, sampled 1+100 Hit@10=0.6578"},
+            {"id": "bpr", "name": "BPR (pairwise MF)", "type": "Collaborative", "desc": "5-core combined, factors=64, sampled 1+100 Hit@10=0.5397"},
+            {"id": "sbert", "name": "SBERT Content-Based", "type": "Content", "desc": "all-MiniLM-L6-v2, 768-d (384 meta + 384 review), 930,677 items"},
+            {"id": "late_fusion", "name": "Late Fusion (ALS + SBERT)", "type": "Hybrid", "desc": "Linear α·ALS + (1−α)·SBERT over the combined item space"}
         ]
     }
 
 
 _HISTORY_DB = ARTIFACTS_DIR / "user_history.db"
+_AUTH_DB = ARTIFACTS_DIR / "demo_auth.db"
+_EVENTS_DB = ARTIFACTS_DIR / "demo_events.db"
+_TOKENS: dict[str, int] = {}
+
+
+def _hash_pw(salt: str, password: str) -> str:
+    # Demo-only auth: not for production use.
+    return hashlib.sha256((salt + password).encode("utf-8")).hexdigest()
+
+
+def _init_auth_db():
+    with sqlite3.connect(str(_AUTH_DB)) as conn:
+        conn.execute("CREATE TABLE IF NOT EXISTS users ("
+                     "username TEXT PRIMARY KEY, salt TEXT, pwd_hash TEXT, user_idx INTEGER)")
+        if not conn.execute("SELECT 1 FROM users").fetchone():
+            # Pick a real combined user with enough train history (>=5 items).
+            demo_uidx = 0
+            try:
+                with sqlite3.connect(str(_HISTORY_DB)) as hconn:
+                    row = hconn.execute(
+                        "SELECT user_idx FROM history WHERE length(items) >= ? "
+                        "ORDER BY user_idx LIMIT 1", (20,)
+                    ).fetchone()
+                if row:
+                    demo_uidx = int(row[0])
+            except Exception:
+                pass
+            salt = secrets.token_hex(16)
+            conn.execute("INSERT INTO users VALUES (?, ?, ?, ?)",
+                         ("demo", salt, _hash_pw(salt, "demo123"), demo_uidx))
+
+
+def _init_events_db():
+    with sqlite3.connect(str(_EVENTS_DB)) as conn:
+        conn.execute("CREATE TABLE IF NOT EXISTS events ("
+                     "id INTEGER PRIMARY KEY AUTOINCREMENT, user_idx INTEGER, "
+                     "item_idx INTEGER, action TEXT, ts REAL)")
+
+
+def _token_user(token: str | None) -> int | None:
+    return _TOKENS.get(token or "")
+
+
+def _demo_history(user_idx: int, limit: int = 50) -> list[int]:
+    _init_events_db()
+    with sqlite3.connect(str(_EVENTS_DB)) as conn:
+        rows = conn.execute(
+            "SELECT item_idx FROM events WHERE user_idx = ? GROUP BY item_idx "
+            "ORDER BY MAX(id) DESC LIMIT ?", (int(user_idx), limit)
+        ).fetchall()
+    return [int(r[0]) for r in rows]
+
+
+class AuthRequest(BaseModel):
+    username: str
+    password: str
+    user_idx: int | None = None
+
+
+class InteractRequest(BaseModel):
+    token: str
+    item_idx: int
+    action: str = "view"
+
+
+@app.post("/auth/register")
+def register(req: AuthRequest):
+    _init_auth_db()
+    username = req.username.strip()
+    if not username or not req.password:
+        raise HTTPException(status_code=400, detail="username/password required")
+    with sqlite3.connect(str(_AUTH_DB)) as conn:
+        if conn.execute("SELECT 1 FROM users WHERE username = ?", (username,)).fetchone():
+            raise HTTPException(status_code=409, detail="username already exists")
+        uidx = req.user_idx
+        if uidx is None:
+            uidx = int(hashlib.sha256(username.encode("utf-8")).hexdigest()[:8], 16) % NUM_USERS
+        salt = secrets.token_hex(16)
+        conn.execute("INSERT INTO users VALUES (?, ?, ?, ?)",
+                     (username, salt, _hash_pw(salt, req.password), int(uidx)))
+    token = secrets.token_hex(24)
+    _TOKENS[token] = int(uidx)
+    return {"token": token, "username": username, "user_idx": int(uidx), "customer_id": f"@{username}"}
+
+
+@app.post("/auth/login")
+def login(req: AuthRequest):
+    _init_auth_db()
+    with sqlite3.connect(str(_AUTH_DB)) as conn:
+        row = conn.execute("SELECT salt, pwd_hash, user_idx FROM users WHERE username = ?",
+                           (req.username.strip(),)).fetchone()
+    if not row or _hash_pw(row[0], req.password) != row[1]:
+        raise HTTPException(status_code=401, detail="invalid username or password")
+    token = secrets.token_hex(24)
+    _TOKENS[token] = int(row[2])
+    return {"token": token, "username": req.username.strip(), "user_idx": int(row[2]),
+            "customer_id": f"@{req.username.strip()}"}
+
+
+@app.get("/auth/me")
+def auth_me(token: str):
+    uidx = _token_user(token)
+    if uidx is None:
+        raise HTTPException(status_code=401, detail="invalid token")
+    return {"user_idx": uidx, "history_size": len(_demo_history(uidx)) + len(get_user_history(uidx))}
+
+
+@app.post("/interact")
+def interact(req: InteractRequest):
+    uidx = _token_user(req.token)
+    if uidx is None:
+        raise HTTPException(status_code=401, detail="login required")
+    if req.item_idx < 0 or req.item_idx >= NUM_ITEMS:
+        raise HTTPException(status_code=400, detail="item_idx out of range")
+    _init_events_db()
+    with sqlite3.connect(str(_EVENTS_DB)) as conn:
+        conn.execute("INSERT INTO events (user_idx, item_idx, action, ts) VALUES (?, ?, ?, ?)",
+                     (int(uidx), int(req.item_idx), req.action[:20], time.time()))
+    hist = list(dict.fromkeys(_demo_history(uidx) + get_user_history(uidx)))
+    return {"ok": True, "history_size": len(hist), "history_source": "demo_login"}
+
+
+@app.get("/history")
+def demo_history(token: str):
+    uidx = _token_user(token)
+    if uidx is None:
+        raise HTTPException(status_code=401, detail="invalid token")
+    items = list(dict.fromkeys(_demo_history(uidx) + get_user_history(uidx)))
+    return {"user_idx": uidx, "history_size": len(items), "items": items[:50], "history_source": "demo_login"}
 
 
 def get_user_history(user_idx: int, limit: int = 50) -> list[int]:
@@ -310,16 +436,54 @@ def recommend(req: RecommendRequest):
         raise HTTPException(status_code=400, detail="k must be 1..100")
     if req.user_idx is not None and (req.user_idx < 0 or req.user_idx >= NUM_USERS):
         raise HTTPException(status_code=400, detail="user_idx out of range")
+    if req.token is not None:
+        logged_idx = _token_user(req.token)
+        if logged_idx is None:
+            raise HTTPException(status_code=401, detail="invalid token")
+        uidx = logged_idx
+        cid = f"@{req.customer_id}" if req.customer_id else f"user_{uidx}"
 
     alpha = max(0.0, min(0.8, float(req.alpha)))
+    min_interactions = max(1, int(req.min_interactions))
     cf_override = "bpr" if req.model == "bpr" else "als" if req.model == "als" else None
     t0 = time.perf_counter()
     pl = get_pipeline(cf_override)
-    history = list(req.history or [])
-    history_source = "request"
-    if not history:
-        history = get_user_history(uidx)
-        history_source = "train_split" if history else "none"
+    if req.token is not None:
+        history = list(dict.fromkeys(_demo_history(uidx) + get_user_history(uidx)))
+        history_source = "demo_login"
+    else:
+        history = list(req.history or [])
+        history_source = "request"
+        if not history:
+            history = get_user_history(uidx)
+            history_source = "train_split" if history else "none"
+
+    history_size = len(history)
+    if history_size < min_interactions:
+        latency_ms = round((time.perf_counter() - t0) * 1000, 2)
+        ms = getattr(pl, "head_status", {}) or {}
+        graph_models = ("early_fusion_v3", "graph_light_gated", "two_tower", "transformer")
+        sb_mat = getattr(pl, "sbert_emb_768" if req.model in graph_models else "sbert_emb", None)
+        sdim = int(sb_mat.shape[1]) if sb_mat is not None and hasattr(sb_mat, "shape") else None
+        return {
+            "customer_id": cid,
+            "user_idx": uidx,
+            "user_status": user_status,
+            "model": req.model,
+            "alpha": alpha,
+            "k": req.k,
+            "latency_ms": latency_ms,
+            "items": [],
+            "items_meta": [],
+            "model_status": ms,
+            "sbert_dim": sdim,
+            "history_size": history_size,
+            "history_source": history_source,
+            "min_interactions": min_interactions,
+            "enough_history": False,
+            "message": f"User cần ít nhất {min_interactions} tương tác (hiện có {history_size}). Chưa đủ dữ liệu để gợi ý cá nhân hóa.",
+        }
+
     # ask for extra candidates so duplicate listings can be collapsed
     pool = min(max(req.k * 4, req.k + 30), 400)
     raw_items = pl.recommend(
@@ -349,8 +513,11 @@ def recommend(req: RecommendRequest):
         "items_meta": items_meta,
         "model_status": ms,
         "sbert_dim": sdim,
-        "history_size": len(history),
+        "history_size": history_size,
         "history_source": history_source,
+        "min_interactions": min_interactions,
+        "enough_history": True,
+        "message": f"Đủ {history_size} tương tác (>= {min_interactions}). Gợi ý top {req.k} sản phẩm user có thể quan tâm.",
     }
 
 

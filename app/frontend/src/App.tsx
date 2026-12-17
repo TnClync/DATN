@@ -9,33 +9,61 @@ import {
   Heart, Filter, ChevronRight, Package, TrendingUp, Cpu, HardDrive, ShieldCheck,
   ArrowUpRight, RefreshCw, Tag, ExternalLink, ThumbsUp, Plus, Info, Check
 } from 'lucide-react';
-import { fetchSampleUsers, fetchRecommendations, fetchMetrics, runSimulation } from './services/api';
+import { fetchSampleUsers, fetchRecommendations, fetchMetrics, runSimulation, login, recordInteraction } from './services/api';
 import { BENCHMARK_METRICS, PENDING_MODELS } from './data/benchmark';
 import ArchitectureDiagram from './components/ArchitectureDiagram';
 import ModelArchitectureDiagram from './components/ModelArchitectureDiagram';
 import { ProductImage } from './components/common/ProductImage';
 import type { Product, SampleUser, ResolvedUser, SimResult } from './types';
 
+function LoginScreen({ onLogin }: { onLogin: (token: string, username: string) => void }) {
+  const [username, setUsername] = useState('demo');
+  const [password, setPassword] = useState('demo123');
+  const [register, setRegister] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = async () => {
+    setBusy(true); setError(null);
+    try {
+      const data = await login(username, password, register);
+      onLogin(data.token, data.username);
+    } catch (e: any) {
+      setError(e?.message || 'Đăng nhập thất bại');
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
+      <div className="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <div className="flex items-center gap-2 text-lg font-extrabold"><Package className="h-5 w-5 text-indigo-500" /> HYBRID<span className="text-indigo-500">.REC</span></div>
+        <div className="text-xs text-slate-400">Đăng nhập để gợi ý theo lịch sử tương tác của bạn.</div>
+        <input value={username} onChange={e => setUsername(e.target.value)} placeholder="Username" className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm outline-none" />
+        <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm outline-none" />
+        {error && <div className="text-xs text-red-400">{error}</div>}
+        <button onClick={submit} disabled={busy} className="w-full py-2 rounded-lg bg-indigo-600 text-sm font-semibold disabled:opacity-60">{busy ? '...' : register ? 'Đăng ký' : 'Đăng nhập'}</button>
+        <button onClick={() => { setRegister(!register); setError(null); }} className="w-full text-xs text-indigo-400">{register ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký'}</button>
+        <div className="text-[10px] text-slate-500">Demo mặc định: demo / demo123</div>
+      </div>
+    </div>
+  );
+}
+
 const MODELS = [
-  { id: 'early_fusion_v3', name: 'Early Fusion V3 (DCN, main model)', type: 'Deep Hybrid', desc: 'DCN over ALS/BPR/SBERT + z-scores + popularity (Recall@10 0.9004, N=5000)' },
-  { id: 'ensemble', name: 'Stacked Ensemble (all models)', type: 'Deep Hybrid', desc: 'Weighted blend of the trained models (CF + SBERT + graph + deep heads)' },
-  { id: 'light_gated', name: 'Light Gated Late Fusion', type: 'Deep Hybrid', desc: 'Neural gate learns a per-(user,item) fusion weight' },
-  { id: 'deep_early', name: 'Deep Early Fusion (DCN)', type: 'Deep Hybrid', desc: 'Cross-network over [user_cf, item_cf, item_sbert]' },
-  { id: 'graph_light_gated', name: 'Graph Light Gated', type: 'Deep Hybrid', desc: 'Light gate with LightGCN graph factors' },
-  { id: 'two_tower', name: 'Two-Tower', type: 'Deep Hybrid', desc: 'User tower · Item tower (graph + SBERT)' },
-  { id: 'transformer', name: 'Transformer Fusion', type: 'Deep Hybrid', desc: 'Self-attention over candidates' },
-  { id: 'two_stage', name: 'Two-Stage Retrieval', type: 'Deep Hybrid', desc: 'CF + CB Candidate Union -> Reranking' },
-  { id: 'als', name: 'Alternating Least Squares (ALS)', type: 'Collaborative', desc: 'Implicit matrix factorization (factors=32, min_interactions=3)' },
-  { id: 'bpr', name: 'Bayesian Personalized Ranking (BPR)', type: 'Collaborative', desc: 'Pairwise ranking optimization (factors=32, min_interactions=3)' },
-  { id: 'sbert', name: 'SBERT Content-Based', type: 'Content', desc: 'all-MiniLM-L6-v2 + FAISS IndexFlatIP' },
-  { id: 'late_fusion', name: 'Late Fusion (ALS + SBERT)', type: 'Hybrid (α<1)', desc: 'Linear α·CF + (1−α)·SBERT; α=1 collapses to pure CF' },
+  { id: 'lightgcn', name: 'LightGCN (graph CF)', type: 'Graph CF', desc: '5-core combined, factors=64, 3 layers (full-catalog eval)' },
+  { id: 'als', name: 'ALS (implicit)', type: 'Collaborative', desc: '5-core combined, factors=64, Hit@10 0.6578' },
+  { id: 'bpr', name: 'BPR (pairwise MF)', type: 'Collaborative', desc: '5-core combined, factors=64, Hit@10 0.5397' },
+  { id: 'sbert', name: 'SBERT Content-Based', type: 'Content', desc: 'all-MiniLM-L6-v2, 768-d over 930,677 items' },
+  { id: 'late_fusion', name: 'Late Fusion (ALS + SBERT)', type: 'Hybrid (α<1)', desc: 'Linear α·ALS + (1−α)·SBERT; α=1 collapses to ALS' },
 ];
 
 export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [activeTab, setActiveTab] = useState<'store' | 'leaderboard' | 'simulator' | 'architecture'>('store');
-  const [customerId, setCustomerId] = useState<string>('A37OJC78HSOXXN');
-  const [model, setModel] = useState<string>('early_fusion_v3');
+  const [customerId, setCustomerId] = useState<string>('demo');
+  const [token, setToken] = useState<string>(localStorage.getItem('datn_token') || '');
+  const [authUser, setAuthUser] = useState<string>(localStorage.getItem('datn_user') || '');
+  const [model, setModel] = useState<string>('lightgcn');
   const [alpha, setAlpha] = useState<number>(0.65);
   const [topK, setTopK] = useState<number>(10);
   const [itemsMeta, setItemsMeta] = useState<Product[]>([]);
@@ -97,12 +125,13 @@ export default function App() {
     setRecError(null);
     try {
       const hist = historyInput.split(/[\s,]+/).map(s => parseInt(s, 10)).filter(n => Number.isFinite(n) && n >= 0);
-      const data = await fetchRecommendations({ customer_id: cid, model: mdl, k: topK, alpha: a, history: hist.length ? hist : userHistory });
+      const data = await fetchRecommendations({ customer_id: cid, model: mdl, k: topK, alpha: a, history: hist.length ? hist : userHistory, token: token || undefined });
       setItemsMeta(data.items_meta || []);
       setLatencyMs(data.latency_ms || 0);
       setModelStatus(data.model_status || {});
       setSbertDim(typeof data.sbert_dim === 'number' ? data.sbert_dim : null);
       setHistoryInfo({ size: Number(data.history_size || 0), source: String(data.history_source || 'none') });
+      if (data.message) setRecError(data.message);
       if (data.customer_id) setResolvedUser({ customer_id: data.customer_id, user_idx: data.user_idx, user_status: data.user_status || 'Verified' });
     } catch (e: any) {
       console.error(e);
@@ -111,14 +140,14 @@ export default function App() {
     } finally { setIsLoading(false); }
   };
 
-  useEffect(() => { fetchRecs(customerId, model, alpha); }, [customerId, model, topK]);
+  useEffect(() => { if (token) fetchRecs(customerId, model, alpha); }, [token, customerId, model, topK]);
 
   // Re-run when the alpha slider settles (debounced) so the fusion weight
   // visibly changes the ranking instead of waiting for the button click.
   const firstAlpha = useRef(true);
   useEffect(() => {
     if (firstAlpha.current) { firstAlpha.current = false; return; }
-    const t = window.setTimeout(() => fetchRecs(customerId, model, alpha), 400);
+    const t = window.setTimeout(() => { if (token) fetchRecs(customerId, model, alpha); }, 400);
     return () => window.clearTimeout(t);
   }, [alpha]);
 
@@ -149,6 +178,24 @@ export default function App() {
     if (sortField === field) setSortAsc(!sortAsc);
     else { setSortField(field); setSortAsc(false); }
   };
+
+  const onItemClick = async (item: any) => {
+    setSelectedItem(item);
+    if (!token) return;
+    try {
+      const r = await recordInteraction(token, item.item_idx, 'view');
+      setHistoryInfo({ size: Number(r.history_size || 0), source: 'demo_login' });
+      await fetchRecs(customerId, model, alpha);
+    } catch (e: any) { setRecError(e?.message || 'Không lưu được tương tác'); }
+  };
+
+  const onLogin = (newToken: string, username: string) => {
+    localStorage.setItem('datn_token', newToken);
+    localStorage.setItem('datn_user', username);
+    setToken(newToken); setAuthUser(username); setCustomerId(username);
+  };
+
+  if (!token) return <LoginScreen onLogin={onLogin} />;
 
   return (
     <div className={`min-h-screen ${bg}`}>
@@ -221,9 +268,11 @@ export default function App() {
                   <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-600">Recommendation Studio</h3>
                   {latencyMs > 0 && <span className={`text-[10px] font-mono ${muted}`}>{latencyMs}ms</span>}
                 </div>
-                <label className="text-[11px] font-medium text-slate-500 block mb-0.5">Customer ID</label>
-                <input value={customerId} onChange={e => setCustomerId(e.target.value)}
-                  className={`w-full px-2.5 py-1.5 rounded-md border ${border} ${isDark ? 'bg-slate-800' : 'bg-slate-50'} text-xs mb-2`} />
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[11px] text-slate-500">User: <b className="text-indigo-600">{authUser}</b></span>
+                  <button onClick={() => { localStorage.removeItem('datn_token'); localStorage.removeItem('datn_user'); setToken(''); setAuthUser(''); }}
+                    className="text-[10px] px-2 py-0.5 rounded border text-red-500">Logout</button>
+                </div>
                 <label className="text-[11px] font-medium text-slate-500 block mb-0.5">Model</label>
                 <select value={model} onChange={e => setModel(e.target.value)}
                   className={`w-full px-2.5 py-1.5 rounded-md border ${border} ${isDark ? 'bg-slate-800' : 'bg-slate-50'} text-xs mb-2`}>
@@ -263,7 +312,7 @@ export default function App() {
                       <span className="truncate font-mono">{resolvedUser.customer_id}</span>
                       <span className="text-emerald-600 font-medium">{resolvedUser.user_status}</span>
                     </div>
-                    <div>History: {historyInfo.size} ({historyInfo.source === 'train_split' ? 'auto' : historyInfo.source}){sbertDim ? ` · SBERT ${sbertDim}d` : ''}</div>
+                    <div>Tương tác: {historyInfo.size} ({historyInfo.source === 'demo_login' ? 'history + clicks' : historyInfo.source}){sbertDim ? ` · SBERT ${sbertDim}d` : ''}</div>
                     {modelStatus[model] && <div className="text-[10px] truncate opacity-80">{modelStatus[model]}</div>}
                   </div>
                 )}
@@ -303,7 +352,7 @@ export default function App() {
               ) : (
                 <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2.5">
                   {(searchQuery ? itemsMeta.filter(it => [it.title,it.brand,it.category].join(' ').toLowerCase().includes(searchQuery.toLowerCase())) : itemsMeta).map((item) => (
-                    <div key={item.item_idx} className={`${card} border rounded-lg overflow-hidden hover:shadow-md transition-shadow cursor-pointer flex flex-col`} onClick={() => setSelectedItem(item)}>
+                    <div key={item.item_idx} className={`${card} border rounded-lg overflow-hidden hover:shadow-md transition-shadow cursor-pointer flex flex-col`} onClick={() => onItemClick(item)}>
                       <div className={`h-28 ${isDark ? 'bg-slate-800/80' : 'bg-white'} flex items-center justify-center relative border-b ${border}`}>
                         <ProductImage item={item} />
                         <button onClick={(e) => { e.stopPropagation(); toggleWishlist(item); }}
@@ -319,7 +368,7 @@ export default function App() {
                         </div>
                         <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-slate-100 dark:border-slate-800">
                           <span className="text-xs font-bold text-emerald-600">{item.price || '—'}</span>
-                          <button onClick={(e) => { e.stopPropagation(); addToCart(item); }} className="text-[11px] px-2 py-0.5 rounded bg-indigo-600 text-white hover:bg-indigo-700">+ Cart</button>
+                          <button onClick={async (e) => { e.stopPropagation(); addToCart(item); if (token) { try { const r = await recordInteraction(token, item.item_idx, 'cart'); setHistoryInfo({ size: Number(r.history_size || 0), source: 'demo_login' }); } catch {} } }} className="text-[11px] px-2 py-0.5 rounded bg-indigo-600 text-white hover:bg-indigo-700">+ Cart</button>
                         </div>
                       </div>
                     </div>

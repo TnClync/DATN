@@ -31,6 +31,8 @@ def main():
     ap.add_argument("--top-k", type=int, default=10, help="Số gợi ý")
     ap.add_argument("--model", type=str, default="als",
                     help="Model: als, bpr, late_fusion, sbert, early_fusion_v3, deep_early, ...")
+    ap.add_argument("--min-interactions", type=int, default=5,
+                    help="Số tương tác tối thiểu trước khi gợi ý cá nhân hóa")
     args = ap.parse_args()
 
     if not ARTIFACTS_DIR.exists():
@@ -62,7 +64,16 @@ def main():
         except Exception:
             history = []
 
-    print(f"\nGợi ý cho user_idx={args.customer_id}, top-{args.top_k} (model={model}):")
+    n_hist = len(history)
+    print(f"\nUser_idx={args.customer_id} | history={n_hist} tương tác | ngưỡng={args.min_interactions}")
+    if n_hist < args.min_interactions:
+        print(f"Chưa đủ {args.min_interactions} tương tác (hiện có {n_hist}) -> chưa gợi ý cá nhân hóa.")
+        print("Hãy thêm tương tác cho user này, hoặc giảm --min-interactions để demo.")
+        print("-" * 60)
+        print(f"History: {n_hist} items | Head status: {pipe.head_status}")
+        return
+
+    print(f"Gợi ý top-{args.top_k} sản phẩm user có thể quan tâm (model={model}):")
     print("-" * 60)
     items = pipe.recommend(args.customer_id, user_history=history, k=args.top_k, model=model)
     if not items:
@@ -70,7 +81,7 @@ def main():
     for rank, item in enumerate(items, 1):
         print(f"  {rank:2d}. item_id={item}")
     print("-" * 60)
-    print(f"History: {len(history)} items | Head status: {pipe.head_status}")
+    print(f"History: {n_hist} items | Head status: {pipe.head_status}")
 
 
 if __name__ == "__main__":

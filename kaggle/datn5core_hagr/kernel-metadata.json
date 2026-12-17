@@ -1,0 +1,19 @@
+{
+  "id": "nguynteo/datn-5core-hagr-combined",
+  "title": "datn-5core-hagr-combined",
+  "code_file": "hagr.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "false",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "minhteonguyn/data-prep"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "minhteonguyn/train-als-datn-combined",
+    "minhteonguyn/train-sbert-datn-combined"
+  ]
+}

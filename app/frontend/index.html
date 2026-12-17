@@ -10,6 +10,47 @@
   </head>
   <body class="bg-[#090d16] text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
     <div id="root"></div>
+    <script>
+    (function(){
+      const MIN_N = 5;
+      const _fetch = window.fetch.bind(window);
+      function showBanner(msg, ok){
+        let el = document.getElementById('rec-gate-banner');
+        if(!el){
+          el = document.createElement('div');
+          el.id = 'rec-gate-banner';
+          el.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99999;max-width:420px;padding:12px 14px;border-radius:10px;font:13px/1.4 system-ui;box-shadow:0 8px 24px rgba(0,0,0,.35);';
+          document.body.appendChild(el);
+        }
+        el.style.background = ok ? '#143d2a' : '#3a1d1d';
+        el.style.color = ok ? '#b7f5d2' : '#ffd0d0';
+        el.style.border = '1px solid ' + (ok ? '#2a7a55' : '#7a2a2a');
+        el.textContent = msg;
+      }
+      window.fetch = async function(input, init){
+        const url = typeof input === 'string' ? input : (input && input.url) || '';
+        if(url.includes('/recommend') && init && String(init.method||'').toUpperCase()==='POST'){
+          try{
+            const body = init.body ? JSON.parse(init.body) : {};
+            if(body.min_interactions == null) body.min_interactions = MIN_N;
+            init = Object.assign({}, init, {body: JSON.stringify(body)});
+          }catch(e){}
+        }
+        const res = await _fetch(input, init);
+        if(url.includes('/recommend')){
+          try{
+            const data = await res.clone().json();
+            if(typeof data.history_size === 'number'){
+              const ok = !!data.enough_history;
+              const msg = data.message || (ok ? `Đủ ${data.history_size} tương tác. Gợi ý top sản phẩm.` : `Cần >= ${MIN_N} tương tác (hiện có ${data.history_size}).`);
+              showBanner(msg, ok);
+            }
+          }catch(e){}
+        }
+        return res;
+      };
+    })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

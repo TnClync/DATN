@@ -323,11 +323,19 @@ class RecommenderPipeline:
         use_v2 = self.faiss_index_768 is not None and self.sbert_emb_768 is not None
         idx = self.faiss_index_768 if use_v2 else self.faiss_index
         emb = self.sbert_emb_768 if use_v2 else self.sbert_emb
-        if idx is None:
-            return [], []
         q = self._user_sbert_vec(hist_rows, emb=emb)
-        if q is None:
+        if q is None or emb is None:
             return [], []
+        if idx is None:
+            # Combined demo has no FAISS index: brute-force in 50k-row blocks
+            # so the float16 mmap never materialises as a float32 copy.
+            scores = np.empty(len(emb), dtype=np.float32)
+            for start in range(0, len(emb), 50_000):
+                end = min(start + 50_000, len(emb))
+                scores[start:end] = np.asarray(emb[start:end], dtype=np.float32) @ q
+            top = np.argpartition(-scores, min(k, len(scores) - 1))[:k]
+            top = top[np.argsort(-scores[top])]
+            return [int(i) for i in top], scores[top].tolist()
         items, scores = sbert_mod.sbert_topk(idx, q, k=k)
         if self.sbert_index_ids is not None and len(items):
             items = [int(self.sbert_index_ids[i]) if 0 <= i < len(self.sbert_index_ids) else int(i)
@@ -358,6 +366,18 @@ class RecommenderPipeline:
         raw_recs: list[int]
         if model in ("cf", "als", "bpr"):
             raw_recs = cf_items[:k]
+        elif model == "lightgcn":
+            gu, gi = self.graph_user_factors, self.graph_item_factors
+            row = self._user_row_idx(user_idx)
+            if gu is None or gi is None or row < 0:
+                raw_recs = cf_items[:k]
+            else:
+                scores = np.asarray(gi, dtype=np.float32) @ np.asarray(gu[row], dtype=np.float32)
+                for it in exclude:
+                    if 0 <= it < len(scores):
+                        scores[it] = -np.inf
+                top = np.argpartition(-scores, min(k, len(scores) - 1))[:k]
+                raw_recs = [int(i) for i in top[np.argsort(-scores[top])]]
         elif model == "sbert":
             raw_recs = sb_items[:k] if sb_items else cf_items[:k]
         elif model == "two_stage":
