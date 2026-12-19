@@ -1,8 +1,0 @@
-services:
-  datn-demo:
-    build: .
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./artifacts_combined:/app/artifacts
-    restart: unless-stopped
