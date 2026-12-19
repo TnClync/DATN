@@ -1,215 +1,119 @@
-# Phân chia dữ liệu: LastOne + LastReview
+# Phân chia dữ liệu: 5-core Leave-Last-Out
 
-## 1. Tổng quan dữ liệu
+## 1. Nguồn dữ liệu
 
-### 1.1 Nguồn dữ liệu
-- **Books.json** + **Electronics.json**: Raw interactions từ Amazon
-- **meta_Books.json** + **meta_Electronics.json**: Metadata sản phẩm (title, brand, category, ...)
+- **Dataset:** `nguynteo/5to5itemtouser` (`Interactions_5core`), bản local: `New Data/Interactions_5core/` (200 parquet part, ~0.404 GB).
+- **Schema (6 cột, không null):** `item_key` (string, `domain::asin`), `reviewerID` (string), `asin` (string), `rating` (double), `unixReviewTime` (int64), `domain` (string).
+- **Quy mô gốc (sau 5-core):** 37,356,341 tương tác · 2,807,579 user · 930,940 item (distinct toàn cục) · 1996-05-20 → 2018-10-04.
 
-### 1.2 Thống kê tổng
+| domain | rows | users (distinct) | items (distinct) |
+|---|---:|---:|---:|
+| Books | 28,823,833 | 2,487,079 | 743,657 |
+| Electronics | 8,532,508 | 1,645,699 | 187,283 |
 
-| Thông số | Giá trị |
+*Tổng user/item theo domain > distinct toàn cục vì có user/item xuất hiện ở cả 2 domain.*
+
+## 2. Quy tắc tiền xử lý
+
+| Bước | Quy tắc |
 |---|---|
-| Tổng raw interactions | 72,305,974 |
-| Positive pairs (rating ≥ 4.0) | 58,889,524 |
-| Tổng Unique Users | 22,048,170 |
-| Tổng Unique Items | 3,686,940 |
-| Domains | Books, Electronics |
+| Positive | **Không lọc rating** (`rating_filter: null`) — mọi tương tác 5-core là tín hiệu ngầm (implicit feedback) |
+| Dedup | 1 dòng / (user, item), giữ lần tương tác **mới nhất** |
+| 5-core | Lặp đến hội tụ: chỉ giữ user và item có >= 5 hành động |
+| Thứ tự | Sắp theo `unixReviewTime` (tie-break ổn định) trong từng user |
 
-## 2. Pipeline ETL (finalcfdata kernel)
+> `Interactions_5core` đã là bộ 5-core; notebook prep hiện tại (`kaggle/datn-5core-prep/prep.ipynb`) chỉ **sort + leave-last-out** theo từng domain, giả định dữ liệu đã lọc sẵn.
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                    PIPELINE ETL (Spark)                             │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                     │
-│  Step 1: Load raw data                                             │
-│  ├── Books.json + Electronics.json → unified interactions          │
-│  └── meta_Books.json + meta_Electronics.json → item metadata       │
-│                                                                     │
-│  Step 2: Build global ID mappings                                  │
-│  ├── reviewerID → user_idx (22,048,170 users)                      │
-│  └── asin → item_idx (3,686,940 items)                             │
-│                                                                     │
-│  Step 3: Filter positive pairs (rating ≥ 4.0)                      │
-│  └── 58,889,524 positive interactions                             │
-│                                                                     │
-│  Step 4: Temporal split (by unixReviewTime)                        │
-│  ├── Train: oldest interactions                                     │
-│  ├── Validation: middle interactions                               │
-│  └── Test: newest interactions                                     │
-│                                                                     │
-│  Step 5: Save mappings + splits to Parquet                        │
-│  └── amazon_recs_output/{train,validation,test,item_mapping,user_mapping} │
-└─────────────────────────────────────────────────────────────────────┘
-```
+## 3. Phân chia (Leave-Last-Out per user)
 
-## 3. Phân chia dữ liệu (Temporal Split)
+Chia **theo từng user** (không chia theo mốc thời gian toàn cục). Với chuỗi hành động của user `u` sắp theo thời gian `S^u = (i1, ..., i_{n-1}, i_n)`:
 
-### 3.1 Phương pháp
-Phân chia theo **thời gian (Temporal Split)** dựa trên `unixReviewTime`:
-- **Train**: Tương tác cũ nhất → học pattern
-- **Validation**: Tương tác trung gian → tuning hyperparameters
-- **Test**: Tương tác mới nhất → đánh giá cuối cùng
+- **Train** = `i1 ... i_{n-2}` (phần còn lại)
+- **Validation** = `i_{n-1}` (gần nhì)
+- **Test** = `i_n` (gần nhất)
 
-### 3.2 Tỷ lệ phân chia
+Ví dụ: user có 6 tương tác `i1..i6` → train=`i1..i4`, val=`i5`, test=`i6`.
+
+Ràng buộc: user phải có đủ lịch sử để tách (>= 3 sau lọc); số đếm split cụ thể ghi trong `split_metadata.json` sau khi chạy prep.
+
+## 4. Sơ đồ
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                    TOÀN BỘ DỮ LIỆU (58.9M)                       │
-├──────────────────────────────────────┬──────────┬───────────────────┤
-│            TRAIN (77.4%)              │ VAL (8.5%)│   TEST (14.1%)   │
-│         45,609,800 interactions       │ 4,998,646 │  8,281,078       │
-│                                      │           │                   │
-│  • Huấn luyện CF/CB/Hybrid          │ • Tune    │ • Đánh giá cuối  │
-│  • Build user profiles (SBERT)      │   hyper   │ • RMSE, MAE,     │
-│  • Tính popularity                  │   params  │   HR, NDCG, MRR  │
-└──────────────────────────────────────┴──────────┴───────────────────┘
-         Thời gian → (unixReviewTime tăng dần)
+Mỗi user (đã sort theo unixReviewTime)
+┌──────────────────────────────────┬──────────┬──────────┐
+│            TRAIN                 │   VAL    │   TEST   │
+│        i1 ... i_{n-2}            │  i_{n-1} │   i_n    │
+│  (học pattern / build history)   │ (tune)   │ (đánh giá)│
+└──────────────────────────────────┴──────────┴──────────┘
+                                   gần nhì     gần nhất
 ```
 
-### 3.3 Chi tiết
+## 5. Chống rò rỉ & đánh giá
 
-| Tập | Số lượng | Tỷ lệ | Mục đích |
-|---|---|---|---|
-| **Train** | 45,609,800 | 77.4% | Huấn luyện model (CF, CB, Hybrid) |
-| **Validation** | 4,998,646 | 8.5% | Tuning hyperparameters, early stopping |
-| **Test** | 8,281,078 | 14.1% | Đánh giá cuối cùng |
+- **Rò rỉ:** 0 item val và 0 item test xuất hiện trong train (kiểm tra theo `split_metadata.json`).
+- **Validation:** chọn checkpoint/trọng số theo **NDCG@10** trên validation (tie-break HR@10).
+- **Test:** chấm **một lần** trên test split.
 
-### 3.4 Mapping
+Hai protocol đánh giá đang dùng trong repo (chọn theo kernel, ghi rõ khi báo kết quả):
 
-| Mapping | Mô tả | Kích thước |
+| Protocol | Cách chấm | Dùng ở |
 |---|---|---|
-| `user_mapping` | reviewerID → user_idx | 22,048,170 users |
-| `item_mapping` | asin → item_idx | 3,686,940 items |
+| **Full-catalog** (chuẩn 5-core repo) | Xếp hạng trên toàn catalog; ẩn toàn bộ lịch sử `train+val+test`; rank = số item ngoài lịch sử có score > score(positive) | `datn5core_cf/lightgcn/hagr/earlyfusionv3/latefusionv3` |
+| **Sampled 1+100** (kiểu SASRec paper) | 1 ground-truth + 100 negative ngẫu nhiên (không nằm trong lịch sử user) | `kaggle/train_sasrec/train_sasrec.ipynb` |
 
-### 3.5 Positive Threshold
+## 6. Layout dữ liệu sau prep
 
-- **positive_threshold = 4.0**: Rating ≥ 4.0 → positive interaction
-- Dùng cho BPR-MF training (implicit feedback) và ranking evaluation
-
-## 4. Pipeline Review Data (finalreviewdata kernel)
+Prep notebook: `kaggle/datn-5core-prep/prep.ipynb` (chạy 1 lần, tách 2 domain).
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                    PIPELINE REVIEW DATA (Spark)                    │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                     │
-│  Step 1: Load raw data                                             │
-│  ├── Books.json + Electronics.json → unified interactions          │
-│  └── meta_Books.json + meta_Electronics.json → item metadata       │
-│                                                                     │
-│  Step 2: Build global ID mappings (same as finalcfdata)            │
-│  ├── reviewerID → user_idx                                         │
-│  └── asin → item_idx                                               │
-│                                                                     │
-│  Step 3: Temporal split (same as finalcfdata)                     │
-│  ├── Train: oldest interactions                                    │
-│  ├── Validation: middle interactions                               │
-│  └── Test: newest interactions                                     │
-│                                                                     │
-│  Step 4: Join review_content to each split                        │
-│  ├── test_with_text: test set + review_content + title/brand/etc   │
-│  └── Saved to amazon_recs_output/test_with_text/                   │
-│                                                                     │
-│  Output: test_with_text/*.parquet (for SBERT encoding)             │
-└─────────────────────────────────────────────────────────────────────┘
+artifacts/5core_prepped/
+  Books.parquet            # 1 file/domain, có cột split=train/val/test
+  Electronics.parquet
+  split_metadata.json      # counts, leakage checks
 ```
 
-## 5. Sơ đồ tổng quan pipeline
+Mỗi parquet gồm: `user_idx, item_idx, unixReviewTime, rating, reviewerID, asin, item_key, domain, split`.
+`user_idx` đánh số riêng trong từng domain.
 
+Format cũ (kernel 5-core) cũng được hỗ trợ:
 ```
-┌─────────────┐     ┌──────────────┐
-│  LastOne     │     │  LastReview   │
-│  (interactions)│     │  (reviews)    │
-└──────┬──────┘     └──────┬───────┘
-       │                   │
-       ▼                   ▼
-┌─────────────┐     ┌──────────────┐
-│  ETL (Spark) │     │  ETL (Spark)  │
-│  - ID mapping│     │  - ID mapping │
-│  - Temporal  │     │  - Temporal   │
-│    split     │     │    split      │
-│  - train/    │     │  - test_with_ │
-│    val/test  │     │    text       │
-└──────┬──────┘     └──────┬───────┘
-       │                   │
-       ▼                   ▼
-┌─────────────┐     ┌──────────────┐
-│  CF Models   │     │  SBERT       │
-│  (MF-bias,   │     │  (Content    │
-│   ALS, BPR)  │     │   embeddings)│
-└──────┬──────┘     └──────┬───────┘
-       │                   │
-       └────────┬──────────┘
-                ▼
-        ┌──────────────┐
-        │  Hybrid      │
-        │  (Early/Late │
-        │   /Deep)     │
-        └──────┬───────┘
-               │
-               ▼
-        ┌──────────────┐
-        │  Evaluation  │
-        │  (RMSE, MAE, │
-        │   HR, NDCG,  │
-        │   MRR)       │
-        └──────────────┘
+<prep_base>/data/{train,validation,test}/part-00000.parquet + split_metadata.json
 ```
 
-## 6. Phân chia trong code (Kaggle notebooks)
+## 7. Kết quả prep thực tế (đã chạy)
 
-### finalcfdata kernel (ETL)
-- Load Books.json + Electronics.json → unified interactions
-- Build global ID mappings (reviewerID → user_idx, asin → item_idx)
-- Filter positive pairs (rating ≥ 4.0)
-- Temporal split by unixReviewTime
-- Save to amazon_recs_output/{train, validation, test, item_mapping, user_mapping}
+Nguồn: `New Data/5core_prepped/5core_prepped/split_metadata.json` (prep trên Kaggle, `sasrec_5core_leave_one_out`, có lọc lại 5-core trong từng domain).
 
-### finalreviewdata kernel (ETL + Text)
-- Load raw data + metadata (same as finalcfdata)
-- Build global ID mappings (same)
-- Temporal split (same)
-- Join review_content to test set → test_with_text
-- Save to amazon_recs_output/test_with_text/
+Layout thực tế:
+```
+New Data/5core_prepped/5core_prepped/
+  Books/{train,val,test}.parquet
+  Electronics/{train,val,test}.parquet
+  split_metadata.json
+```
 
-### Model training kernels
-- Sử dụng `train/*.parquet` để train
-- Sử dụng `test/*.parquet` để evaluate
-- Sử dụng `test_with_text/*.parquet` để encode SBERT
-- Sử dụng `item_mapping` và `user_mapping` cho ID lookup
+| Domain | users | items | train rows | val rows | test rows | total rows |
+|---|---:|---:|---:|---:|---:|---:|
+| Books | 1,863,213 | 743,625 | 23,507,254 | 1,863,213 | 1,863,213 | 27,233,680 |
+| Electronics | 712,697 | 187,052 | 5,141,198 | 712,697 | 712,697 | 6,566,592 |
 
-## 7. Dữ liệu cho từng model
+Chi tiết theo split:
 
-| Model | Train data | Content data | Eval data |
-|---|---|---|---|
-| MF-bias | train/*.parquet | — | test/*.parquet |
-| ALS | train/*.parquet | — | test/*.parquet |
-| BPR-MF | train/*.parquet | — | test/*.parquet |
-| SBERT | — | test_with_text/*.parquet | test/*.parquet |
-| LateFusion/EarlyFusion | train/*.parquet | test_with_text/*.parquet | test/*.parquet |
-| DCN-v2/TwoTower/etc. | train/*.parquet | test_with_text/*.parquet | test/*.parquet |
+| Domain | split | rows | users | items |
+|---|---|---:|---:|---:|
+| Books | train | 23,507,254 | 1,863,213 | 741,324 |
+| Books | val | 1,863,213 | 1,863,213 | 423,894 |
+| Books | test | 1,863,213 | 1,863,213 | 404,778 |
+| Electronics | train | 5,141,198 | 712,697 | 185,370 |
+| Electronics | val | 712,697 | 712,697 | 118,902 |
+| Electronics | test | 712,697 | 712,697 | 110,110 |
 
-## 8. Sơ đồ pipeline
+## 8. Dữ liệu cho từng model
 
-![Data Split Pipeline](data_split_pipeline.png)
-
-## 9. Kernel Kaggle
-
-| Kernel | Mô tả | Output |
+| Model | Train | Eval |
 |---|---|---|
-| `finalcfdata` | ETL: load raw → ID mapping → filter positive → temporal split | `amazon_recs_output/{train,validation,test,item_mapping,user_mapping,split_metadata.json}` |
-| `finalreviewdata` | ETL + text: load raw → ID mapping → temporal split → join review_content | `amazon_recs_output/test_with_text/*.parquet` |
-
-## 10. Mapping chi tiết
-
-| Field | Type | Mô tả |
-|---|---|---|
-| `reviewerID` | string | Amazon reviewer ID |
-| `user_idx` | bigint | Global user index (0-22,048,169) |
-| `asin` | string | Amazon product ID |
-| `item_idx` | bigint | Global item index (0-3,686,939) |
-| `rating` | double | Rating (1-5) |
-| `unixReviewTime` | bigint | Unix timestamp |
-| `domain` | string | "books" or "electronics" |
+| Popularity / ALS / BPR | `data/train` | `data/validation`, `data/test` |
+| LightGCN | graph từ `data/train` (undirected bipartite) | val/test |
+| HAGR (LightGCN + SASRec + gate) | graph + chuỗi từ `data/train` | val/test |
+| SASRec (standalone notebook) | đọc trực tiếp `Interactions_5core` raw, tự split | val/test (sampled 1+100) |
+| Early/Late Fusion V3 | `data/train` + factor/embedding đã train | val/test |

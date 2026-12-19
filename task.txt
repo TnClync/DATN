@@ -1,0 +1,12 @@
+Kaggle key
+=============
+minhteonguyn: 
+nguynteo:
+khnhnguyngianht:
+
+
+
+Công việc cần làm
+- Train mô hình hybrid với việc chia 2 kiểu train là Early Fusion và LateFusion, đánh giá trên một bộ dữ liệu với epoch nhỏ để có đánh giá nhanh nên chọn kiểu hybrid nào.
+
+Model Baseline: SASRec
