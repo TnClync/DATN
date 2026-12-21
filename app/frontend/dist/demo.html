@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo - listwise_mlp_10ep</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:24px}
+    .wrap{max-width:1100px;margin:0 auto}
+    h1{margin:0 0 6px;font-size:24px} .muted{color:#94a3b8;font-size:14px}
+    .bar{display:flex;gap:10px;align-items:center;margin:16px 0;flex-wrap:wrap}
+    button{background:#4f46e5;color:#fff;border:0;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+    button:hover{background:#6366f1}
+    input{background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:10px;border-radius:10px;width:90px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+    .card{background:#111827;border:1px solid #334155;border-radius:14px;padding:16px}
+    .card h3{margin:0 0 8px;font-size:16px}
+    .metric{font-size:28px;font-weight:800}
+    .good{color:#34d399}.bad{color:#f87171}.mid{color:#fbbf24}
+    table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+    th,td{padding:10px 8px;border-bottom:1px solid #243047;text-align:left}
+    th{color:#94a3b8;font-weight:600}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .hit{background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.35);box-shadow:0 0 0 2px rgba(52,211,153,.08)}
+    .miss{background:rgba(248,113,113,.08);color:#f87171;border:1px solid rgba(248,113,113,.2)}
+    tr.rec{background:rgba(52,211,153,.08)}
+    tr.rec td:first-child{box-shadow:inset 4px 0 0 #34d399}
+    .legend{display:flex;gap:14px;align-items:center;margin-top:10px;color:#94a3b8;font-size:13px}
+    .dot{width:10px;height:10px;border-radius:999px;display:inline-block}
+    .note{margin-top:18px;color:#94a3b8;font-size:13px;line-height:1.6}
+    @media (max-width:800px){.cards{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Demo gợi ý: <span style="color:#818cf8">listwise_mlp_10ep</span></h1>
+    <div class="muted">1 model demo (tốt nhất) + 2 baseline (ALS, SASRec). Sản phẩm/ứng viên được gợi ý (Hit@10) sẽ sáng lên.</div>
+
+    <div class="bar">
+      <label>Offset <input id="offset" type="number" value="0" min="0" /></label>
+      <label>Số mẫu <input id="n" type="number" value="10" min="1" max="50" /></label>
+      <button id="run">Chạy demo</button>
+      <button id="next" style="background:#334155">Mẫu tiếp</button>
+      <span id="status" class="muted"></span>
+    </div>
+
+    <div class="cards">
+      <div class="card"><h3>ALS (baseline 1)</h3><div id="als" class="metric">-</div><div class="muted">Hit@10 / số mẫu</div></div>
+      <div class="card"><h3>SASRec (baseline 2)</h3><div id="sas" class="metric">-</div><div class="muted">Hit@10 / số mẫu</div></div>
+      <div class="card" style="border-color:#4f46e5;box-shadow:0 0 0 1px rgba(79,70,229,.35)"><h3>listwise_mlp_10ep (demo)</h3><div id="demo" class="metric good">-</div><div class="muted">Hit@10 / số mẫu</div></div>
+    </div>
+
+    <div class="legend"><span><span class="dot" style="background:#34d399"></span> được gợi ý (top-10)</span><span><span class="dot" style="background:#f87171"></span> không vào top-10</span></div>
+
+    <table>
+      <thead><tr><th>Row (test user)</th><th>Rank ALS</th><th>Rank SASRec</th><th>Rank listwise (demo)</th><th>ALS</th><th>SASRec</th><th>Demo</th></tr></thead>
+      <tbody id="tbody"><tr><td colspan="7" class="muted">Bấm "Chạy demo" để xem kết quả.</td></tr></tbody>
+    </table>
+
+    <div class="note">
+      <b>Cách đọc:</b> mỗi row là 1 user trong test sạch (1 ground-truth + 100 negative). Rank = vị trí item đúng (0 là tốt nhất). Nếu model đưa item đúng vào top-10 thì dòng được <span style="color:#34d399">sáng xanh</span> (recommended hit). <br/>
+      Số chốt full test (2.428.022 user): ALS 0.6887/0.5351, SASRec 0.7070/0.4900, listwise 0.7661/0.5830 (HR@10/NDCG@10).
+    </div>
+  </div>
+<script>
+const $ = id => document.getElementById(id);
+function pill(hit){ return `<span class="pill ${hit?'hit':'miss'}">${hit?'GỢI Ý ĐÚNG':'MISS'}</span>`; }
+async function run(){
+  const n=$('n').value, offset=$('offset').value;
+  $('status').textContent='Đang chạy...';
+  try{
+    const r = await fetch(`/demo/clean?n=${encodeURIComponent(n)}&offset=${encodeURIComponent(offset)}`);
+    const d = await r.json();
+    if(!d.ok){ $('status').textContent='Lỗi: '+(d.error||'unknown'); return; }
+    $('als').textContent = `${d['hit@10_counts'].ALS}/${d.n}`;
+    $('sas').textContent = `${d['hit@10_counts'].SASRec}/${d.n}`;
+    $('demo').textContent = `${d['hit@10_counts'].listwise_mlp_10ep}/${d.n}`;
+    $('tbody').innerHTML = d.rows.map(x=>{
+      const rec = x['hit@10_listwise_demo'];
+      return `<tr class="${rec?'rec':''}">
+        <td>#${x.row}</td>
+        <td>${x.gt_rank_als}</td>
+        <td>${x.gt_rank_sasrec}</td>
+        <td><b>${x.gt_rank_listwise_demo}</b></td>
+        <td>${pill(x['hit@10_als'])}</td>
+        <td>${pill(x['hit@10_sasrec'])}</td>
+        <td>${pill(x['hit@10_listwise_demo'])}</td>
+      </tr>`;
+    }).join('');
+    $('status').textContent = `Đã chạy ${d.n} mẫu (offset ${d.offset}).`;
+  }catch(e){ $('status').textContent='Lỗi gọi API: '+e; }
+}
+$('run').onclick=run;
+$('next').onclick=()=>{ $('offset').value = Number($('offset').value||0) + Number($('n').value||10); run(); };
+run();
+</script>
+</body>
+</html>
