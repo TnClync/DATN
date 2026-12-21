@@ -461,30 +461,7 @@ def recommend(req: RecommendRequest):
             history_source = "train_split" if history else "none"
 
     history_size = len(history)
-    if history_size < min_interactions:
-        latency_ms = round((time.perf_counter() - t0) * 1000, 2)
-        ms = getattr(pl, "head_status", {}) or {}
-        graph_models = ("early_fusion_v3", "graph_light_gated", "two_tower", "transformer")
-        sb_mat = getattr(pl, "sbert_emb_768" if req.model in graph_models else "sbert_emb", None)
-        sdim = int(sb_mat.shape[1]) if sb_mat is not None and hasattr(sb_mat, "shape") else None
-        return {
-            "customer_id": cid,
-            "user_idx": uidx,
-            "user_status": user_status,
-            "model": req.model,
-            "alpha": alpha,
-            "k": req.k,
-            "latency_ms": latency_ms,
-            "items": [],
-            "items_meta": [],
-            "model_status": ms,
-            "sbert_dim": sdim,
-            "history_size": history_size,
-            "history_source": history_source,
-            "min_interactions": min_interactions,
-            "enough_history": False,
-            "message": f"User cần ít nhất {min_interactions} tương tác (hiện có {history_size}). Chưa đủ dữ liệu để gợi ý cá nhân hóa.",
-        }
+    not_enough = history_size < min_interactions
 
     # ask for extra candidates so duplicate listings can be collapsed
     pool = min(max(req.k * 4, req.k + 30), 400)
@@ -518,8 +495,12 @@ def recommend(req: RecommendRequest):
         "history_size": history_size,
         "history_source": history_source,
         "min_interactions": min_interactions,
-        "enough_history": True,
-        "message": f"Đủ {history_size} tương tác (>= {min_interactions}). Gợi ý top {req.k} sản phẩm user có thể quan tâm.",
+        "enough_history": not not_enough,
+        "message": (
+            f"Đủ {history_size} tương tác (>= {min_interactions}). Gợi ý top {req.k} sản phẩm user có thể quan tâm."
+            if not not_enough else
+            f"User mới ({history_size}/{min_interactions} tương tác) — đang hiển thị gợi ý phổ biến/CF để khám phá."
+        ),
     }
 
 
