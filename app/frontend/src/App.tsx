@@ -419,14 +419,16 @@ export default function App() {
                   <input type="number" value={cleanN} onChange={e=>setCleanN(Number(e.target.value||10))} className={`w-16 px-2 py-1.5 rounded border ${border} ${isDark?'bg-slate-800':'bg-white'} text-xs`} />
                   <button onClick={()=>loadCleanDemo(cleanOffset, cleanN)} className="px-3 py-1.5 rounded-md bg-indigo-600 text-white text-xs font-semibold">{cleanLoading?'Loading...':'Chạy demo'}</button>
                   <button onClick={()=>{const o=cleanOffset+cleanN; setCleanOffset(o); loadCleanDemo(o, cleanN);}} className={`px-3 py-1.5 rounded-md border ${border} text-xs`}>Mẫu tiếp</button>
+                  <button onClick={()=>{setCleanN(100); loadCleanDemo(cleanOffset, 100);}} className={`px-3 py-1.5 rounded-md border border-emerald-500/40 text-emerald-400 text-xs`}>So sánh 100 mẫu</button>
                 </div>
               </div>
               {cleanError && <div className="mt-2 text-xs text-red-400">{cleanError}</div>}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
-                <div className={`p-3 rounded-lg border ${border}`}><div className={`text-xs ${muted}`}>ALS (baseline 1)</div><div className="text-2xl font-extrabold">{cleanCounts ? `${cleanCounts.ALS}/${cleanRows.length}` : '-'}</div><div className={`text-[11px] ${muted}`}>Hit@10</div></div>
-                <div className={`p-3 rounded-lg border ${border}`}><div className={`text-xs ${muted}`}>SASRec (baseline 2)</div><div className="text-2xl font-extrabold">{cleanCounts ? `${cleanCounts.SASRec}/${cleanRows.length}` : '-'}</div><div className={`text-[11px] ${muted}`}>Hit@10</div></div>
-                <div className={`p-3 rounded-lg border border-indigo-500/50 ${isDark?'bg-indigo-950/20':'bg-indigo-50'}`}><div className={`text-xs ${muted}`}>listwise_mlp_10ep (demo, tốt nhất)</div><div className="text-2xl font-extrabold text-emerald-500">{cleanCounts ? `${cleanCounts.listwise_mlp_10ep}/${cleanRows.length}` : '-'}</div><div className={`text-[11px] ${muted}`}>Hit@10</div></div>
+                <div className={`p-3 rounded-lg border ${border}`}><div className={`text-xs ${muted}`}>ALS (baseline 1)</div><div className="text-2xl font-extrabold">{cleanCounts ? `${cleanCounts.ALS}/${cleanRows.length}` : '-'}</div><div className={`text-[11px] ${muted}`}>Hit@10 {cleanCounts ? `(${((cleanCounts.ALS/cleanRows.length)*100).toFixed(1)}%)` : ''}</div></div>
+                <div className={`p-3 rounded-lg border ${border}`}><div className={`text-xs ${muted}`}>SASRec (baseline 2)</div><div className="text-2xl font-extrabold">{cleanCounts ? `${cleanCounts.SASRec}/${cleanRows.length}` : '-'}</div><div className={`text-[11px] ${muted}`}>Hit@10 {cleanCounts ? `(${((cleanCounts.SASRec/cleanRows.length)*100).toFixed(1)}%)` : ''}</div></div>
+                <div className={`p-3 rounded-lg border border-emerald-500/50 ${isDark?'bg-emerald-950/20':'bg-emerald-50'} shadow-[0_0_0_1px_rgba(16,185,129,.2)]`}><div className={`text-xs ${muted}`}>listwise_mlp_10ep (model chốt - tốt nhất)</div><div className="text-2xl font-extrabold text-emerald-500">{cleanCounts ? `${cleanCounts.listwise_mlp_10ep}/${cleanRows.length}` : '-'}</div><div className={`text-[11px] ${muted}`}>Hit@10 {cleanCounts ? `(${((cleanCounts.listwise_mlp_10ep/cleanRows.length)*100).toFixed(1)}%)` : ''}</div></div>
               </div>
+              <div className={`mt-3 text-xs ${muted}`}>Kết quả full test (2.428.022 user): <b>ALS</b> 68.87% / <b>SASRec</b> 70.70% / <b className="text-emerald-400">listwise (chốt) 76.61%</b> Hit@10. Nút "So sánh 100 mẫu" để thấy rõ hơn trên mẫu ngẫu nhiên.</div>
             </div>
 
             {cleanRows.length > 0 && (
