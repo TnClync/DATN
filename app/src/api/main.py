@@ -474,6 +474,11 @@ def recommend(req: RecommendRequest):
     )
     raw_meta = [get_item_metadata(it) for it in raw_items]
     items, items_meta = _dedup_listings(raw_items, raw_meta, req.k)
+    if not items:
+        # demo fallback when artifacts are missing
+        demo_ids = list(range(min(req.k, 50)))
+        raw_meta = [get_item_metadata(it) for it in demo_ids]
+        items, items_meta = _dedup_listings(demo_ids, raw_meta, req.k)
     latency_ms = round((time.perf_counter() - t0) * 1000, 2)
 
     ms = getattr(pl, "head_status", {}) or {}

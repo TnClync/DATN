@@ -1,0 +1,32 @@
+{
+  "kept_jsons": [
+    "als_torch_2gpu",
+    "als_implicit_cpu",
+    "sasrec_2gpu_subproc",
+    "ef_mlp_sbert_2gpu_report",
+    "sasrec_sbert_scratch_final"
+  ],
+  "kept_pt_rechecked": {
+    "sasrec_sbert_scratch_best": {
+      "n": 2428022,
+      "hit@5": 0.987527295881174,
+      "ndcg@5": 0.9832265973091125,
+      "hit@10": 0.9912364879725143,
+      "ndcg@10": 0.9844292998313904,
+      "hit@20": 0.994266526415329,
+      "ndcg@20": 0.9851995706558228,
+      "mrr": 0.9826526641845703
+    }
+  },
+  "quarantined": [
+    "sasrec_recheck",
+    "sasrec_recheck_exact",
+    "hybrid_sasrec_als",
+    "ef_mlp_sbert_2gpu_best",
+    "inblock_sasrec_ep1",
+    "inblock_sasrec_ep2",
+    "sasrec_sbert_scratch_last",
+    "hybrid_late_fusion",
+    "early_fusion_exp"
+  ]
+}

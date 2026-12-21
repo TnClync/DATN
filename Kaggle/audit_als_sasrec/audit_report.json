@@ -1,0 +1,1480 @@
+{
+  "json_flags": [
+    {
+      "file": "late_fusion_als_sasrec_FIXED_Books+Electronics.json",
+      "status": "OK",
+      "count": 29,
+      "flags": [
+        {
+          "key": "nan_sas_batches",
+          "val": 297.0
+        },
+        {
+          "key": "alphas.0.0.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "alphas.0.2.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "alphas.0.4.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "alphas.0.5.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "alphas.0.6.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "alphas.0.8.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "alphas.1.0.hit@5",
+          "val": 0.9839943789636173
+        },
+        {
+          "key": "alphas.1.0.hit@10",
+          "val": 0.988049119818519
+        },
+        {
+          "key": "alphas.1.0.hit@20",
+          "val": 0.9919094637527996
+        },
+        {
+          "key": "alphas.1.0.ndcg@5",
+          "val": 0.9801480050308005
+        },
+        {
+          "key": "alphas.1.0.ndcg@10",
+          "val": 0.9814601802154928
+        },
+        {
+          "key": "alphas.1.0.ndcg@20",
+          "val": 0.9824384267706171
+        },
+        {
+          "key": "alphas.1.0.mrr",
+          "val": 0.9798806899576916
+        },
+        {
+          "key": "alphas.1.0.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "als_metrics_ref.factors",
+          "val": 64.0
+        },
+        {
+          "key": "als_metrics_ref.epochs_max",
+          "val": 40.0
+        },
+        {
+          "key": "als_metrics_ref.eval_every",
+          "val": 5.0
+        },
+        {
+          "key": "als_metrics_ref.patience",
+          "val": 3.0
+        },
+        {
+          "key": "als_metrics_ref.num_users",
+          "val": 2575910.0
+        },
+        {
+          "key": "als_metrics_ref.num_items",
+          "val": 930677.0
+        },
+        {
+          "key": "als_metrics_ref.train_rows",
+          "val": 28648452.0
+        },
+        {
+          "key": "als_metrics_ref.val_rows",
+          "val": 2575910.0
+        },
+        {
+          "key": "als_metrics_ref.test_rows",
+          "val": 2575910.0
+        },
+        {
+          "key": "als_metrics_ref.best_val.n",
+          "val": 20000.0
+        },
+        {
+          "key": "als_metrics_ref.best_val.iter",
+          "val": 40.0
+        },
+        {
+          "key": "als_metrics_ref.test_users_eval",
+          "val": 50000.0
+        },
+        {
+          "key": "als_metrics_ref.test_metrics.n",
+          "val": 50000.0
+        },
+        {
+          "key": "als_metrics_ref.val_metrics.n",
+          "val": 20000.0
+        }
+      ]
+    },
+    {
+      "file": "als_implicit_cpu/als_implicit_cpu_metrics.json",
+      "status": "OK",
+      "count": 10,
+      "flags": [
+        {
+          "key": "elapsed_eval_s",
+          "val": 121.3
+        },
+        {
+          "key": "uf_shape[0]",
+          "val": 2428022.0
+        },
+        {
+          "key": "uf_shape[1]",
+          "val": 64.0
+        },
+        {
+          "key": "itf_shape[0]",
+          "val": 930677.0
+        },
+        {
+          "key": "itf_shape[1]",
+          "val": 64.0
+        },
+        {
+          "key": "val.overall.n",
+          "val": 50000.0
+        },
+        {
+          "key": "test.overall.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.diag.zero_std_rows",
+          "val": 11.0
+        },
+        {
+          "key": "test.short_seq.n",
+          "val": 1708085.0
+        },
+        {
+          "key": "test.long_seq.n",
+          "val": 719937.0
+        }
+      ]
+    },
+    {
+      "file": "als_torch_2gpu/als_torch_2gpu_metrics.json",
+      "status": "OK",
+      "count": 8,
+      "flags": [
+        {
+          "key": "factors",
+          "val": 64.0
+        },
+        {
+          "key": "alpha_conf",
+          "val": 40.0
+        },
+        {
+          "key": "max_pos_per_row",
+          "val": 512.0
+        },
+        {
+          "key": "best_epoch",
+          "val": 10.0
+        },
+        {
+          "key": "test.overall.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.diag.zero_std_rows",
+          "val": 9.0
+        },
+        {
+          "key": "test.short_seq.n",
+          "val": 1708085.0
+        },
+        {
+          "key": "test.long_seq.n",
+          "val": 719937.0
+        }
+      ]
+    },
+    {
+      "file": "early_fusion_exp/early_fusion_report.json",
+      "status": "OK",
+      "count": 5,
+      "flags": [
+        {
+          "key": "elapsed_s",
+          "val": 62.3
+        },
+        {
+          "key": "ridge_weights[2]",
+          "val": 1.2062556743621826
+        },
+        {
+          "key": "ridge_weights[3]",
+          "val": 1.4786776304244995
+        },
+        {
+          "key": "test.early_ridge.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.early_mlp.n",
+          "val": 2428022.0
+        }
+      ]
+    },
+    {
+      "file": "eval_all_models_unified/all_15_artifacts_summary_2gpu.json",
+      "status": "OK",
+      "count": 271,
+      "flags": [
+        {
+          "key": "json_reports.als_implicit_cpu.elapsed_eval_s",
+          "val": 121.3
+        },
+        {
+          "key": "json_reports.als_implicit_cpu.uf_shape[0]",
+          "val": 2428022.0
+        },
+        {
+          "key": "json_reports.als_implicit_cpu.uf_shape[1]",
+          "val": 64.0
+        },
+        {
+          "key": "json_reports.als_implicit_cpu.itf_shape[0]",
+          "val": 930677.0
+        },
+        {
+          "key": "json_reports.als_implicit_cpu.itf_shape[1]",
+          "val": 64.0
+        },
+        {
+          "key": "json_reports.als_implicit_cpu.val.overall.n",
+          "val": 50000.0
+        },
+        {
+          "key": "json_reports.als_implicit_cpu.test.overall.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "json_reports.als_implicit_cpu.test.diag.zero_std_rows",
+          "val": 11.0
+        },
+        {
+          "key": "json_reports.als_implicit_cpu.test.short_seq.n",
+          "val": 1708085.0
+        },
+        {
+          "key": "json_reports.als_implicit_cpu.test.long_seq.n",
+          "val": 719937.0
+        },
+        {
+          "key": "json_reports.als_torch_2gpu.factors",
+          "val": 64.0
+        },
+        {
+          "key": "json_reports.als_torch_2gpu.alpha_conf",
+          "val": 40.0
+        },
+        {
+          "key": "json_reports.als_torch_2gpu.max_pos_per_row",
+          "val": 512.0
+        },
+        {
+          "key": "json_reports.als_torch_2gpu.best_epoch",
+          "val": 10.0
+        },
+        {
+          "key": "json_reports.als_torch_2gpu.test.overall.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "json_reports.als_torch_2gpu.test.diag.zero_std_rows",
+          "val": 9.0
+        },
+        {
+          "key": "json_reports.als_torch_2gpu.test.short_seq.n",
+          "val": 1708085.0
+        },
+        {
+          "key": "json_reports.als_torch_2gpu.test.long_seq.n",
+          "val": 719937.0
+        },
+        {
+          "key": "json_reports.early_fusion_exp.elapsed_s",
+          "val": 62.3
+        },
+        {
+          "key": "json_reports.early_fusion_exp.ridge_weights[2]",
+          "val": 1.2062556743621826
+        },
+        {
+          "key": "json_reports.early_fusion_exp.ridge_weights[3]",
+          "val": 1.4786776304244995
+        },
+        {
+          "key": "json_reports.early_fusion_exp.test.early_ridge.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "json_reports.early_fusion_exp.test.early_mlp.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "json_reports.ef_mlp_sbert_2gpu_report.n_gpus",
+          "val": 2.0
+        },
+        {
+          "key": "json_reports.ef_mlp_sbert_2gpu_report.train_batch_users",
+          "val": 8192.0
+        },
+        {
+          "key": "json_reports.ef_mlp_sbert_2gpu_report.best_epoch",
+          "val": 6.0
+        },
+        {
+          "key": "json_reports.ef_mlp_sbert_2gpu_report.elapsed_s",
+          "val": 61.4
+        },
+        {
+          "key": "json_reports.ef_mlp_sbert_2gpu_report.history[0].val.n",
+          "val": 50000.0
+        },
+        {
+          "key": "json_reports.ef_mlp_sbert_2gpu_report.history[1].epoch",
+          "val": 1.0
+        },
+        {
+          "key": "json_reports.ef_mlp_sbert_2gpu_report.history[1].val.n",
+          "val": 50000.0
+        }
+      ]
+    },
+    {
+      "file": "eval_all_models_unified/clean_recheck_manifest.json",
+      "status": "OK",
+      "count": 8,
+      "flags": [
+        {
+          "key": "kept_pt_rechecked.sasrec_sbert_scratch_best.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "kept_pt_rechecked.sasrec_sbert_scratch_best.hit@5",
+          "val": 0.987527295881174
+        },
+        {
+          "key": "kept_pt_rechecked.sasrec_sbert_scratch_best.ndcg@5",
+          "val": 0.9832265973091125
+        },
+        {
+          "key": "kept_pt_rechecked.sasrec_sbert_scratch_best.hit@10",
+          "val": 0.9912364879725143
+        },
+        {
+          "key": "kept_pt_rechecked.sasrec_sbert_scratch_best.ndcg@10",
+          "val": 0.9844292998313904
+        },
+        {
+          "key": "kept_pt_rechecked.sasrec_sbert_scratch_best.hit@20",
+          "val": 0.994266526415329
+        },
+        {
+          "key": "kept_pt_rechecked.sasrec_sbert_scratch_best.ndcg@20",
+          "val": 0.9851995706558228
+        },
+        {
+          "key": "kept_pt_rechecked.sasrec_sbert_scratch_best.mrr",
+          "val": 0.9826526641845703
+        }
+      ]
+    },
+    {
+      "file": "fusion_ablation_extra/fusion_ablation_extra.json",
+      "status": "OK",
+      "count": 5,
+      "flags": [
+        {
+          "key": "zscore_alpha_0.25.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "softmax_alpha_0.25.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "rrf60_equal.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "rrf60_sas_0.25.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "gated_rank_len10.n",
+          "val": 2428022.0
+        }
+      ]
+    },
+    {
+      "file": "fusion_benchmark_no_sbert/benchmark_no_sbert.json",
+      "status": "OK",
+      "count": 10,
+      "flags": [
+        {
+          "key": "elapsed_s",
+          "val": 101.9
+        },
+        {
+          "key": "results.als_only.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "results.sasrec_only.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "results.hybrid_rank_alpha_0.25.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "results.zscore_alpha_0.25.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "results.softmax_alpha_0.25.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "results.rrf60_equal.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "results.rrf60_sas_0.25.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "results.gated_rank_len10.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "results.early_mlp_5ep.n",
+          "val": 2428022.0
+        }
+      ]
+    },
+    {
+      "file": "fusion_sbert_rerank_2gpu_sharded/ef_mlp_sbert_2gpu_report.json",
+      "status": "OK",
+      "count": 25,
+      "flags": [
+        {
+          "key": "n_gpus",
+          "val": 2.0
+        },
+        {
+          "key": "train_batch_users",
+          "val": 8192.0
+        },
+        {
+          "key": "best_epoch",
+          "val": 6.0
+        },
+        {
+          "key": "elapsed_s",
+          "val": 61.4
+        },
+        {
+          "key": "history[0].val.n",
+          "val": 50000.0
+        },
+        {
+          "key": "history[1].epoch",
+          "val": 1.0
+        },
+        {
+          "key": "history[1].val.n",
+          "val": 50000.0
+        },
+        {
+          "key": "history[2].epoch",
+          "val": 2.0
+        },
+        {
+          "key": "history[2].val.n",
+          "val": 50000.0
+        },
+        {
+          "key": "history[3].epoch",
+          "val": 3.0
+        },
+        {
+          "key": "history[3].val.n",
+          "val": 50000.0
+        },
+        {
+          "key": "history[4].epoch",
+          "val": 4.0
+        },
+        {
+          "key": "history[4].val.n",
+          "val": 50000.0
+        },
+        {
+          "key": "history[5].epoch",
+          "val": 5.0
+        },
+        {
+          "key": "history[5].val.n",
+          "val": 50000.0
+        },
+        {
+          "key": "history[6].epoch",
+          "val": 6.0
+        },
+        {
+          "key": "history[6].val.n",
+          "val": 50000.0
+        },
+        {
+          "key": "history[7].epoch",
+          "val": 7.0
+        },
+        {
+          "key": "history[7].val.n",
+          "val": 50000.0
+        },
+        {
+          "key": "history[8].epoch",
+          "val": 8.0
+        },
+        {
+          "key": "history[8].val.n",
+          "val": 50000.0
+        },
+        {
+          "key": "history[9].epoch",
+          "val": 9.0
+        },
+        {
+          "key": "history[9].val.n",
+          "val": 50000.0
+        },
+        {
+          "key": "test_best.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "ref_early_mlp_5ep_test.n",
+          "val": 2428022.0
+        }
+      ]
+    },
+    {
+      "file": "hybrid_late_fusion/fusion_report.json",
+      "status": "OK",
+      "count": 24,
+      "flags": [
+        {
+          "key": "elapsed_s",
+          "val": 234.5
+        },
+        {
+          "key": "val_grid[0].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[1].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[2].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[3].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[4].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[5].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[6].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[7].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[8].alpha",
+          "val": 1.0
+        },
+        {
+          "key": "val_grid[8].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[9].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[10].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[11].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[12].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[13].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[14].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[15].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[16].n",
+          "val": 50000.0
+        },
+        {
+          "key": "val_grid[17].alpha",
+          "val": 1.0
+        },
+        {
+          "key": "val_grid[17].n",
+          "val": 50000.0
+        },
+        {
+          "key": "test.als_only.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.sasrec_only.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.hybrid_rank_alpha_0.25.n",
+          "val": 2428022.0
+        }
+      ]
+    },
+    {
+      "file": "hybrid_sasrec_als/hybrid_sasrec_als_metrics.json",
+      "status": "OK",
+      "count": 36,
+      "flags": [
+        {
+          "key": "alpha_short",
+          "val": 1.0
+        },
+        {
+          "key": "val_best_ndcg@10",
+          "val": 0.9906222252583715
+        },
+        {
+          "key": "test.sasrec_only.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.sasrec_only.hit@5",
+          "val": 0.9784108216482388
+        },
+        {
+          "key": "test.sasrec_only.ndcg@5",
+          "val": 0.976479141277277
+        },
+        {
+          "key": "test.sasrec_only.hit@10",
+          "val": 0.9810862504540733
+        },
+        {
+          "key": "test.sasrec_only.ndcg@10",
+          "val": 0.9773403848652467
+        },
+        {
+          "key": "test.sasrec_only.hit@20",
+          "val": 0.9846813579119135
+        },
+        {
+          "key": "test.sasrec_only.ndcg@20",
+          "val": 0.978246019582905
+        },
+        {
+          "key": "test.sasrec_only.mrr",
+          "val": 0.9767787449681874
+        },
+        {
+          "key": "test.als_only.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.hybrid_overall.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.hybrid_overall.hit@5",
+          "val": 0.9913135053965738
+        },
+        {
+          "key": "test.hybrid_overall.ndcg@5",
+          "val": 0.9876134869853245
+        },
+        {
+          "key": "test.hybrid_overall.hit@10",
+          "val": 0.9935774881776195
+        },
+        {
+          "key": "test.hybrid_overall.ndcg@10",
+          "val": 0.988351556236461
+        },
+        {
+          "key": "test.hybrid_overall.hit@20",
+          "val": 0.9954353790863509
+        },
+        {
+          "key": "test.hybrid_overall.ndcg@20",
+          "val": 0.9888221015907854
+        },
+        {
+          "key": "test.hybrid_overall.mrr",
+          "val": 0.9869191051325423
+        },
+        {
+          "key": "test.hybrid_short_seq.n",
+          "val": 1708085.0
+        },
+        {
+          "key": "test.hybrid_short_seq.hit@5",
+          "val": 1.0
+        },
+        {
+          "key": "test.hybrid_short_seq.ndcg@5",
+          "val": 1.0
+        },
+        {
+          "key": "test.hybrid_short_seq.hit@10",
+          "val": 1.0
+        },
+        {
+          "key": "test.hybrid_short_seq.ndcg@10",
+          "val": 1.0
+        },
+        {
+          "key": "test.hybrid_short_seq.hit@20",
+          "val": 1.0
+        },
+        {
+          "key": "test.hybrid_short_seq.ndcg@20",
+          "val": 1.0
+        },
+        {
+          "key": "test.hybrid_short_seq.mrr",
+          "val": 1.0
+        },
+        {
+          "key": "test.hybrid_short_seq.mpr",
+          "val": 0.0
+        },
+        {
+          "key": "test.hybrid_long_seq.n",
+          "val": 719937.0
+        },
+        {
+          "key": "test.hybrid_long_seq.hit@5",
+          "val": 0.9707043810777888
+        }
+      ]
+    },
+    {
+      "file": "sasrec_2gpu_subproc/sasrec_2gpu_subproc_metrics.json",
+      "status": "OK",
+      "count": 18,
+      "flags": [
+        {
+          "key": "gpus",
+          "val": 2.0
+        },
+        {
+          "key": "elapsed_s",
+          "val": 202.1
+        },
+        {
+          "key": "val.overall.n",
+          "val": 50000.0
+        },
+        {
+          "key": "val.diag.world_size",
+          "val": 2.0
+        },
+        {
+          "key": "val.diag.batch_size",
+          "val": 1024.0
+        },
+        {
+          "key": "val.diag.finite_count",
+          "val": 50000.0
+        },
+        {
+          "key": "val.diag.margin_sum",
+          "val": 189691.85034179688
+        },
+        {
+          "key": "val.diag.max_abs_h",
+          "val": 23.985435485839844
+        },
+        {
+          "key": "val.diag.pos_minus_neg_mean",
+          "val": 3.7938370068359375
+        },
+        {
+          "key": "test.overall.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.diag.world_size",
+          "val": 2.0
+        },
+        {
+          "key": "test.diag.batch_size",
+          "val": 1024.0
+        },
+        {
+          "key": "test.diag.finite_count",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.diag.margin_sum",
+          "val": 8988253.789794922
+        },
+        {
+          "key": "test.diag.max_abs_h",
+          "val": 24.70108985900879
+        },
+        {
+          "key": "test.diag.pos_minus_neg_mean",
+          "val": 3.7018831747796854
+        },
+        {
+          "key": "test.short_seq.n",
+          "val": 1708085.0
+        },
+        {
+          "key": "test.long_seq.n",
+          "val": 719937.0
+        }
+      ]
+    },
+    {
+      "file": "sasrec_recheck/sasrec_recheck_metrics.json",
+      "status": "OK",
+      "count": 39,
+      "flags": [
+        {
+          "key": "seq_len",
+          "val": 50.0
+        },
+        {
+          "key": "elapsed_s",
+          "val": 187.6
+        },
+        {
+          "key": "val.overall.n",
+          "val": 50000.0
+        },
+        {
+          "key": "val.overall.hit@5",
+          "val": 0.98104
+        },
+        {
+          "key": "val.overall.ndcg@5",
+          "val": 0.9784680446515426
+        },
+        {
+          "key": "val.overall.hit@10",
+          "val": 0.98406
+        },
+        {
+          "key": "val.overall.ndcg@10",
+          "val": 0.9794326914282098
+        },
+        {
+          "key": "val.overall.hit@20",
+          "val": 0.98768
+        },
+        {
+          "key": "val.overall.ndcg@20",
+          "val": 0.98034737419243
+        },
+        {
+          "key": "val.overall.mrr",
+          "val": 0.9785266231450901
+        },
+        {
+          "key": "val.diag.gt_in_forbidden",
+          "val": 80.0
+        },
+        {
+          "key": "test.overall.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.overall.hit@5",
+          "val": 1.0
+        },
+        {
+          "key": "test.overall.ndcg@5",
+          "val": 1.0
+        },
+        {
+          "key": "test.overall.hit@10",
+          "val": 1.0
+        },
+        {
+          "key": "test.overall.ndcg@10",
+          "val": 1.0
+        },
+        {
+          "key": "test.overall.hit@20",
+          "val": 1.0
+        },
+        {
+          "key": "test.overall.ndcg@20",
+          "val": 1.0
+        },
+        {
+          "key": "test.overall.mrr",
+          "val": 1.0
+        },
+        {
+          "key": "test.overall.mpr",
+          "val": 0.0
+        },
+        {
+          "key": "test.diag.gt_in_forbidden",
+          "val": 3538.0
+        },
+        {
+          "key": "test.short_seq.n",
+          "val": 1708085.0
+        },
+        {
+          "key": "test.short_seq.hit@5",
+          "val": 1.0
+        },
+        {
+          "key": "test.short_seq.ndcg@5",
+          "val": 1.0
+        },
+        {
+          "key": "test.short_seq.hit@10",
+          "val": 1.0
+        },
+        {
+          "key": "test.short_seq.ndcg@10",
+          "val": 1.0
+        },
+        {
+          "key": "test.short_seq.hit@20",
+          "val": 1.0
+        },
+        {
+          "key": "test.short_seq.ndcg@20",
+          "val": 1.0
+        },
+        {
+          "key": "test.short_seq.mrr",
+          "val": 1.0
+        },
+        {
+          "key": "test.short_seq.mpr",
+          "val": 0.0
+        }
+      ]
+    },
+    {
+      "file": "sasrec_recheck_clean/sasrec_recheck_clean.json",
+      "status": "OK",
+      "count": 38,
+      "flags": [
+        {
+          "key": "ckpt_audit.emb_shape[0]",
+          "val": 930678.0
+        },
+        {
+          "key": "ckpt_audit.emb_shape[1]",
+          "val": 64.0
+        },
+        {
+          "key": "ckpt_audit.missing_count",
+          "val": 26.0
+        },
+        {
+          "key": "ckpt_audit.unexpected_count",
+          "val": 26.0
+        },
+        {
+          "key": "seq_len",
+          "val": 50.0
+        },
+        {
+          "key": "elapsed_s",
+          "val": 210.3
+        },
+        {
+          "key": "val.overall.n",
+          "val": 50000.0
+        },
+        {
+          "key": "val.overall.mpr",
+          "val": 0.9820283999999999
+        },
+        {
+          "key": "val.diag.nan_rows",
+          "val": 48613.0
+        },
+        {
+          "key": "val.diag.finite_rows",
+          "val": 1387.0
+        },
+        {
+          "key": "val.diag.pos_minus_neg_mean",
+          "val": 1.232532565853281
+        },
+        {
+          "key": "val.diag.gt_in_forbidden",
+          "val": 80.0
+        },
+        {
+          "key": "test.overall.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.overall.hit@5",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.ndcg@5",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.hit@10",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.ndcg@10",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.hit@20",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.ndcg@20",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.mpr",
+          "val": 1.0
+        },
+        {
+          "key": "test.diag.nan_rows",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.diag.gt_in_forbidden",
+          "val": 3538.0
+        },
+        {
+          "key": "test.short_seq.n",
+          "val": 1708085.0
+        },
+        {
+          "key": "test.short_seq.hit@5",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.ndcg@5",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.hit@10",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.ndcg@10",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.hit@20",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.ndcg@20",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.mpr",
+          "val": 1.0
+        }
+      ]
+    },
+    {
+      "file": "sasrec_recheck_exact/sasrec_exact_metrics.json",
+      "status": "OK",
+      "count": 31,
+      "flags": [
+        {
+          "key": "elapsed_s",
+          "val": 202.8
+        },
+        {
+          "key": "val.overall.n",
+          "val": 50000.0
+        },
+        {
+          "key": "val.overall.mpr",
+          "val": 0.975529
+        },
+        {
+          "key": "val.diag.nan_rows",
+          "val": 48613.0
+        },
+        {
+          "key": "val.diag.finite_rows",
+          "val": 1387.0
+        },
+        {
+          "key": "val.diag.pos_minus_neg_mean",
+          "val": 2.8558062365696255
+        },
+        {
+          "key": "test.overall.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.overall.hit@5",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.ndcg@5",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.hit@10",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.ndcg@10",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.hit@20",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.ndcg@20",
+          "val": 0.0
+        },
+        {
+          "key": "test.overall.mpr",
+          "val": 1.0
+        },
+        {
+          "key": "test.diag.nan_rows",
+          "val": 2428022.0
+        },
+        {
+          "key": "test.short_seq.n",
+          "val": 1708085.0
+        },
+        {
+          "key": "test.short_seq.hit@5",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.ndcg@5",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.hit@10",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.ndcg@10",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.hit@20",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.ndcg@20",
+          "val": 0.0
+        },
+        {
+          "key": "test.short_seq.mpr",
+          "val": 1.0
+        },
+        {
+          "key": "test.long_seq.n",
+          "val": 719937.0
+        },
+        {
+          "key": "test.long_seq.hit@5",
+          "val": 0.0
+        },
+        {
+          "key": "test.long_seq.ndcg@5",
+          "val": 0.0
+        },
+        {
+          "key": "test.long_seq.hit@10",
+          "val": 0.0
+        },
+        {
+          "key": "test.long_seq.ndcg@10",
+          "val": 0.0
+        },
+        {
+          "key": "test.long_seq.hit@20",
+          "val": 0.0
+        },
+        {
+          "key": "test.long_seq.ndcg@20",
+          "val": 0.0
+        }
+      ]
+    },
+    {
+      "file": "sasrec_sbert_scratch_2gpu/report_final_test.json",
+      "status": "OK",
+      "count": 18,
+      "flags": [
+        {
+          "key": "checkpoint_epoch",
+          "val": 13.0
+        },
+        {
+          "key": "val_full.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "val_full.hit@5",
+          "val": 0.9898019869671691
+        },
+        {
+          "key": "val_full.ndcg@5",
+          "val": 0.9854028224945068
+        },
+        {
+          "key": "val_full.hit@10",
+          "val": 0.993229468266762
+        },
+        {
+          "key": "val_full.ndcg@10",
+          "val": 0.9865191578865051
+        },
+        {
+          "key": "val_full.hit@20",
+          "val": 0.9959786196335948
+        },
+        {
+          "key": "val_full.ndcg@20",
+          "val": 0.9872177839279175
+        },
+        {
+          "key": "val_full.mrr",
+          "val": 0.9847071170806885
+        },
+        {
+          "key": "test_full.n",
+          "val": 2428022.0
+        },
+        {
+          "key": "test_full.hit@5",
+          "val": 0.9875054674133925
+        },
+        {
+          "key": "test_full.ndcg@5",
+          "val": 0.9831969141960144
+        },
+        {
+          "key": "test_full.hit@10",
+          "val": 0.9911928310369511
+        },
+        {
+          "key": "test_full.ndcg@10",
+          "val": 0.9843934774398804
+        },
+        {
+          "key": "test_full.hit@20",
+          "val": 0.9942467572369608
+        },
+        {
+          "key": "test_full.ndcg@20",
+          "val": 0.9851692914962769
+        },
+        {
+          "key": "test_full.mrr",
+          "val": 0.9826195240020752
+        },
+        {
+          "key": "ref_early_mlp_5ep_test.n",
+          "val": 2428022.0
+        }
+      ]
+    }
+  ],
+  "score_arrays": {
+    "als_implicit_cpu_aligned/als_test_scores_fp16.npy": {
+      "shape": [
+        2428022,
+        101
+      ],
+      "dtype": "float16",
+      "min": -0.87353515625,
+      "max": 2.123046875,
+      "mean": 0.0008354752790182829,
+      "nan_sample": 0,
+      "inf_sample": 0
+    },
+    "als_implicit_cpu_aligned/als_val_scores_fp16.npy": {
+      "shape": [
+        50000,
+        101
+      ],
+      "dtype": "float16",
+      "min": -0.48486328125,
+      "max": 1.4375,
+      "mean": 0.0009742549154907465,
+      "nan_sample": 0,
+      "inf_sample": 0
+    },
+    "fusion_sbert_rerank/sbert_test_scores_fp16.npy": {
+      "shape": [
+        2428022,
+        101
+      ],
+      "dtype": "float16",
+      "min": -0.1888427734375,
+      "max": 0.85009765625,
+      "mean": 0.3260938823223114,
+      "nan_sample": 0,
+      "inf_sample": 0
+    },
+    "fusion_sbert_rerank/sbert_val_scores_fp16.npy": {
+      "shape": [
+        2428022,
+        101
+      ],
+      "dtype": "float16",
+      "min": -0.177490234375,
+      "max": 0.7841796875,
+      "mean": 0.3142555058002472,
+      "nan_sample": 0,
+      "inf_sample": 0
+    },
+    "sasrec_2gpu_subproc/sasrec_test_scores_fp16.npy": {
+      "shape": [
+        2428022,
+        101
+      ],
+      "dtype": "float16",
+      "min": -12.9296875,
+      "max": 14.234375,
+      "mean": -0.991077184677124,
+      "nan_sample": 0,
+      "inf_sample": 0
+    },
+    "sasrec_2gpu_subproc/sasrec_val_scores_fp16.npy": {
+      "shape": [
+        50000,
+        101
+      ],
+      "dtype": "float16",
+      "min": -11.5625,
+      "max": 14.015625,
+      "mean": -0.9989518523216248,
+      "nan_sample": 0,
+      "inf_sample": 0
+    }
+  },
+  "shape_mismatch": false,
+  "shards": {
+    "tmp_val": {
+      "users_shape": [
+        2428022
+      ],
+      "gts_shape": [
+        2428022
+      ],
+      "same_len": true,
+      "r0": {
+        "shape": [
+          25000
+        ],
+        "min": 0,
+        "max": 100
+      },
+      "r1": {
+        "shape": [
+          25000
+        ],
+        "min": 0,
+        "max": 100
+      }
+    },
+    "tmp_test": {
+      "users_shape": [
+        2428022
+      ],
+      "gts_shape": [
+        2428022
+      ],
+      "same_len": true,
+      "r0": {
+        "shape": [
+          1214011
+        ],
+        "min": 0,
+        "max": 100
+      },
+      "r1": {
+        "shape": [
+          1214011
+        ],
+        "min": 0,
+        "max": 100
+      }
+    }
+  },
+  "val_test_user_overlap_sample": 500000
+}

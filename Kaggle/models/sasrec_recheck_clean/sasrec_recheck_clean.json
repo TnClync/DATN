@@ -1,0 +1,83 @@
+{
+  "ckpt_path": "/kaggle/input/models/nguynteo/sact/pytorch/default/1/outputs/best_sasrec_Books_Electronics_1plus100.pt",
+  "ckpt_audit": {
+    "mode": "state_dict",
+    "emb_key": "item_emb.weight",
+    "emb_shape": [
+      930678,
+      64
+    ],
+    "missing_count": 26,
+    "unexpected_count": 26,
+    "non_finite_count": 0,
+    "non_finite_sample": []
+  },
+  "seq_len": 50,
+  "elapsed_s": 210.3,
+  "val": {
+    "overall": {
+      "n": 50000,
+      "hit@5": 0.00676,
+      "ndcg@5": 0.00496786101011338,
+      "hit@10": 0.0095,
+      "ndcg@10": 0.005843403714997349,
+      "hit@20": 0.01318,
+      "ndcg@20": 0.0067663864762994965,
+      "mrr": 0.014891480585605231,
+      "mpr": 0.9820283999999999
+    },
+    "diag": {
+      "zero_std_rows": 0,
+      "all_pad_rows": 0,
+      "nan_rows": 48613,
+      "finite_rows": 1387,
+      "pos_minus_neg_mean": 1.232532565853281,
+      "gt_in_forbidden": 80,
+      "shuffle_mismatch": 0
+    }
+  },
+  "test": {
+    "overall": {
+      "n": 2428022,
+      "hit@5": 0.0,
+      "ndcg@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "hit@20": 0.0,
+      "ndcg@20": 0.0,
+      "mrr": 0.009900990099009908,
+      "mpr": 1.0
+    },
+    "diag": {
+      "zero_std_rows": 0,
+      "all_pad_rows": 0,
+      "nan_rows": 2428022,
+      "finite_rows": 0,
+      "pos_minus_neg_mean": null,
+      "gt_in_forbidden": 3538,
+      "shuffle_mismatch": 0
+    },
+    "short_seq": {
+      "n": 1708085,
+      "hit@5": 0.0,
+      "ndcg@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "hit@20": 0.0,
+      "ndcg@20": 0.0,
+      "mrr": 0.009900990099009908,
+      "mpr": 1.0
+    },
+    "long_seq": {
+      "n": 719937,
+      "hit@5": 0.0,
+      "ndcg@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "hit@20": 0.0,
+      "ndcg@20": 0.0,
+      "mrr": 0.009900990099009906,
+      "mpr": 1.0
+    }
+  }
+}

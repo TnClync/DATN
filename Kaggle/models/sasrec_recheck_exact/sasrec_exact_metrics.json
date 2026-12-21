@@ -1,0 +1,66 @@
+{
+  "ckpt_path": "/kaggle/input/models/nguynteo/sact/pytorch/default/1/outputs/best_sasrec_Books_Electronics_1plus100.pt",
+  "elapsed_s": 202.8,
+  "val": {
+    "overall": {
+      "n": 50000,
+      "hit@5": 0.01532,
+      "ndcg@5": 0.011233360437627293,
+      "hit@10": 0.01976,
+      "ndcg@10": 0.012664154859468776,
+      "hit@20": 0.0227,
+      "ndcg@20": 0.013403020894999099,
+      "mrr": 0.020423752944788896,
+      "mpr": 0.975529
+    },
+    "diag": {
+      "zero_std_rows": 0,
+      "nan_rows": 48613,
+      "finite_rows": 1387,
+      "pos_minus_neg_mean": 2.8558062365696255,
+      "shuffle_mismatch": 0
+    }
+  },
+  "test": {
+    "overall": {
+      "n": 2428022,
+      "hit@5": 0.0,
+      "ndcg@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "hit@20": 0.0,
+      "ndcg@20": 0.0,
+      "mrr": 0.009900990099009908,
+      "mpr": 1.0
+    },
+    "diag": {
+      "zero_std_rows": 0,
+      "nan_rows": 2428022,
+      "finite_rows": 0,
+      "pos_minus_neg_mean": null,
+      "shuffle_mismatch": 0
+    },
+    "short_seq": {
+      "n": 1708085,
+      "hit@5": 0.0,
+      "ndcg@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "hit@20": 0.0,
+      "ndcg@20": 0.0,
+      "mrr": 0.009900990099009908,
+      "mpr": 1.0
+    },
+    "long_seq": {
+      "n": 719937,
+      "hit@5": 0.0,
+      "ndcg@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "hit@20": 0.0,
+      "ndcg@20": 0.0,
+      "mrr": 0.009900990099009906,
+      "mpr": 1.0
+    }
+  }
+}
