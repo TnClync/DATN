@@ -200,6 +200,21 @@ Nguồn: `Kaggle/outputs/kaggle_v5_clean_rerank_report.json` (kernel `minhteongu
 - `early_mlp_clean` v5 thấp hơn local 0.0029 NDCG (0.5765 vs 0.5794), có thể do dao động GPU/nondeterminism; vẫn vượt static 0.5522.
 - Listwise/LGBM nhỉnh hơn early_mlp trong run v5; bootstrap 2000 lần (local) cho thấy delta NDCG@10 có ý nghĩa thống kê nhưng nhỏ (+0,0035 listwise, +0,0029 LGBM vs early_mlp). Không đổi model demo.
 
+### 5.2. So sánh model và lựa chọn
+
+| Model | Nguồn tín hiệu | HR@10 | NDCG@10 | MRR | Nhận xét |
+|---|---|---:|---:|---:|---|
+| ALS | CF | 0.6887 | 0.5351 | 0.4971 | baseline 1 |
+| SASRec | sequential | 0.7070 | 0.4900 | 0.4342 | baseline 2 |
+| `zscore_als_sas` | static fusion | 0.7222 | 0.5522 | 0.5090 | không học |
+| **`early_mlp` (demo/chốt)** | ALS+SASRec, 6 feat | **0.7641** | **0.5794** | **0.5309** | gọn, CI95 rõ, đủ tốt |
+| `listwise_mlp_10ep` | ALS+SASRec, 9 feat | 0.7661 | 0.5830 | 0.5342 | tốt nhất tuyệt đối (+0.0035 vs early_mlp) |
+| `lgbm_reranker` | ALS+SASRec, 9 feat | 0.7662 | 0.5823 | 0.5342 | nhỉnh (+0.0029 vs early_mlp) |
+
+**Kết luận chọn model:** `early_mlp` là model demo/chốt (gọn 6 feature, đã CI95). `listwise_mlp_10ep` có NDCG@10 cao nhất nhưng chênh rất nhỏ; không đổi model demo.
+
+**Bão hòa:** early_mlp đã bão hòa theo probe val (epoch 1: 0.6263, 5: 0.6327, 10: 0.6329, 20: 0.6335; 5→20 chỉ +0.0008). Họ reranker ALS+SASRec cũng gần trần (~0.581–0.583), nên train thêm/đổi MLP nhỏ khó tăng đáng kể.
+
 ## 6. Ablation / đối chứng
 
 ### 6.1. Trộn tĩnh trên test sạch (cùng candidate matrix)
