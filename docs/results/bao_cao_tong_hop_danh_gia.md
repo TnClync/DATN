@@ -4,9 +4,9 @@
 
 ## 1. Kết luận
 
-Mô hình được chọn là **`early_mlp_clean`**: MLP nhỏ gộp điểm ALS và SASRec, học trên tập `val`, chấm trên `test` đúng **một lần**. Không dùng SBERT.
+Mô hình được chọn là **`listwise_mlp_10ep`** (model tốt nhất theo NDCG@10, có CI95): MLP listwise gộp điểm ALS và SASRec (9 đặc trưng), học trên tập `val`, chấm trên `test` đúng **một lần**. Không dùng SBERT.
 
-**Quy tắc chốt:** chọn model có NDCG@10 cao nhất trong nhóm có giao thức sạch (`val->test`, không leak, cùng candidate matrix). `early_mlp_clean` đạt 0,5794 khi fit trên toàn bộ tập val và chấm trên toàn bộ tập test. Listwise/LGBM nhỉnh hơn (+0,0035/+0,0029 NDCG@10, CI95 không chạm 0) nhưng phức tạp hơn; giữ `early_mlp_clean` làm model demo/chốt vì gọn, đủ tốt, đã có CI95 rõ ràng.
+**Quy tắc chốt:** chọn model có NDCG@10 cao nhất trong nhóm có giao thức sạch (`val->test`, không leak, cùng candidate matrix). `listwise_mlp_10ep` đạt 0,5830 (cao nhất). `early_mlp` 5ep (6 feature) đạt 0,5794, bão hòa (5→20 epoch chỉ +0,0008 NDCG@10 trên val) và kém hơn +0,0035 NDCG@10 (CI95 [+0.00345,+0.00363]).
 
 **Kết quả trên test sạch (N = 2.428.022 user, giao thức 1+100, cùng ma trận ứng viên):**
 
@@ -15,9 +15,10 @@ Mô hình được chọn là **`early_mlp_clean`**: MLP nhỏ gộp điểm ALS
 | ALS (CF baseline) | 0,6105 | 0,5098 | 0,6887 | 0,5351 | 0,7671 | 0,5549 | 0,4971 |
 | SASRec (sequence baseline, 1-head) | 0,5876 | 0,4512 | 0,7070 | 0,4899 | 0,8112 | 0,5164 | 0,4220 |
 | Trộn tĩnh tốt nhất (`zscore_als_sas`, α=0,25) | 0,6328 | 0,5233 | 0,7222 | 0,5522 | 0,8059 | 0,5735 | 0,5090 |
-| **`early_mlp_clean` (đề xuất)** | **0,6697** | **0,5488** | **0,7641** | **0,5794** | **0,8467** | **0,6004** | **0,5309** |
+| `early_mlp` (6 feat, 5ep, bão hòa) | 0,6697 | 0,5488 | 0,7641 | 0,5794 | 0,8467 | 0,6004 | 0,5309 |
+| **`listwise_mlp_10ep` (chốt, tốt nhất)** | **0,6724** | **0,5521** | **0,7661** | **0,5830** | **0,8485** | **0,6030** | **0,5342** |
 
-**Mức cải thiện (NDCG@10):** +0,0272 so với trộn tĩnh tốt nhất; +0,0443 so với ALS; +0,0895 so với SASRec.
+**Mức cải thiện (NDCG@10, listwise):** +0,0308 so với trộn tĩnh tốt nhất; +0,0479 so với ALS; +0,0930 so với SASRec; +0,0035 so với `early_mlp` 5ep.
 
 Nguồn: `Kaggle/outputs/fusion_clean_report.json` (ALS/MLP), `Kaggle/outputs/sasrec_clean_check.json` (SASRec khớp checkpoint), tính lại `zscore_als_sas` từ hai mảng điểm sạch.
 
@@ -131,7 +132,7 @@ Linear(6, 32) -> GELU -> Linear(32, 1)
 | `seed` | 42 |
 | `num_neg_eval` | 100 (1+100) |
 
-**Reranker chốt (`early_mlp_clean`)**:
+**Đối chứng gọn (`early_mlp` 6 feat, 5ep, bão hòa)**:
 
 | Tham số | Giá trị |
 |---|---|
@@ -198,7 +199,7 @@ Nguồn: `Kaggle/outputs/kaggle_v5_clean_rerank_report.json` (kernel `minhteongu
 
 - Xác nhận v5: ALS/SASRec khớp local sạch (v4 lỗi ALS lệch mapping 0.5601/0.3842 đã sửa bằng `minhteonguyn/als-sasrec` aligned factors).
 - `early_mlp_clean` v5 thấp hơn local 0.0029 NDCG (0.5765 vs 0.5794), có thể do dao động GPU/nondeterminism; vẫn vượt static 0.5522.
-- Listwise/LGBM nhỉnh hơn early_mlp trong run v5; bootstrap 2000 lần (local) cho thấy delta NDCG@10 có ý nghĩa thống kê nhưng nhỏ (+0,0035 listwise, +0,0029 LGBM vs early_mlp). Không đổi model demo.
+- Listwise/LGBM nhỉnh hơn early_mlp trong run v5; bootstrap 2000 lần (local) cho thấy delta NDCG@10 có ý nghĩa thống kê nhưng nhỏ (+0,0035 listwise, +0,0029 LGBM vs early_mlp). Do đó chốt `listwise_mlp_10ep` (tốt nhất).
 
 ### 5.2. So sánh model và lựa chọn
 
@@ -207,11 +208,11 @@ Nguồn: `Kaggle/outputs/kaggle_v5_clean_rerank_report.json` (kernel `minhteongu
 | ALS | CF | 0.6887 | 0.5351 | 0.4971 | baseline 1 |
 | SASRec | sequential | 0.7070 | 0.4900 | 0.4342 | baseline 2 |
 | `zscore_als_sas` | static fusion | 0.7222 | 0.5522 | 0.5090 | không học |
-| **`early_mlp` (demo/chốt)** | ALS+SASRec, 6 feat | **0.7641** | **0.5794** | **0.5309** | gọn, CI95 rõ, đủ tốt |
-| `listwise_mlp_10ep` | ALS+SASRec, 9 feat | 0.7661 | 0.5830 | 0.5342 | tốt nhất tuyệt đối (+0.0035 vs early_mlp) |
-| `lgbm_reranker` | ALS+SASRec, 9 feat | 0.7662 | 0.5823 | 0.5342 | nhỉnh (+0.0029 vs early_mlp) |
+| `early_mlp` (6 feat, 5ep) | ALS+SASRec, 6 feat | 0.7641 | 0.5794 | 0.5309 | gọn, bão hòa |
+| **`listwise_mlp_10ep` (demo/chốt, tốt nhất)** | ALS+SASRec, 9 feat | **0.7661** | **0.5830** | **0.5342** | NDCG@10 cao nhất, CI95 vượt early_mlp |
+| `lgbm_reranker` | ALS+SASRec, 9 feat | 0.7662 | 0.5823 | 0.5342 | nhỉnh early_mlp, kém listwise nhẹ |
 
-**Kết luận chọn model:** `early_mlp` là model demo/chốt (gọn 6 feature, đã CI95). `listwise_mlp_10ep` có NDCG@10 cao nhất nhưng chênh rất nhỏ; không đổi model demo.
+**Kết luận chọn model:** chọn **`listwise_mlp_10ep`** (tốt nhất theo NDCG@10). `early_mlp` 5ep chỉ là baseline gọn nhưng bão hòa và thấp hơn +0.0035 NDCG@10.
 
 **Bão hòa:** early_mlp đã bão hòa theo probe val (epoch 1: 0.6263, 5: 0.6327, 10: 0.6329, 20: 0.6335; 5→20 chỉ +0.0008). Họ reranker ALS+SASRec cũng gần trần (~0.581–0.583), nên train thêm/đổi MLP nhỏ khó tăng đáng kể.
 
@@ -250,7 +251,7 @@ Nguồn: `Kaggle/outputs/ci95_clean_models.json`.
 | ALS | 0,6887 | 0,5351 | [0,53454, 0,53563] |
 | SASRec | 0,7070 | 0,4900 | [0,48953, 0,49052] |
 | `zscore_als_sas` (static) | 0,7222 | 0,5522 | [0,55170, 0,55276] |
-| **`early_mlp_clean` (demo)** | **0,7641** | **0,5794** | **[0,57890, 0,57990]** |
+| `early_mlp` (6 feat, 5ep) | 0,7641 | 0,5794 | [0,57890, 0,57990] |
 | `listwise_mlp_10ep` (full val) | 0,7661 | 0,5830 | [0,58244, 0,58346] |
 | `lgbm_reranker` (200k val) | 0,7662 | 0,5823 | [0,58185, 0,58284] |
 
@@ -304,7 +305,7 @@ Không đưa 0,5980/0,5801 vào kết luận: input SASRec sai. Đã train lại
 
 1. **0,15% repeat-purchase**: 3.538 user có item đích xuất hiện lại trong history `tr+va`; giữ nguyên để khớp định nghĩa checkpoint, ảnh hưởng toàn test ~1e-5.
 2. **Val distribution khác test** (ALS val 0,5953 vs test 0,5351) do khác thời đoạn; test chỉ chấm 1 lần nên không leak tuning.
-3. **LGBM/listwise nhỉnh nhỏ nhưng có ý nghĩa thống kê**: +0,00354 NDCG@10 (CI95 [+0,00345,+0,00363]) cho listwise full-val và +0,00292 (CI95 [+0,00282,+0,00303]) cho LGBM 200k-val so với early_mlp; vẫn giữ early_mlp làm model demo vì gọn (6 feature, MLP nhỏ).
+3. **LGBM/listwise nhỉnh hơn early_mlp (có ý nghĩa thống kê)**: +0,00354 NDCG@10 (CI95 [+0,00345,+0,00363]) cho listwise full-val và +0,00292 (CI95 [+0,00282,+0,00303]) cho LGBM 200k-val so với early_mlp 5ep. Vì vậy chốt **listwise_mlp_10ep** (tốt nhất). `early_mlp` 5ep chỉ là baseline gọn/bão hòa.
 4. SBERT bị loại khỏi model chốt; nếu có embedding content chất lượng hơn và căn chỉnh val/test đúng shape thì mới nên thử lại.
 
 ## 9. Tài liệu tham khảo

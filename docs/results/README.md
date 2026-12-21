@@ -6,8 +6,9 @@
 - `HoThiLinh_Chuong4_sua_clean.docx` — bản Word.
 
 ## Model chốt
-- `early_mlp` (ALS + SASRec, MLP 6→32→1, fit full val, test 1 lần).
-- Số test sạch: HR@10 0.7641 / NDCG@10 0.5794 / MRR 0.5309.
+- `listwise_mlp_10ep` (ALS + SASRec, 9 feature, listwise MLP, fit full val, test 1 lần) — tốt nhất NDCG@10.
+- Số test sạch: HR@10 0.7661 / NDCG@10 0.5830 / MRR 0.5342.
+- Đối chứng gọn: `early_mlp` 6 feat 5ep (0.7641/0.5794, bão hòa).
 
 ## Evidence (trong repo)
 - `Kaggle/outputs/fusion_clean_report.json` — kết quả clean local.
@@ -15,7 +16,7 @@
 - `Kaggle/outputs/kaggle_v5_clean_rerank_report.json` — xác nhận Kaggle v5.
 - `Kaggle/outputs/sasrec_clean_check.json` — SASRec khớp checkpoint.
 - `Kaggle/outputs/clean_model_verification.json` — kiểm tra shape/NaN/leak.
-- `Kaggle/outputs/early_mlp_state.pt` — trọng số model chốt.
+- `Kaggle/outputs/listwise_mlp_10ep.pt` — trọng số model chốt.
 - `Kaggle/outputs/score_sasrec_clean.py`, `Kaggle/outputs/fusion_clean.py` — script đánh giá sạch.
 
 ## Ghi chú
