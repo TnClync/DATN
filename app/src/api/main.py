@@ -221,6 +221,7 @@ def metrics():
 
 
 @app.get("/models")
+@app.get("/v1/models")
 def models():
     return {
         "models": [
@@ -228,7 +229,8 @@ def models():
             {"id": "als", "name": "ALS (implicit)", "type": "Collaborative", "desc": "5-core combined, factors=64, sampled 1+100 Hit@10=0.6578"},
             {"id": "bpr", "name": "BPR (pairwise MF)", "type": "Collaborative", "desc": "5-core combined, factors=64, sampled 1+100 Hit@10=0.5397"},
             {"id": "sbert", "name": "SBERT Content-Based", "type": "Content", "desc": "all-MiniLM-L6-v2, 768-d (384 meta + 384 review), 930,677 items"},
-            {"id": "late_fusion", "name": "Late Fusion (ALS + SBERT)", "type": "Hybrid", "desc": "Linear α·ALS + (1−α)·SBERT over the combined item space"}
+            {"id": "late_fusion", "name": "Late Fusion (ALS + SBERT)", "type": "Hybrid", "desc": "Linear α·ALS + (1−α)·SBERT over the combined item space"},
+            {"id": "listwise_mlp_10ep", "name": "Listwise MLP (ALS+SASRec, clean)", "type": "Hybrid Rerank", "desc": "Model chốt sạch: HR@10 0.7661, NDCG@10 0.5830 (1+100)"}
         ]
     }
 
