@@ -871,6 +871,6 @@ def clean_demo(n: int = 10, offset: int = 0):
 
 
 # Serve built frontend if present
-FRONTEND_DIST = Path(__file__).resolve().parents[2] / "app" / "frontend" / "dist"
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 if FRONTEND_DIST.exists():
     app.mount("/", StaticFiles(directory=str(FRONTEND_DIST), html=True), name="frontend")
