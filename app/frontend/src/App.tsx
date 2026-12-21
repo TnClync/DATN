@@ -9,7 +9,7 @@ import {
   Heart, Filter, ChevronRight, Package, TrendingUp, Cpu, HardDrive, ShieldCheck,
   ArrowUpRight, RefreshCw, Tag, ExternalLink, ThumbsUp, Plus, Info, Check
 } from 'lucide-react';
-import { fetchSampleUsers, fetchRecommendations, fetchMetrics, runSimulation, login, recordInteraction } from './services/api';
+import { fetchSampleUsers, fetchRecommendations, fetchMetrics, runSimulation, login, recordInteraction, fetchCleanDemo } from './services/api';
 import { BENCHMARK_METRICS, PENDING_MODELS } from './data/benchmark';
 import ArchitectureDiagram from './components/ArchitectureDiagram';
 import ModelArchitectureDiagram from './components/ModelArchitectureDiagram';
@@ -100,6 +100,14 @@ export default function App() {
   const [simProgress, setSimProgress] = useState<number>(0);
   const [simResults, setSimResults] = useState<SimResult | null>(null);
   const [simError, setSimError] = useState<string | null>(null);
+
+  // Clean demo (listwise model)
+  const [cleanRows, setCleanRows] = useState<any[]>([]);
+  const [cleanCounts, setCleanCounts] = useState<any>(null);
+  const [cleanOffset, setCleanOffset] = useState<number>(0);
+  const [cleanN, setCleanN] = useState<number>(10);
+  const [cleanLoading, setCleanLoading] = useState<boolean>(false);
+  const [cleanError, setCleanError] = useState<string | null>(null);
 
   // Leaderboard
   const [sortField, setSortField] = useState<string>('hr10');
@@ -195,6 +203,20 @@ export default function App() {
     setToken(newToken); setAuthUser(username); setCustomerId(username);
   };
 
+  const loadCleanDemo = async (off = cleanOffset, n = cleanN) => {
+    setCleanLoading(true); setCleanError(null);
+    try {
+      const d = await fetchCleanDemo(n, off);
+      setCleanRows(d.rows || []);
+      setCleanCounts(d['hit@10_counts'] || null);
+      setCleanOffset(d.offset ?? off);
+    } catch (e: any) {
+      setCleanError(e?.message || 'Không tải được demo clean');
+    } finally { setCleanLoading(false); }
+  };
+
+  useEffect(() => { if (activeTab === 'clean' && cleanRows.length === 0 && !cleanLoading) loadCleanDemo(0, cleanN); }, [activeTab]);
+
   if (!token) return <LoginScreen onLogin={onLogin} />;
 
   return (
@@ -210,6 +232,7 @@ export default function App() {
             <nav className="hidden sm:flex items-center gap-1">
               {[
                 { id: 'store', label: 'Storefront' },
+                { id: 'clean', label: 'Clean Model' },
                 { id: 'leaderboard', label: 'Benchmarks' },
                 { id: 'simulator', label: 'Simulator' },
                 { id: 'architecture', label: 'Architecture' },
@@ -246,6 +269,7 @@ export default function App() {
         <div className="sm:hidden flex gap-1 px-3 pb-2 overflow-x-auto">
           {[
             { id: 'store', label: 'Store' },
+            { id: 'clean', label: 'Clean' },
             { id: 'leaderboard', label: 'Benchmarks' },
             { id: 'simulator', label: 'Simulator' },
             { id: 'architecture', label: 'Arch' },
@@ -376,6 +400,81 @@ export default function App() {
                 </div>
               )}
             </section>
+          </div>
+        )}
+
+        {activeTab === 'clean' && (
+          <div className="space-y-3">
+            <div className={`${card} border rounded-lg p-4`}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-bold">Clean Model Demo</h2>
+                  <p className={`text-xs ${muted} mt-1`}>Model chốt: <b className="text-indigo-500">listwise_mlp_10ep</b> (ALS+SASRec, 9 feature). 2 baseline: ALS, SASRec. Dòng được gợi ý đúng (Hit@10) sẽ sáng xanh.</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <label className={`text-xs ${muted}`}>Offset</label>
+                  <input type="number" value={cleanOffset} onChange={e=>setCleanOffset(Number(e.target.value||0))} className={`w-20 px-2 py-1.5 rounded border ${border} ${isDark?'bg-slate-800':'bg-white'} text-xs`} />
+                  <label className={`text-xs ${muted}`}>N</label>
+                  <input type="number" value={cleanN} onChange={e=>setCleanN(Number(e.target.value||10))} className={`w-16 px-2 py-1.5 rounded border ${border} ${isDark?'bg-slate-800':'bg-white'} text-xs`} />
+                  <button onClick={()=>loadCleanDemo(cleanOffset, cleanN)} className="px-3 py-1.5 rounded-md bg-indigo-600 text-white text-xs font-semibold">{cleanLoading?'Loading...':'Chạy demo'}</button>
+                  <button onClick={()=>{const o=cleanOffset+cleanN; setCleanOffset(o); loadCleanDemo(o, cleanN);}} className={`px-3 py-1.5 rounded-md border ${border} text-xs`}>Mẫu tiếp</button>
+                </div>
+              </div>
+              {cleanError && <div className="mt-2 text-xs text-red-400">{cleanError}</div>}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+                <div className={`p-3 rounded-lg border ${border}`}>
+                  <div className={`text-xs ${muted}`}>ALS (baseline 1)</div>
+                  <div className="text-2xl font-extrabold">{cleanCounts ? `${cleanCounts.ALS}/${cleanRows.length}` : '-'}</div>
+                  <div className={`text-[11px] ${muted}`}>Hit@10</div>
+                </div>
+                <div className={`p-3 rounded-lg border ${border}`}>
+                  <div className={`text-xs ${muted}`}>SASRec (baseline 2)</div>
+                  <div className="text-2xl font-extrabold">{cleanCounts ? `${cleanCounts.SASRec}/${cleanRows.length}` : '-'}</div>
+                  <div className={`text-[11px] ${muted}`}>Hit@10</div>
+                </div>
+                <div className={`p-3 rounded-lg border border-indigo-500/50 ${isDark?'bg-indigo-950/20':'bg-indigo-50'}`}>
+                  <div className={`text-xs ${muted}`}>listwise_mlp_10ep (demo, tốt nhất)</div>
+                  <div className="text-2xl font-extrabold text-emerald-500">{cleanCounts ? `${cleanCounts.listwise_mlp_10ep}/${cleanRows.length}` : '-'}</div>
+                  <div className={`text-[11px] ${muted}`}>Hit@10</div>
+                </div>
+              </div>
+            </div>
+
+            <div className={`${card} border rounded-lg overflow-hidden`}>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className={isDark?'bg-slate-800/60':'bg-slate-50'}>
+                    <tr>
+                      <th className="text-left px-3 py-2 text-xs text-slate-500">Row</th>
+                      <th className="text-left px-3 py-2 text-xs text-slate-500">Rank ALS</th>
+                      <th className="text-left px-3 py-2 text-xs text-slate-500">Rank SASRec</th>
+                      <th className="text-left px-3 py-2 text-xs text-slate-500">Rank Listwise</th>
+                      <th className="text-left px-3 py-2 text-xs text-slate-500">ALS</th>
+                      <th className="text-left px-3 py-2 text-xs text-slate-500">SASRec</th>
+                      <th className="text-left px-3 py-2 text-xs text-slate-500">Demo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {cleanRows.map((r:any) => {
+                      const hit = !!r['hit@10_listwise_demo'];
+                      return (
+                        <tr key={r.row} className={hit ? (isDark ? 'bg-emerald-950/30' : 'bg-emerald-50') : ''}>
+                          <td className={`px-3 py-2 font-mono text-xs ${hit ? 'border-l-4 border-emerald-400' : ''}`}>#{r.row}</td>
+                          <td className="px-3 py-2">{r.gt_rank_als}</td>
+                          <td className="px-3 py-2">{r.gt_rank_sasrec}</td>
+                          <td className="px-3 py-2 font-bold">{r.gt_rank_listwise_demo}</td>
+                          <td className="px-3 py-2">{r['hit@10_als'] ? <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">GỢI Ý ĐÚNG</span> : <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-500/10 text-red-400 border border-red-500/20">MISS</span>}</td>
+                          <td className="px-3 py-2">{r['hit@10_sasrec'] ? <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">GỢI Ý ĐÚNG</span> : <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-500/10 text-red-400 border border-red-500/20">MISS</span>}</td>
+                          <td className="px-3 py-2">{hit ? <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shadow-[0_0_0_2px_rgba(52,211,153,0.08)]">GỢI Ý ĐÚNG</span> : <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-500/10 text-red-400 border border-red-500/20">MISS</span>}</td>
+                        </tr>
+                      );
+                    })}
+                    {cleanRows.length===0 && !cleanLoading && <tr><td colSpan={7} className={`px-3 py-6 text-center text-sm ${muted}`}>Bấm "Chạy demo" để tải kết quả.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div className={`text-xs ${muted}`}>Full test (2.428.022 user): ALS 0.6887/0.5351, SASRec 0.7070/0.4900, listwise 0.7661/0.5830 (HR@10/NDCG@10). Demo dùng score sạch 1+100 đã chấm sẵn.</div>
           </div>
         )}
 

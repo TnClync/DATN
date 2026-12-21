@@ -64,3 +64,9 @@ export async function runSimulation(params: { users: number; negatives: number; 
   if (!res.ok) throw new Error(await res.text());
   return res.json();
 }
+
+export async function fetchCleanDemo(n = 10, offset = 0) {
+  const res = await fetch(`/demo/clean?n=${n}&offset=${offset}`);
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
