@@ -1,6 +1,6 @@
 {
   "demo_model": "early_mlp",
-  "baselines": ["ALS_implicit_cpu_aligned", "SASRec_1head_clean"],
+  "baselines": ["ALS_implicit_cpu_aligned", "SASRec_1head"],
   "task": "Books+Electronics 1+100 rerank (ALS + SASRec)",
   "inputs": {
     "als_scores": "float16 [N,101] (candidate 0 = ground truth)",
@@ -21,9 +21,9 @@
     "fit_on": "full val (2,428,022 users)",
     "scored_on": "full test (2,428,022 users) once"
   },
-  "metrics_test_clean": {
+  "metrics_test": {
     "ALS_implicit_cpu_aligned": {"HR@10": 0.688675, "NDCG@10": 0.535084, "MRR": 0.497091},
-    "SASRec_1head_clean": {"HR@10": 0.706993, "NDCG@10": 0.490036, "MRR": 0.434201},
+    "SASRec_1head": {"HR@10": 0.706993, "NDCG@10": 0.490036, "MRR": 0.434201},
     "early_mlp_demo": {"HR@10": 0.764086, "NDCG@10": 0.579414, "MRR": 0.530855}
   },
   "ci95_ndcg10_vs_zscore_static": [0.02699, 0.02738],
