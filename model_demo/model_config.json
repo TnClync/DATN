@@ -1,22 +1,25 @@
 {
-  "demo_model": "early_mlp",
+  "demo_model": "listwise_mlp_10ep",
   "baselines": ["ALS_implicit_cpu_aligned", "SASRec_1head"],
   "task": "Books+Electronics 1+100 rerank (ALS + SASRec)",
   "inputs": {
     "als_scores": "float16 [N,101] (candidate 0 = ground truth)",
-    "sasrec_scores": "float16 [N,101]"
+    "sasrec_scores": "float16 [N,101]",
+    "hist_len": "int [N] (tr+va history length, for 9-feature model)"
   },
-  "features_6": ["sas_z", "als_z", "sas_rank", "als_rank", "sas_rank-als_rank", "sas_rank*als_rank"],
+  "features_9": ["sas_z", "als_z", "sas_rank", "als_rank", "sas_rrf60", "als_rrf60", "rank_gap", "rank_product", "log1p(hist_len)"],
   "model": {
-    "type": "MLP",
-    "arch": "Linear(6,32)->GELU->Linear(32,1)",
-    "state_dict": "early_mlp_state.pt"
+    "type": "Listwise MLP",
+    "arch": "Linear(9,64)->GELU->Dropout(0.1)->Linear(64,1)",
+    "state_dict": "listwise_mlp_10ep.pt",
+    "loss": "CrossEntropy (listwise, target=0)"
   },
   "training": {
     "optimizer": "AdamW",
     "lr": 0.001,
     "weight_decay": 0.0001,
-    "epochs": 5,
+    "epochs": 10,
+    "batch_size": 512,
     "seed": 42,
     "fit_on": "full val (2,428,022 users)",
     "scored_on": "full test (2,428,022 users) once"
@@ -24,9 +27,10 @@
   "metrics_test": {
     "ALS_implicit_cpu_aligned": {"HR@10": 0.688675, "NDCG@10": 0.535084, "MRR": 0.497091},
     "SASRec_1head": {"HR@10": 0.706993, "NDCG@10": 0.490036, "MRR": 0.434201},
-    "early_mlp_demo": {"HR@10": 0.764086, "NDCG@10": 0.579414, "MRR": 0.530855}
+    "early_mlp_6feat_5ep": {"HR@10": 0.764086, "NDCG@10": 0.579414, "MRR": 0.530855},
+    "listwise_mlp_10ep_demo": {"HR@10": 0.766136, "NDCG@10": 0.582954, "MRR": 0.534155}
   },
-  "ci95_ndcg10_vs_zscore_static": [0.02699, 0.02738],
+  "ci95_ndcg10_delta_vs_early_mlp": [0.00345, 0.00363],
   "required_big_artifacts_not_in_git": [
     "Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt",
     "Kaggle/models/als_implicit_cpu/als_user_factors_aligned.npy",

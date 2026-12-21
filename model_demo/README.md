@@ -1,20 +1,23 @@
 # Model bundle (Books + Electronics)
 
 ## Chọn cho demo
-- **Demo model:** `early_mlp` (ALS+SASRec, MLP 6→32→1).
+- **Demo model (tốt nhất):** `listwise_mlp_10ep` (9 feature, listwise MLP).
 - **2 baseline so sánh:** `ALS_implicit_cpu_aligned` và `SASRec_1head`.
 
 | Model | Vai trò | HR@10 | NDCG@10 | MRR |
 |---|---|---:|---:|---:|
 | ALS_implicit_cpu_aligned | baseline 1 | 0.6887 | 0.5351 | 0.4971 |
 | SASRec_1head | baseline 2 | 0.7070 | 0.4900 | 0.4342 |
-| **early_mlp** | **demo** | **0.7641** | **0.5794** | **0.5309** |
+| early_mlp_6feat_5ep | đối chứng | 0.7641 | 0.5794 | 0.5309 |
+| **listwise_mlp_10ep** | **demo (tốt nhất)** | **0.7661** | **0.5830** | **0.5342** |
+
+CI95 delta NDCG@10 (listwise - early_mlp): +0.00354 [+0.00345, +0.00363].
 
 ## Files trong git (nhỏ)
-- `early_mlp_state.pt` — trọng số demo model.
+- `listwise_mlp_10ep.pt` — trọng số demo model.
+- `early_mlp_state.pt`, `lgbm_reranker.txt` — đối chứng.
 - `model_config.json` — kiến trúc/thông số/metric.
 - `fusion_report.json`, `ci95_models.json` — evidence.
-- `listwise_mlp_10ep.pt`, `lgbm_reranker.txt` — đối chứng thêm (không dùng demo).
 
 ## Files lớn (không push git, cần có local/Kaggle)
 - `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt` (SASRec checkpoint)
@@ -30,4 +33,4 @@ python scripts/demo_clean_rerank.py --n 10
 Script in rank GT của từng mẫu cho 2 baseline + demo model.
 
 ## Ghi chú
-`app/` hiện dùng luồng serving cũ (ALS/BPR/SBERT/early_fusion_v3). `early_mlp` là reranker sạch cho protocol 1+100. Demo online cần thêm SASRec inference + candidate flow.
+`app/` hiện dùng luồng serving cũ (ALS/BPR/SBERT/early_fusion_v3). `listwise_mlp_10ep` là reranker cho protocol 1+100. Demo online cần thêm SASRec inference + candidate flow.
