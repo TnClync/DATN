@@ -108,6 +108,7 @@ export default function App() {
   const [cleanN, setCleanN] = useState<number>(10);
   const [cleanLoading, setCleanLoading] = useState<boolean>(false);
   const [cleanError, setCleanError] = useState<string | null>(null);
+  const [cleanSelected, setCleanSelected] = useState<number>(0);
 
   // Leaderboard
   const [sortField, setSortField] = useState<string>('hr10');
@@ -409,7 +410,7 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold">Clean Model Demo</h2>
-                  <p className={`text-xs ${muted} mt-1`}>Model chốt: <b className="text-indigo-500">listwise_mlp_10ep</b> (ALS+SASRec, 9 feature). 2 baseline: ALS, SASRec. Dòng được gợi ý đúng (Hit@10) sẽ sáng xanh.</p>
+                  <p className={`text-xs ${muted} mt-1`}>Model chốt: <b className="text-indigo-500">listwise_mlp_10ep</b> + 2 baseline ALS/SASRec. Sản phẩm được model gợi ý (top-10) sẽ <span className="text-emerald-400 font-semibold">sáng lên</span>.</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <label className={`text-xs ${muted}`}>Offset</label>
@@ -422,23 +423,42 @@ export default function App() {
               </div>
               {cleanError && <div className="mt-2 text-xs text-red-400">{cleanError}</div>}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
-                <div className={`p-3 rounded-lg border ${border}`}>
-                  <div className={`text-xs ${muted}`}>ALS (baseline 1)</div>
-                  <div className="text-2xl font-extrabold">{cleanCounts ? `${cleanCounts.ALS}/${cleanRows.length}` : '-'}</div>
-                  <div className={`text-[11px] ${muted}`}>Hit@10</div>
-                </div>
-                <div className={`p-3 rounded-lg border ${border}`}>
-                  <div className={`text-xs ${muted}`}>SASRec (baseline 2)</div>
-                  <div className="text-2xl font-extrabold">{cleanCounts ? `${cleanCounts.SASRec}/${cleanRows.length}` : '-'}</div>
-                  <div className={`text-[11px] ${muted}`}>Hit@10</div>
-                </div>
-                <div className={`p-3 rounded-lg border border-indigo-500/50 ${isDark?'bg-indigo-950/20':'bg-indigo-50'}`}>
-                  <div className={`text-xs ${muted}`}>listwise_mlp_10ep (demo, tốt nhất)</div>
-                  <div className="text-2xl font-extrabold text-emerald-500">{cleanCounts ? `${cleanCounts.listwise_mlp_10ep}/${cleanRows.length}` : '-'}</div>
-                  <div className={`text-[11px] ${muted}`}>Hit@10</div>
-                </div>
+                <div className={`p-3 rounded-lg border ${border}`}><div className={`text-xs ${muted}`}>ALS (baseline 1)</div><div className="text-2xl font-extrabold">{cleanCounts ? `${cleanCounts.ALS}/${cleanRows.length}` : '-'}</div><div className={`text-[11px] ${muted}`}>Hit@10</div></div>
+                <div className={`p-3 rounded-lg border ${border}`}><div className={`text-xs ${muted}`}>SASRec (baseline 2)</div><div className="text-2xl font-extrabold">{cleanCounts ? `${cleanCounts.SASRec}/${cleanRows.length}` : '-'}</div><div className={`text-[11px] ${muted}`}>Hit@10</div></div>
+                <div className={`p-3 rounded-lg border border-indigo-500/50 ${isDark?'bg-indigo-950/20':'bg-indigo-50'}`}><div className={`text-xs ${muted}`}>listwise_mlp_10ep (demo, tốt nhất)</div><div className="text-2xl font-extrabold text-emerald-500">{cleanCounts ? `${cleanCounts.listwise_mlp_10ep}/${cleanRows.length}` : '-'}</div><div className={`text-[11px] ${muted}`}>Hit@10</div></div>
               </div>
             </div>
+
+            {cleanRows.length > 0 && (
+              <div className={`${card} border rounded-lg p-4`}>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div>
+                    <h3 className="text-sm font-bold">Sản phẩm được gợi ý cho user #{cleanRows[cleanSelected]?.row ?? cleanRows[0].row}</h3>
+                    <p className={`text-[11px] ${muted}`}>Top-10 sản phẩm model demo gợi ý (sáng xanh). Viền vàng = sản phẩm đúng (ground truth).</p>
+                  </div>
+                  <select value={cleanSelected} onChange={e=>setCleanSelected(Number(e.target.value))} className={`px-2 py-1.5 rounded border ${border} ${isDark?'bg-slate-800':'bg-white'} text-xs`}>
+                    {cleanRows.map((r:any, idx:number)=>(<option key={r.row} value={idx}>User row #{r.row}</option>))}
+                  </select>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                  {(cleanRows[cleanSelected]?.top10_demo_candidates || []).map((cid:number, rank:number) => {
+                    const isGT = cid === 0;
+                    return (
+                      <div key={`${cid}-${rank}`} className={`relative rounded-xl border p-3 transition-all ${isGT ? 'border-amber-400 bg-amber-500/10 shadow-[0_0_0_2px_rgba(251,191,36,0.25)]' : 'border-emerald-400/70 bg-emerald-500/10 shadow-[0_0_18px_rgba(52,211,153,0.18)]'}`}>
+                        <div className="absolute -top-2 -left-2 h-6 w-6 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">#{rank+1}</div>
+                        {isGT && <div className="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full bg-amber-400 text-black text-[9px] font-bold">ĐÚNG</div>}
+                        <div className={`aspect-square rounded-lg mb-2 flex items-center justify-center ${isDark?'bg-slate-800':'bg-slate-100'}`}>
+                          <Package className={`h-8 w-8 ${isGT ? 'text-amber-400' : 'text-emerald-400'}`} />
+                        </div>
+                        <div className="text-xs font-semibold truncate">Sản phẩm #{cid}</div>
+                        <div className={`text-[10px] ${muted}`}>Candidate {cid === 0 ? '(ground truth)' : '(negative)'}</div>
+                        <div className="mt-2"><span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isGT ? 'bg-amber-400/20 text-amber-300 border border-amber-400/30' : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'}`}>{isGT ? 'HIT' : 'GỢI Ý'}</span></div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             <div className={`${card} border rounded-lg overflow-hidden`}>
               <div className="overflow-x-auto">
@@ -455,10 +475,10 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody>
-                    {cleanRows.map((r:any) => {
+                    {cleanRows.map((r:any, idx:number) => {
                       const hit = !!r['hit@10_listwise_demo'];
                       return (
-                        <tr key={r.row} className={hit ? (isDark ? 'bg-emerald-950/30' : 'bg-emerald-50') : ''}>
+                        <tr key={r.row} onClick={()=>setCleanSelected(idx)} className={`cursor-pointer ${idx===cleanSelected ? (isDark?'bg-indigo-950/30':'bg-indigo-50') : ''} ${hit ? (isDark ? 'bg-emerald-950/20' : 'bg-emerald-50/50') : ''}`}>
                           <td className={`px-3 py-2 font-mono text-xs ${hit ? 'border-l-4 border-emerald-400' : ''}`}>#{r.row}</td>
                           <td className="px-3 py-2">{r.gt_rank_als}</td>
                           <td className="px-3 py-2">{r.gt_rank_sasrec}</td>
