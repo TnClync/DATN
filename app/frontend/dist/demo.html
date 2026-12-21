@@ -33,7 +33,7 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>Demo gợi ý: <span style="color:#818cf8">listwise_mlp_10ep</span></h1>
+    <h1>Demo model: <span style="color:#818cf8">listwise_mlp_10ep</span></h1>
     <div class="muted">1 model demo (tốt nhất) + 2 baseline (ALS, SASRec). Sản phẩm/ứng viên được gợi ý (Hit@10) sẽ sáng lên.</div>
 
     <div class="bar">
@@ -69,7 +69,7 @@ async function run(){
   const n=$('n').value, offset=$('offset').value;
   $('status').textContent='Đang chạy...';
   try{
-    const r = await fetch(`/demo/clean?n=${encodeURIComponent(n)}&offset=${encodeURIComponent(offset)}`);
+    const r = await fetch(`/demo/?n=${encodeURIComponent(n)}&offset=${encodeURIComponent(offset)}`);
     const d = await r.json();
     if(!d.ok){ $('status').textContent='Lỗi: '+(d.error||'unknown'); return; }
     $('als').textContent = `${d['hit@10_counts'].ALS}/${d.n}`;

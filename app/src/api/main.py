@@ -128,6 +128,20 @@ def _resolve_image_url(meta: dict[str, Any]) -> str:
     return ""
 
 
+_DEMO_PRODUCTS = None
+
+def _load_demo_products():
+    global _DEMO_PRODUCTS
+    if _DEMO_PRODUCTS is None:
+        p = Path(__file__).resolve().parents[3] / "model_demo/demo_products.json"
+        if p.exists():
+            items = json.loads(p.read_text())
+            _DEMO_PRODUCTS = {int(it["candidate"]): it for it in items}
+        else:
+            _DEMO_PRODUCTS = {}
+    return _DEMO_PRODUCTS
+
+
 def get_item_metadata(item_idx: int) -> dict[str, Any]:
     # Public API uses ORIGINAL item ids: pipeline.recommend already maps compact rows
     # through item_ids before returning. Do not map again (double mapping shows wrong items).
@@ -149,6 +163,21 @@ def get_item_metadata(item_idx: int) -> dict[str, Any]:
             return meta
     except Exception:
         pass
+    demo = _load_demo_products().get(orig_idx)
+    if demo:
+        return {
+            "item_idx": int(item_idx),
+            "orig_item_idx": int(orig_idx),
+            "asin": f"DEMO-{orig_idx}",
+            "title": demo.get("name", f"Item {item_idx}"),
+            "brand": demo.get("brand", ""),
+            "category": demo.get("category", ""),
+            "price": demo.get("price", ""),
+            "image_url": demo.get("image", ""),
+            "description": "Demo product (metadata demo).",
+            "in_stock": True,
+            "metadata_source": "demo_products.json",
+        }
     return {
         "item_idx": int(item_idx),
         "orig_item_idx": int(orig_idx),
