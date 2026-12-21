@@ -6,7 +6,7 @@
 
 Mô hình được chọn là **`early_mlp_clean`**: MLP nhỏ gộp điểm ALS và SASRec, học trên tập `val`, chấm trên `test` đúng **một lần**. Không dùng SBERT.
 
-**Quy tắc chốt:** chọn model có NDCG@10 cao nhất trong nhóm có giao thức sạch (`val->test`, không leak, cùng candidate matrix). `early_mlp_clean` đạt 0,5794 khi fit trên toàn bộ tập val và chấm trên toàn bộ tập test; LGBM/listwise 0,5813–0,5814 (fit trên subset val, chênh +0,0019, chưa CI95) nên không đổi model chốt.
+**Quy tắc chốt:** chọn model có NDCG@10 cao nhất trong nhóm có giao thức sạch (`val->test`, không leak, cùng candidate matrix). `early_mlp_clean` đạt 0,5794 khi fit trên toàn bộ tập val và chấm trên toàn bộ tập test. Listwise/LGBM nhỉnh hơn (+0,0035/+0,0029 NDCG@10, CI95 không chạm 0) nhưng phức tạp hơn; giữ `early_mlp_clean` làm model demo/chốt vì gọn, đủ tốt, đã có CI95 rõ ràng.
 
 **Kết quả trên test sạch (N = 2.428.022 user, giao thức 1+100, cùng ma trận ứng viên):**
 
@@ -50,7 +50,7 @@ Nguồn: `Kaggle/outputs/fusion_clean_report.json` (ALS/MLP), `Kaggle/outputs/sa
 | SASRec mạnh Hit, yếu NDCG | Hit@10 0,7070; NDCG@10 0,4899 | Cần thêm tín hiệu CF |
 | Trộn tĩnh đã có lợi | `zscore_als_sas` NDCG@10 0,5522 (> cả hai baseline) | Xác nhận hai tín hiệu bổ sung nhau |
 | MLP học được tốt hơn công thức cố định | `early_mlp_clean` NDCG@10 0,5794 (+0,0274 so với static) | Chọn learned fusion |
-| LGBM/listwise chỉ nhỉnh rất nhỏ | 0,5813–0,5814 (+0,0017, chưa CI95) | Giữ `early_mlp_clean` vì gọn và đủ tốt |
+| LGBM/listwise nhỉnh nhỏ | 0,5823–0,5830 (+0,0029–0,0035 vs early_mlp, CI95 không chạm 0) | Giữ `early_mlp` demo vì gọn/ít feature; ghi nhận LGBM/listwise là upper-bound nhẹ |
 | SBERT gần random | NDCG@10 0,0503; cộng vào static làm giảm điểm | Loại SBERT khỏi model chốt |
 
 ### 3.3. Cơ sở giao thức (để số đáng tin)
@@ -198,7 +198,7 @@ Nguồn: `Kaggle/outputs/kaggle_v5_clean_rerank_report.json` (kernel `minhteongu
 
 - Xác nhận v5: ALS/SASRec khớp local sạch (v4 lỗi ALS lệch mapping 0.5601/0.3842 đã sửa bằng `minhteonguyn/als-sasrec` aligned factors).
 - `early_mlp_clean` v5 thấp hơn local 0.0029 NDCG (0.5765 vs 0.5794), có thể do dao động GPU/nondeterminism; vẫn vượt static 0.5522.
-- Listwise/LGBM nhỉnh hơn early_mlp trong run v5 nhưng chưa CI95 và không đổi kết luận chọn model.
+- Listwise/LGBM nhỉnh hơn early_mlp trong run v5; bootstrap 2000 lần (local) cho thấy delta NDCG@10 có ý nghĩa thống kê nhưng nhỏ (+0,0035 listwise, +0,0029 LGBM vs early_mlp). Không đổi model demo.
 
 ## 6. Ablation / đối chứng
 
@@ -235,14 +235,20 @@ Nguồn: `Kaggle/outputs/ci95_clean_models.json`.
 | ALS | 0,6887 | 0,5351 | [0,53454, 0,53563] |
 | SASRec | 0,7070 | 0,4900 | [0,48953, 0,49052] |
 | `zscore_als_sas` (static) | 0,7222 | 0,5522 | [0,55170, 0,55276] |
-| **`early_mlp_clean`** | **0,7641** | **0,5794** | **[0,57890, 0,57990]** |
+| **`early_mlp_clean` (demo)** | **0,7641** | **0,5794** | **[0,57890, 0,57990]** |
+| `listwise_mlp_10ep` (full val) | 0,7661 | 0,5830 | [0,58244, 0,58346] |
+| `lgbm_reranker` (200k val) | 0,7662 | 0,5823 | [0,58185, 0,58284] |
 
 Delta NDCG@10 của `early_mlp_clean` (bootstrap):
 - so với ALS: **+0,04433** (CI95 [+0,04410, +0,04455])
 - so với SASRec: **+0,08938** (CI95 [+0,08902, +0,08973])
 - so với `zscore_als_sas`: **+0,02718** (CI95 [+0,02699, +0,02738])
 
-Các khoảng CI95 không chạm 0; mức cải thiện có ý nghĩa thống kê trên mẫu test này.
+Delta NDCG@10 so với `early_mlp_clean`:
+- `listwise_mlp_10ep`: **+0,00354** (CI95 [+0,00345, +0,00363])
+- `lgbm_reranker`: **+0,00292** (CI95 [+0,00282, +0,00303])
+
+Các khoảng CI95 không chạm 0; mức cải thiện có ý nghĩa thống kê trên mẫu test này. LGBM/listwise nhỉnh hơn early_mlp nhưng chênh nhỏ.
 
 ### 6.4. Prefix 500k (tham chiếu cũ)
 
@@ -281,11 +287,10 @@ Không đưa 0,5980/0,5801 vào kết luận: input SASRec sai. Đã train lại
 
 ## 8. Hạn chế
 
-1. **CI95 đã có cho model chính** (ALS/SASRec/static/early_mlp_clean, bootstrap 2000 lần). LGBM/listwise rerun sạch chưa bootstrap CI.
-2. **0,15% repeat-purchase**: 3.538 user có item đích xuất hiện lại trong history `tr+va`; giữ nguyên để khớp định nghĩa checkpoint, ảnh hưởng toàn test ~1e-5.
-3. **Val distribution khác test** (ALS val 0,5953 vs test 0,5351) do khác thời đoạn; test chỉ chấm 1 lần nên không leak tuning.
-4. **LGBM/listwise nhỉnh nhỏ (+0,0019 NDCG@10)** và được fit trên subset val; chưa rerun full-val + chưa CI95.
-5. SBERT bị loại khỏi model chốt; nếu có embedding content chất lượng hơn và căn chỉnh val/test đúng shape thì mới nên thử lại.
+1. **0,15% repeat-purchase**: 3.538 user có item đích xuất hiện lại trong history `tr+va`; giữ nguyên để khớp định nghĩa checkpoint, ảnh hưởng toàn test ~1e-5.
+2. **Val distribution khác test** (ALS val 0,5953 vs test 0,5351) do khác thời đoạn; test chỉ chấm 1 lần nên không leak tuning.
+3. **LGBM/listwise nhỉnh nhỏ nhưng có ý nghĩa thống kê**: +0,00354 NDCG@10 (CI95 [+0,00345,+0,00363]) cho listwise full-val và +0,00292 (CI95 [+0,00282,+0,00303]) cho LGBM 200k-val so với early_mlp; vẫn giữ early_mlp làm model demo vì gọn (6 feature, MLP nhỏ).
+4. SBERT bị loại khỏi model chốt; nếu có embedding content chất lượng hơn và căn chỉnh val/test đúng shape thì mới nên thử lại.
 
 ## 9. Tài liệu tham khảo
 
