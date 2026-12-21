@@ -410,12 +410,12 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold">Clean Model Demo</h2>
-                  <p className={`text-xs ${muted} mt-1`}>Model chốt: <b className="text-indigo-500">listwise_mlp_10ep</b> + 2 baseline ALS/SASRec. Sản phẩm được model gợi ý (top-10) sẽ <span className="text-emerald-400 font-semibold">sáng lên</span>.</p>
+                  <p className={`text-xs ${muted} mt-1`}>Model chốt: <b className="text-indigo-500">listwise_mlp_10ep</b> + 2 baseline ALS/SASRec. Sản phẩm được model gợi ý (top-10) sẽ <span className="text-emerald-400 font-semibold">sáng lên</span>. (Demo dùng candidate 1+100 nội bộ nên không có ảnh/tên sản phẩm thật.)</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <label className={`text-xs ${muted}`}>Offset</label>
-                  <input type="number" value={cleanOffset} onChange={e=>setCleanOffset(Number(e.target.value||0))} className={`w-20 px-2 py-1.5 rounded border ${border} ${isDark?'bg-slate-800':'bg-white'} text-xs`} />
-                  <label className={`text-xs ${muted}`}>N</label>
+                  <label className={`text-xs ${muted}`}>Mẫu bắt đầu</label>
+                  <input type="number" value={cleanOffset} onChange={e=>setCleanOffset(Number(e.target.value||0))} className={`w-24 px-2 py-1.5 rounded border ${border} ${isDark?'bg-slate-800':'bg-white'} text-xs`} />
+                  <label className={`text-xs ${muted}`}>Số mẫu</label>
                   <input type="number" value={cleanN} onChange={e=>setCleanN(Number(e.target.value||10))} className={`w-16 px-2 py-1.5 rounded border ${border} ${isDark?'bg-slate-800':'bg-white'} text-xs`} />
                   <button onClick={()=>loadCleanDemo(cleanOffset, cleanN)} className="px-3 py-1.5 rounded-md bg-indigo-600 text-white text-xs font-semibold">{cleanLoading?'Loading...':'Chạy demo'}</button>
                   <button onClick={()=>{const o=cleanOffset+cleanN; setCleanOffset(o); loadCleanDemo(o, cleanN);}} className={`px-3 py-1.5 rounded-md border ${border} text-xs`}>Mẫu tiếp</button>
