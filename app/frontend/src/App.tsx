@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Package, Sparkles, LogOut, RefreshCw, ArrowRight } from 'lucide-react';
-import { fetchSampleUsers, fetchRecommendations, login, recordInteraction, fetchCleanDemo } from './services/api';
+import { fetchSampleUsers, fetchRecommendations, login, fetchCleanDemo } from './services/api';
 import { ProductImage } from './components/common/ProductImage';
 import type { Product, SampleUser } from './types';
 
@@ -91,6 +91,8 @@ export default function App() {
   const [samples, setSamples] = useState<SampleUser[]>([]);
   const [cid, setCid] = useState('demo');
   const [loading, setLoading] = useState(false);
+  const [historyText, setHistoryText] = useState('');
+  const [storeMsg, setStoreMsg] = useState('');
 
   const [rows, setRows] = useState<any[]>([]);
   const [counts, setCounts] = useState<any>(null);
@@ -104,12 +106,16 @@ export default function App() {
     }).catch(() => {});
   }, []);
 
-  const loadRecs = async (customer = cid) => {
+  const parseHistory = (text: string) => Array.from(new Set(text.split(/[\s,]+/).map(s => Number(s.trim())).filter(n => Number.isInteger(n) && n >= 0)));
+
+  const loadRecs = async (histOverride?: number[], customer = cid) => {
     setLoading(true);
     try {
-      const data = await fetchRecommendations({ customer_id: customer, model: 'als', k: 10, alpha: 0.65, token: token || undefined });
+      const history = histOverride ?? parseHistory(historyText);
+      const data = await fetchRecommendations({ customer_id: customer, model: 'listwise_mlp_10ep', k: 10, alpha: 0.65, history });
       setItems(data.items_meta || []);
-    } catch { setItems([]); }
+      setStoreMsg(data.message || '');
+    } catch { setItems([]); setStoreMsg('Không tải được gợi ý'); }
     finally { setLoading(false); }
   };
 
@@ -134,8 +140,10 @@ export default function App() {
     setToken(''); setUser('demo'); setItems([]); setRows([]); setCounts(null);
   };
   const clickItem = async (item: Product) => {
-    try { await recordInteraction(token, item.item_idx, 'view'); await loadRecs(cid); }
-    catch { /* keep current recommendations */ }
+    const hist = parseHistory(historyText);
+    if (!hist.includes(item.item_idx)) hist.push(item.item_idx);
+    setHistoryText(hist.join(', '));
+    await loadRecs(hist);
   };
 
   if (!token) return <Login onLogin={onLogin} />;
@@ -219,13 +227,22 @@ export default function App() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h1 className="text-xl font-black">Gợi ý cho bạn</h1>
-                <p className="mt-1 text-xs text-slate-500">ALS · click vào sản phẩm để cập nhật lịch sử và làm mới gợi ý.</p>
+                <p className="mt-1 text-xs text-slate-500">Model chốt <b className="text-indigo-600">listwise_mlp_10ep</b> · nhập lịch sử hoặc click sản phẩm để gợi ý lại.</p>
               </div>
-              <button onClick={() => loadRecs()} className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600"><RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Làm mới</button>
+              <button onClick={() => loadRecs()} className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600"><RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Gợi ý từ lịch sử</button>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="mb-1.5 flex items-center justify-between">
+                <label className="text-xs font-semibold text-slate-700">Lịch sử tương tác (item ID)</label>
+                <button onClick={() => { setHistoryText(''); loadRecs([]); }} className="text-[11px] text-slate-400 hover:text-red-600">Xóa</button>
+              </div>
+              <input value={historyText} onChange={e => setHistoryText(e.target.value)} placeholder="Ví dụ: 12, 45, 103" className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs outline-none focus:border-indigo-500" />
+              <div className="mt-1.5 text-[11px] text-slate-400">Cách nhau bằng dấu phẩy. Để trống = user mới → gợi ý phổ biến (mostpop). Tối thiểu 5 ID để dùng listwise.</div>
+              {storeMsg && <div className="mt-2 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-[11px] text-indigo-700">{storeMsg}</div>}
             </div>
             <div className="flex flex-wrap gap-1">
               {samples.map(u => (
-                <button key={u.customer_id} onClick={() => { setCid(u.customer_id); loadRecs(u.customer_id); }} className={`rounded-lg border px-2.5 py-1 text-[11px] font-mono ${cid === u.customer_id ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-500'}`}>{(u.label || u.customer_id).slice(0, 12)}</button>
+                <button key={u.customer_id} onClick={() => { setCid(u.customer_id); setHistoryText(''); loadRecs([], u.customer_id); }} className={`rounded-lg border px-2.5 py-1 text-[11px] font-mono ${cid === u.customer_id ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-500'}`}>{(u.label || u.customer_id).slice(0, 12)}</button>
               ))}
             </div>
             {loading ? (

@@ -24,6 +24,7 @@ from pydantic import BaseModel
 
 from ..config import ARTIFACTS_DIR, RESULTS_DIR, NUM_USERS, NUM_ITEMS, SBERT_DIM
 from ..serving.pipeline import RecommenderPipeline
+from ..serving.listwise_service import get_listwise_service
 import numpy as np
 
 try:
@@ -259,7 +260,7 @@ def models():
             {"id": "bpr", "name": "BPR (pairwise MF)", "type": "Collaborative", "desc": "5-core combined, factors=64, sampled 1+100 Hit@10=0.5397"},
             {"id": "sbert", "name": "SBERT Content-Based", "type": "Content", "desc": "all-MiniLM-L6-v2, 768-d (384 meta + 384 review), 930,677 items"},
             {"id": "late_fusion", "name": "Late Fusion (ALS + SBERT)", "type": "Hybrid", "desc": "Linear α·ALS + (1−α)·SBERT over the combined item space"},
-            {"id": "listwise_mlp_10ep", "name": "Listwise MLP (ALS+SASRec, clean)", "type": "Hybrid Rerank", "desc": "Model chốt sạch: HR@10 0.7661, NDCG@10 0.5830 (1+100)"}
+            {"id": "listwise_mlp_10ep", "name": "Listwise MLP (ALS+SASRec)", "type": "Hybrid Rerank", "desc": "Model chốt: HR@10 0.7661, NDCG@10 0.5830 (1+100)"}
         ]
     }
 
@@ -476,6 +477,49 @@ def recommend(req: RecommendRequest):
 
     alpha = max(0.0, min(0.8, float(req.alpha)))
     min_interactions = max(1, int(req.min_interactions))
+
+    # Best model: score the submitted interaction history with the chosen
+    # listwise ALS+SASRec reranker. Empty history => cold-start mostpop.
+    if req.model in ("listwise_mlp_10ep", "best"):
+        if req.history is not None:
+            history = list(dict.fromkeys(int(i) for i in req.history))
+            history_source = "request"
+        elif req.token is not None:
+            history = list(dict.fromkeys(_demo_history(uidx) + get_user_history(uidx)))
+            history_source = "demo_login"
+        else:
+            history, history_source = [], "none"
+        t0 = time.perf_counter()
+        try:
+            raw_items, rank_source = get_listwise_service().recommend(
+                history, req.k, min_interactions=min_interactions
+            )
+        except Exception:
+            raw_items, rank_source = list(range(min(req.k, 50))), "fallback"
+        raw_meta = [get_item_metadata(it) for it in raw_items]
+        items, items_meta = _dedup_listings(raw_items, raw_meta, req.k)
+        return {
+            "customer_id": cid,
+            "user_idx": uidx,
+            "user_status": user_status,
+            "model": "listwise_mlp_10ep",
+            "alpha": alpha,
+            "k": req.k,
+            "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
+            "items": items,
+            "items_meta": items_meta,
+            "model_status": {"listwise": rank_source},
+            "history_size": len(history),
+            "history_source": history_source,
+            "min_interactions": min_interactions,
+            "enough_history": rank_source == "listwise",
+            "message": (
+                f"Đã dùng listwise_mlp_10ep (ALS+SASRec) trên {len(history)} tương tác."
+                if rank_source == "listwise" else
+                f"User mới ({len(history)}/{min_interactions} tương tác) — gợi ý phổ biến (mostpop)."
+            ),
+        }
+
     cf_override = "bpr" if req.model == "bpr" else "als" if req.model == "als" else None
     t0 = time.perf_counter()
     pl = get_pipeline(cf_override)
