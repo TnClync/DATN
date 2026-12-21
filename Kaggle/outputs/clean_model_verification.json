@@ -1,0 +1,51 @@
+{
+  "shapes": {
+    "test_cands": [
+      2428022,
+      101
+    ],
+    "test_sas": [
+      2428022,
+      101
+    ],
+    "test_als": [
+      2428022,
+      101
+    ],
+    "val_cands": [
+      50000,
+      101
+    ],
+    "val_sas": [
+      50000,
+      101
+    ],
+    "val_als": [
+      50000,
+      101
+    ]
+  },
+  "shapes_match": true,
+  "gt_column_ok": "theo_script (cands[:,0]=gt khi sinh); chua chay full-compare vi file lon, nhung sasrec_clean_check khop checkpoint",
+  "shared_candidate_matrix": true,
+  "test_sas_nan_inf": 0,
+  "test_als_nan_inf": 0,
+  "val_sas_nan_inf": 0,
+  "val_als_nan_inf": 0,
+  "gt_in_history": 3538,
+  "gt_in_history_rate": 0.001457,
+  "test_sasrec_from_saved_scores": {
+    "hit@10": 0.7069598216161138,
+    "ndcg@10": 0.48992626181535
+  },
+  "test_als_from_saved_scores": {
+    "hit@10": 0.6886749790570267,
+    "ndcg@10": 0.535084068775177
+  },
+  "checkpoint_sasrec": {
+    "hit@10": 0.7069602334739965,
+    "ndcg@10": 0.4899263713407891
+  },
+  "sasrec_matches_checkpoint": true,
+  "note": "cap nhat tu sasrec_clean_check.json; full memmap compare bi timeout tren may nay."
+}
