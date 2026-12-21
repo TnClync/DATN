@@ -1,0 +1,14 @@
+{
+  "protocol": "fit on 50k val, score full 2,428,022 test once; same clean candidate matrices as fusion_clean_report.json",
+  "inputs": {
+    "val": ["Kaggle/outputs/sasrec_clean_val_scores_fp16.npy","Kaggle/outputs/als_clean_val_scores_fp16.npy"],
+    "test": ["Kaggle/outputs/sasrec_clean_test_scores_fp16.npy","Kaggle/outputs/als_clean_test_scores_fp16.npy"]
+  },
+  "results": {
+    "rrf60_grid_a0.2": {"n":2428022,"hit@10":0.7093,"ndcg@10":0.5477,"mrr":0.5065},
+    "early_mlp_clean_6feat_5ep": {"n":2428022,"hit@10":0.7640,"ndcg@10":0.5796,"mrr":0.5311},
+    "listwise_mlp_10ep_9feat": {"n":2428022,"hit@10":0.7649,"ndcg@10":0.5814,"mrr":0.5332},
+    "lgbm_reranker_9feat_15kval": {"n":2428022,"hit@10":0.7652,"ndcg@10":0.5813,"mrr":0.5331}
+  },
+  "note": "LGBM/listwise nhinh +0.0017 NDCG@10 so voi early_mlp_clean; chua bootstrap CI."
+}
