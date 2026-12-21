@@ -345,7 +345,7 @@ Không đưa 0,5980/0,5801 vào kết luận: input SASRec sai. Đã train lại
 - `Kaggle/outputs/extra_rerankers_clean.json` — LGBM/listwise trên input sạch.
 - `Kaggle/outputs/sasrec_clean_check.json` — SASRec chấm lại khớp checkpoint.
 - `Kaggle/outputs/clean_model_verification.json` — kiểm tra shape/NaN/gt-in-history.
-- `Kaggle/outputs/ci95_clean_models.json` — CI95 bootstrap cho model sạch.
+- `Kaggle/outputs/ci95_clean_models.json` — CI95 bootstrap cho model sạch (ALS/SASRec/static/early_mlp + listwise/LGBM).
 - `Kaggle/outputs/kaggle_v5_clean_rerank_report.json` — xác nhận Kaggle kernel v5 (ALS aligned đúng).
 - `Kaggle/outputs/early_mlp_clean_state.pt` — trọng số model chốt.
 - `Kaggle/outputs/score_sasrec_clean.py`, `Kaggle/outputs/fusion_clean.py` — script tái tạo.
