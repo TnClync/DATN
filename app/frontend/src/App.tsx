@@ -212,7 +212,7 @@ export default function App() {
       setCleanCounts(d['hit@10_counts'] || null);
       setCleanOffset(d.offset ?? off);
     } catch (e: any) {
-      setCleanError(e?.message || 'Không tải được demo clean');
+      setCleanError(e?.message || 'Không tải được demo');
     } finally { setCleanLoading(false); }
   };
 
@@ -233,7 +233,7 @@ export default function App() {
             <nav className="hidden sm:flex items-center gap-1">
               {[
                 { id: 'store', label: 'Storefront' },
-                { id: 'clean', label: 'Clean Model' },
+                { id: 'clean', label: 'Model Demo' },
                 { id: 'leaderboard', label: 'Benchmarks' },
                 { id: 'simulator', label: 'Simulator' },
                 { id: 'architecture', label: 'Architecture' },
@@ -270,7 +270,7 @@ export default function App() {
         <div className="sm:hidden flex gap-1 px-3 pb-2 overflow-x-auto">
           {[
             { id: 'store', label: 'Store' },
-            { id: 'clean', label: 'Clean' },
+            { id: 'clean', label: 'Model' },
             { id: 'leaderboard', label: 'Benchmarks' },
             { id: 'simulator', label: 'Simulator' },
             { id: 'architecture', label: 'Arch' },
@@ -367,7 +367,7 @@ export default function App() {
               {!isLoading && itemsMeta.length === 0 && (
                 <div className={`${card} border rounded-lg p-4 text-sm ${muted}`}>
                   <div className="font-semibold text-slate-300 mb-1">Chưa có sản phẩm hiển thị</div>
-                  <div>Tab Store cần artifact/catalog local (`artifacts_combined`) để load sản phẩm thật. Dùng tab <b className="text-indigo-400">Clean Model</b> để xem demo model chốt (có sản phẩm gợi ý sáng lên).</div>
+                  <div>Tab Store cần artifact/catalog local (`artifacts_combined`) để load sản phẩm thật. Dùng tab <b className="text-indigo-400">Model Demo</b> để xem demo model chốt (có sản phẩm gợi ý sáng lên).</div>
                 </div>
               )}
               {isLoading ? (
@@ -383,8 +383,9 @@ export default function App() {
               ) : (
                 <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2.5">
                   {(searchQuery ? itemsMeta.filter(it => [it.title,it.brand,it.category].join(' ').toLowerCase().includes(searchQuery.toLowerCase())) : itemsMeta).map((item) => (
-                    <div key={item.item_idx} className={`${card} border rounded-lg overflow-hidden hover:shadow-md transition-shadow cursor-pointer flex flex-col`} onClick={() => onItemClick(item)}>
+                    <div key={item.item_idx} className={`${card} border border-emerald-400/40 rounded-lg overflow-hidden hover:shadow-[0_0_0_2px_rgba(52,211,153,0.25)] shadow-[0_0_14px_rgba(52,211,153,0.08)] transition-all cursor-pointer flex flex-col`} onClick={() => onItemClick(item)}>
                       <div className={`h-28 ${isDark ? 'bg-slate-800/80' : 'bg-white'} flex items-center justify-center relative border-b ${border}`}>
+                        <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[9px] font-bold">GỢI Ý</div>
                         <ProductImage item={item} />
                         <button onClick={(e) => { e.stopPropagation(); toggleWishlist(item); }}
                           className={`absolute top-1.5 right-1.5 p-1 rounded-full ${isDark ? 'bg-slate-900' : 'bg-white'} border ${border} shadow-sm`}>
@@ -415,7 +416,7 @@ export default function App() {
             <div className={`${card} border rounded-lg p-4`}>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-bold">Clean Model Demo</h2>
+                  <h2 className="text-lg font-bold">Model Demo</h2>
                   <p className={`text-xs ${muted} mt-1`}>Model chốt: <b className="text-indigo-500">listwise_mlp_10ep</b> + 2 baseline ALS/SASRec. Sản phẩm được model gợi ý (top-10) sẽ <span className="text-emerald-400 font-semibold">sáng lên</span>. (Demo dùng candidate 1+100 nội bộ nên không có ảnh/tên sản phẩm thật.)</p>
                 </div>
                 <div className="flex items-center gap-2">
