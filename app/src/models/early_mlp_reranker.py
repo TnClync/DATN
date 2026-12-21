@@ -1,7 +1,7 @@
-"""Clean early-MLP reranker (ALS+SASRec, 6 features).
+"""Early-MLP reranker (ALS+SASRec, 6 features).
 
 Chosen model for Books+Electronics 1+100. Trained on full val, scored on full test once.
-Artifacts: model_clean/early_mlp_clean_state.pt
+Artifacts: model_demo/early_mlp_state.pt
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ except Exception:  # pragma: no cover
     nn = None
 
 
-class EarlyMLPClean(nn.Module if nn is not None else object):
+class EarlyMLPReranker(nn.Module if nn is not None else object):
     def __init__(self):
         super().__init__()
         self.net = nn.Sequential(nn.Linear(6, 32), nn.GELU(), nn.Linear(32, 1))
@@ -37,10 +37,10 @@ def build_features_6(sas_scores: np.ndarray, als_scores: np.ndarray) -> np.ndarr
     return np.stack([sz, az, sr, ar, sr - ar, sr * ar], axis=-1)
 
 
-def load_clean_reranker(state_path: str | Path, device: str = "cpu"):
+def load_early_mlp_reranker(state_path: str | Path, device: str = "cpu"):
     if torch is None:
-        raise RuntimeError("torch is required for clean_reranker")
-    model = EarlyMLPClean()
+        raise RuntimeError("torch is required for early_mlp_reranker")
+    model = EarlyMLPReranker()
     sd = torch.load(Path(state_path), map_location=device)
     model.load_state_dict(sd)
     model.eval()
