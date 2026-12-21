@@ -153,9 +153,11 @@ Linear(6, 32) -> GELU -> Linear(32, 1)
 
 Ghi chú: LGBM/listwise chỉ nhỉnh +0,0017–0,0019 NDCG@10 so với `early_mlp_clean` nhưng fit trên subset val (không phải full val) và chưa có CI95; không đủ căn cứ chọn thay. Static fusion (`zscore_als_sas`) không có tham số học.
 
-### 4.5. Lý do chọn 5 epoch cho `early_mlp_clean`
+### 4.5. Kiểm tra bão hòa (epoch)
 
-`early_mlp_clean` là MLP nhỏ (6→32→1, ~257 tham số), train trên 2,4M mẫu val với BCE pointwise. Để kiểm tra có cần train lâu hơn không, đã chạy probe trên **val** (không dùng test) với cùng họ reranker:
+Probe trên **val** (không dùng test) để xem train thêm epoch có lợi không.
+
+**`early_mlp` (6→32→1, BCE pointwise, probe val):**
 
 | Epoch | Val NDCG@10 |
 |---:|---:|
@@ -164,11 +166,22 @@ Ghi chú: LGBM/listwise chỉ nhỉnh +0,0017–0,0019 NDCG@10 so với `early_m
 | 10 | 0,6329 |
 | 20 | 0,6335 |
 
+**`listwise_mlp_10ep` (9→64→1, listwise CE, probe 200k val: 160k train / 40k eval):**
+
+| Epoch | Val HR@10 | Val NDCG@10 |
+|---:|---:|---:|
+| 1 | 0,8037 | 0,6311 |
+| 2 | 0,8045 | 0,6322 |
+| 3 | 0,8048 | 0,6326 |
+| 5 | 0,8051 | 0,6331 |
+| 7 | 0,8054 | 0,6332 |
+| 10 | 0,8054 | 0,6334 |
+
 Nhận xét:
-- Epoch 1→5 cho phần lớn mức tăng (+0,0064); epoch 5→20 chỉ tăng thêm +0,0008 (gần bão hòa).
-- Vì model nhỏ và dữ liệu lớn, nguy cơ overfit khi tăng epoch thấp; nguy cơ underfit ở 5 epoch cũng không thấy trong probe.
-- Run fit-full-val cuối không lưu curve loss/early-stopping chính thức (hạn chế ghi nhận), nhưng test chỉ chấm 1 lần và kết quả test có CI95 xác nhận mức cải thiện (+0,02718 NDCG@10 so với zscore, CI95 [+0,02699, +0,02738]).
-- Vì vậy 5 epoch là lựa chọn đủ, tránh train thừa mà không đổi kết luận.
+- `early_mlp` bão hòa sớm: 5→20 chỉ +0,0008 NDCG@10.
+- `listwise_mlp_10ep` cũng bão hòa: 5→10 chỉ +0,0003 NDCG@10; gain chính ở epoch 1→3.
+- Hai họ model đều hội tụ quanh ~0,633 NDCG@10 trên probe val; train thêm epoch không cho cải thiện đáng kể.
+- Kết luận: **model đã bão hòa**. Chốt `listwise_mlp_10ep` (10 epoch) là đủ.
 
 ## 5. Kiểm tra "không lỗi"
 
@@ -214,7 +227,7 @@ Nguồn: `Kaggle/outputs/kaggle_v5_clean_rerank_report.json` (kernel `minhteongu
 
 **Kết luận chọn model:** chọn **`listwise_mlp_10ep`** (tốt nhất theo NDCG@10). `early_mlp` 5ep chỉ là baseline gọn nhưng bão hòa và thấp hơn +0.0035 NDCG@10.
 
-**Bão hòa:** early_mlp đã bão hòa theo probe val (epoch 1: 0.6263, 5: 0.6327, 10: 0.6329, 20: 0.6335; 5→20 chỉ +0.0008). Họ reranker ALS+SASRec cũng gần trần (~0.581–0.583), nên train thêm/đổi MLP nhỏ khó tăng đáng kể.
+**Bão hòa:** đã bão hòa. Probe val cho thấy `early_mlp` 5→20 chỉ +0,0008 NDCG@10; `listwise_mlp_10ep` 5→10 chỉ +0,0003. Họ reranker ALS+SASRec hội tụ quanh trần ~0,581–0,583 trên test sạch, nên train thêm epoch không tăng đáng kể.
 
 ## 6. Ablation / đối chứng
 
