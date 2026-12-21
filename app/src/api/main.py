@@ -848,6 +848,7 @@ def clean_demo(n: int = 10, offset: int = 0):
         r_sas = int((sas[i, 1:] > sas[i, 0]).sum())
         r_als = int((als[i, 1:] > als[i, 0]).sum())
         r_demo = int((rerank[i, 1:] > rerank[i, 0]).sum())
+        top_demo = _np.argsort(-rerank[i])[:10].tolist()  # candidate ids (0=ground truth)
         rows.append({
             "row": offset + i,
             "gt_rank_sasrec": r_sas,
@@ -856,6 +857,8 @@ def clean_demo(n: int = 10, offset: int = 0):
             "hit@10_sasrec": r_sas < 10,
             "hit@10_als": r_als < 10,
             "hit@10_listwise_demo": r_demo < 10,
+            "top10_demo_candidates": top_demo,
+            "gt_candidate": 0,
         })
         hits["SASRec"] += int(r_sas < 10)
         hits["ALS"] += int(r_als < 10)
