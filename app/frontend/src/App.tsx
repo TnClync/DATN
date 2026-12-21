@@ -453,18 +453,21 @@ export default function App() {
                   </select>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                  {(cleanRows[cleanSelected]?.top10_demo_candidates || []).map((cid:number, rank:number) => {
-                    const isGT = cid === 0;
+                  {((cleanRows[cleanSelected]?.top10_products) || (cleanRows[cleanSelected]?.top10_demo_candidates || []).map((cid:number, rank:number)=>({candidate:cid,rank:rank+1,name:`Sản phẩm #${cid}`,category:'Product',brand:'',price:'',image:`https://picsum.photos/seed/item-${cid}-${cleanOffset}/300/300`,is_ground_truth:cid===0}))).map((p:any) => {
+                    const isGT = !!p.is_ground_truth;
                     return (
-                      <div key={`${cid}-${rank}`} className={`relative rounded-xl border p-3 transition-all ${isGT ? 'border-amber-400 bg-amber-500/10 shadow-[0_0_0_2px_rgba(251,191,36,0.25)]' : 'border-emerald-400/70 bg-emerald-500/10 shadow-[0_0_18px_rgba(52,211,153,0.18)]'}`}>
-                        <div className="absolute -top-2 -left-2 h-6 w-6 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">#{rank+1}</div>
+                      <div key={`${p.candidate}-${p.rank}`} className={`relative rounded-xl border p-3 transition-all ${isGT ? 'border-amber-400 bg-amber-500/10 shadow-[0_0_0_2px_rgba(251,191,36,0.25)]' : 'border-emerald-400/70 bg-emerald-500/10 shadow-[0_0_18px_rgba(52,211,153,0.18)]'}`}>
+                        <div className="absolute -top-2 -left-2 h-6 w-6 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">#{p.rank}</div>
                         {isGT && <div className="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full bg-amber-400 text-black text-[9px] font-bold">ĐÚNG</div>}
                         <div className={`aspect-square rounded-lg mb-2 overflow-hidden ${isDark?'bg-slate-800':'bg-slate-100'}`}>
-                          <img src={`https://picsum.photos/seed/item-${cid}-${cleanOffset}/300/300`} alt={`Sản phẩm #${cid}`} className="w-full h-full object-cover" loading="lazy" />
+                          <img src={p.image} alt={p.name} className="w-full h-full object-cover" loading="lazy" />
                         </div>
-                        <div className="text-xs font-semibold truncate">Sản phẩm #{cid}</div>
-                        <div className={`text-[10px] ${muted}`}>{cid === 0 ? 'Ground truth (đúng)' : `Candidate #${cid}`}</div>
-                        <div className="mt-2"><span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isGT ? 'bg-amber-400/20 text-amber-300 border border-amber-400/30' : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'}`}>{isGT ? 'HIT' : 'GỢI Ý'}</span></div>
+                        <div className="text-xs font-semibold truncate" title={p.name}>{p.name}</div>
+                        <div className={`text-[10px] ${muted} truncate`}>{p.category}{p.brand ? ` · ${p.brand}` : ''}</div>
+                        <div className="flex items-center justify-between mt-2">
+                          <span className={`text-[11px] font-semibold ${muted}`}>{p.price || ''}</span>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isGT ? 'bg-amber-400/20 text-amber-300 border border-amber-400/30' : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'}`}>{isGT ? 'HIT' : 'GỢI Ý'}</span>
+                        </div>
                       </div>
                     );
                   })}

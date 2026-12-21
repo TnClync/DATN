@@ -811,6 +811,8 @@ def _load_clean_demo():
         tr_off, va_off = z["tr_off"], z["va_off"]
         _CLEAN["hist"] = _np.array([int(tr_off[u + 1] - tr_off[u]) + int(va_off[u + 1] - va_off[u]) for u in users], dtype=_np.int32)
         _CLEAN["users"] = users
+    prod_p = root / "model_demo/demo_products.json"
+    _CLEAN["products"] = json.loads(prod_p.read_text()) if prod_p.exists() else []
     _CLEAN["loaded"] = True
     return _CLEAN
 
@@ -835,6 +837,11 @@ def clean_demo(n: int = 10, offset: int = 0):
         r_als = int((als[i, 1:] > als[i, 0]).sum())
         r_demo = int((rerank[i, 1:] > rerank[i, 0]).sum())
         top_demo = _np.argsort(-rerank[i])[:10].tolist()  # candidate ids (0=ground truth)
+        prods = d.get("products") or []
+        top_products = []
+        for cid in top_demo:
+            pmeta = prods[cid] if cid < len(prods) else {"candidate": cid, "name": f"Sản phẩm #{cid}", "category": "Product", "brand": "", "price": "", "image": f"https://picsum.photos/seed/item-{cid}/300/300"}
+            top_products.append({**pmeta, "rank": len(top_products) + 1, "is_ground_truth": cid == 0})
         rows.append({
             "row": offset + i,
             "gt_rank_sasrec": r_sas,
@@ -844,6 +851,7 @@ def clean_demo(n: int = 10, offset: int = 0):
             "hit@10_als": r_als < 10,
             "hit@10_listwise_demo": r_demo < 10,
             "top10_demo_candidates": top_demo,
+            "top10_products": top_products,
             "gt_candidate": 0,
         })
         hits["SASRec"] += int(r_sas < 10)
