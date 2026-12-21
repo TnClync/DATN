@@ -793,6 +793,83 @@ def simulate(req: SimRequest):
     }
 
 
+# --- Clean reranker demo (offline 1+100, Books+Electronics) ---
+_CLEAN = {"loaded": False, "sas": None, "als": None, "model": None, "n": 0}
+
+
+def _load_clean_demo():
+    if _CLEAN["loaded"]:
+        return _CLEAN
+    root = Path(__file__).resolve().parents[3]
+    sas_p = root / "Kaggle/outputs/sasrec_clean_test_scores_fp16.npy"
+    als_p = root / "Kaggle/outputs/als_clean_test_scores_fp16.npy"
+    state_p = root / "model_demo/listwise_mlp_10ep.pt"
+    npz_p = root / "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz"
+    if not (sas_p.exists() and als_p.exists() and state_p.exists()):
+        _CLEAN["loaded"] = True
+        _CLEAN["error"] = "missing clean score/model files"
+        return _CLEAN
+    import numpy as _np
+    from ..models.early_mlp_reranker import load_listwise_reranker, score_candidates
+    _CLEAN["sas"] = _np.load(sas_p, mmap_mode="r")
+    _CLEAN["als"] = _np.load(als_p, mmap_mode="r")
+    _CLEAN["model"] = load_listwise_reranker(state_p)
+    _CLEAN["score_fn"] = score_candidates
+    _CLEAN["n"] = len(_CLEAN["sas"])
+    _CLEAN["hist"] = None
+    if npz_p.exists():
+        z = _np.load(npz_p)
+        users = z["eval_users"]
+        tr_off, va_off = z["tr_off"], z["va_off"]
+        _CLEAN["hist"] = _np.array([int(tr_off[u + 1] - tr_off[u]) + int(va_off[u + 1] - va_off[u]) for u in users], dtype=_np.int32)
+        _CLEAN["users"] = users
+    _CLEAN["loaded"] = True
+    return _CLEAN
+
+
+@app.get("/demo/clean")
+def clean_demo(n: int = 10, offset: int = 0):
+    """Compare ALS vs SASRec vs listwise_mlp_10ep on clean 1+100 test rows."""
+    d = _load_clean_demo()
+    if d.get("error"):
+        return {"ok": False, "error": d["error"]}
+    import numpy as _np
+    n = max(1, min(int(n), 50))
+    offset = max(0, min(int(offset), d["n"] - n))
+    sas = _np.asarray(d["sas"][offset:offset + n], dtype=_np.float32)
+    als = _np.asarray(d["als"][offset:offset + n], dtype=_np.float32)
+    hist = d["hist"][offset:offset + n] if d.get("hist") is not None else None
+    rerank = d["score_fn"](d["model"], sas, als, hist_len=hist)
+    rows = []
+    hits = {"ALS": 0, "SASRec": 0, "listwise_mlp_10ep": 0}
+    for i in range(n):
+        r_sas = int((sas[i, 1:] > sas[i, 0]).sum())
+        r_als = int((als[i, 1:] > als[i, 0]).sum())
+        r_demo = int((rerank[i, 1:] > rerank[i, 0]).sum())
+        rows.append({
+            "row": offset + i,
+            "gt_rank_sasrec": r_sas,
+            "gt_rank_als": r_als,
+            "gt_rank_listwise_demo": r_demo,
+            "hit@10_sasrec": r_sas < 10,
+            "hit@10_als": r_als < 10,
+            "hit@10_listwise_demo": r_demo < 10,
+        })
+        hits["SASRec"] += int(r_sas < 10)
+        hits["ALS"] += int(r_als < 10)
+        hits["listwise_mlp_10ep"] += int(r_demo < 10)
+    return {
+        "ok": True,
+        "demo_model": "listwise_mlp_10ep",
+        "baselines": ["ALS", "SASRec"],
+        "n": n,
+        "offset": offset,
+        "total_test_rows": d["n"],
+        "hit@10_counts": hits,
+        "rows": rows,
+    }
+
+
 # Serve built frontend if present
 FRONTEND_DIST = Path(__file__).resolve().parents[2] / "app" / "frontend" / "dist"
 if FRONTEND_DIST.exists():

@@ -32,5 +32,13 @@ python scripts/demo_clean_rerank.py --n 10
 ```
 Script in rank GT của từng mẫu cho 2 baseline + demo model.
 
+## Demo API (local)
+```bash
+cd app && uvicorn src.api.main:app --reload --port 8000
+# rồi mở:
+# http://localhost:8000/demo/clean?n=10&offset=0
+```
+Endpoint trả JSON so sánh ALS vs SASRec vs `listwise_mlp_10ep` trên test sạch 1+100.
+
 ## Ghi chú
 `app/` hiện dùng luồng serving cũ (ALS/BPR/SBERT/early_fusion_v3). `listwise_mlp_10ep` là reranker cho protocol 1+100. Demo online cần thêm SASRec inference + candidate flow.
