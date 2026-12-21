@@ -454,7 +454,7 @@ export default function App() {
                   </select>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                  {((cleanRows[cleanSelected]?.top10_products) || (cleanRows[cleanSelected]?.top10_demo_candidates || []).map((cid:number, rank:number)=>({candidate:cid,rank:rank+1,name:`Sản phẩm #${cid}`,category:'Product',brand:'',price:'',image:`https://picsum.photos/seed/item-${cid}-${cleanOffset}/300/300`,is_ground_truth:cid===0}))).map((p:any) => {
+                  {((cleanRows[cleanSelected]?.top10_products) || (cleanRows[cleanSelected]?.top10_demo_candidates || []).map((cid:number, rank:number)=>({candidate:cid,rank:rank+1,name:`Sản phẩm #${cid}`,category:'Product',brand:'',price:'',image:'',is_ground_truth:cid===0}))).map((p:any) => {
                     const isGT = !!p.is_ground_truth;
                     return (
                       <div key={`${p.candidate}-${p.rank}`} className={`relative rounded-xl border p-3 transition-all ${isGT ? 'border-amber-400 bg-amber-500/10 shadow-[0_0_0_2px_rgba(251,191,36,0.25)]' : 'border-emerald-400/70 bg-emerald-500/10 shadow-[0_0_18px_rgba(52,211,153,0.18)]'}`}>

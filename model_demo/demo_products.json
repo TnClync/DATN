@@ -5,7 +5,7 @@
     "category": "Ground Truth",
     "brand": "Target",
     "price": "-",
-    "image": "https://picsum.photos/seed/gt/300/300"
+    "image": ""
   },
   {
     "candidate": 1,
@@ -13,7 +13,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$10.07",
-    "image": "https://picsum.photos/seed/book1/300/300"
+    "image": ""
   },
   {
     "candidate": 2,
@@ -21,7 +21,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$11.14",
-    "image": "https://picsum.photos/seed/book2/300/300"
+    "image": ""
   },
   {
     "candidate": 3,
@@ -29,7 +29,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$12.21",
-    "image": "https://picsum.photos/seed/book3/300/300"
+    "image": ""
   },
   {
     "candidate": 4,
@@ -37,7 +37,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$13.28",
-    "image": "https://picsum.photos/seed/book4/300/300"
+    "image": ""
   },
   {
     "candidate": 5,
@@ -45,7 +45,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$14.35",
-    "image": "https://picsum.photos/seed/book5/300/300"
+    "image": ""
   },
   {
     "candidate": 6,
@@ -53,7 +53,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$15.42",
-    "image": "https://picsum.photos/seed/book6/300/300"
+    "image": ""
   },
   {
     "candidate": 7,
@@ -61,7 +61,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$16.49",
-    "image": "https://picsum.photos/seed/book7/300/300"
+    "image": ""
   },
   {
     "candidate": 8,
@@ -69,7 +69,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$17.56",
-    "image": "https://picsum.photos/seed/book8/300/300"
+    "image": ""
   },
   {
     "candidate": 9,
@@ -77,7 +77,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$18.63",
-    "image": "https://picsum.photos/seed/book9/300/300"
+    "image": ""
   },
   {
     "candidate": 10,
@@ -85,7 +85,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$19.70",
-    "image": "https://picsum.photos/seed/book10/300/300"
+    "image": ""
   },
   {
     "candidate": 11,
@@ -93,7 +93,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$20.77",
-    "image": "https://picsum.photos/seed/book11/300/300"
+    "image": ""
   },
   {
     "candidate": 12,
@@ -101,7 +101,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$21.84",
-    "image": "https://picsum.photos/seed/book12/300/300"
+    "image": ""
   },
   {
     "candidate": 13,
@@ -109,7 +109,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$22.01",
-    "image": "https://picsum.photos/seed/book13/300/300"
+    "image": ""
   },
   {
     "candidate": 14,
@@ -117,7 +117,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$23.08",
-    "image": "https://picsum.photos/seed/book14/300/300"
+    "image": ""
   },
   {
     "candidate": 15,
@@ -125,7 +125,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$24.15",
-    "image": "https://picsum.photos/seed/book15/300/300"
+    "image": ""
   },
   {
     "candidate": 16,
@@ -133,7 +133,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$25.22",
-    "image": "https://picsum.photos/seed/book16/300/300"
+    "image": ""
   },
   {
     "candidate": 17,
@@ -141,7 +141,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$26.29",
-    "image": "https://picsum.photos/seed/book17/300/300"
+    "image": ""
   },
   {
     "candidate": 18,
@@ -149,7 +149,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$27.36",
-    "image": "https://picsum.photos/seed/book18/300/300"
+    "image": ""
   },
   {
     "candidate": 19,
@@ -157,7 +157,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$28.43",
-    "image": "https://picsum.photos/seed/book19/300/300"
+    "image": ""
   },
   {
     "candidate": 20,
@@ -165,7 +165,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$9.50",
-    "image": "https://picsum.photos/seed/book20/300/300"
+    "image": ""
   },
   {
     "candidate": 21,
@@ -173,7 +173,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$10.57",
-    "image": "https://picsum.photos/seed/book21/300/300"
+    "image": ""
   },
   {
     "candidate": 22,
@@ -181,7 +181,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$11.64",
-    "image": "https://picsum.photos/seed/book22/300/300"
+    "image": ""
   },
   {
     "candidate": 23,
@@ -189,7 +189,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$12.71",
-    "image": "https://picsum.photos/seed/book23/300/300"
+    "image": ""
   },
   {
     "candidate": 24,
@@ -197,7 +197,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$13.78",
-    "image": "https://picsum.photos/seed/book24/300/300"
+    "image": ""
   },
   {
     "candidate": 25,
@@ -205,7 +205,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$14.85",
-    "image": "https://picsum.photos/seed/book25/300/300"
+    "image": ""
   },
   {
     "candidate": 26,
@@ -213,7 +213,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$15.02",
-    "image": "https://picsum.photos/seed/book26/300/300"
+    "image": ""
   },
   {
     "candidate": 27,
@@ -221,7 +221,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$16.09",
-    "image": "https://picsum.photos/seed/book27/300/300"
+    "image": ""
   },
   {
     "candidate": 28,
@@ -229,7 +229,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$17.16",
-    "image": "https://picsum.photos/seed/book28/300/300"
+    "image": ""
   },
   {
     "candidate": 29,
@@ -237,7 +237,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$18.23",
-    "image": "https://picsum.photos/seed/book29/300/300"
+    "image": ""
   },
   {
     "candidate": 30,
@@ -245,7 +245,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$19.30",
-    "image": "https://picsum.photos/seed/book30/300/300"
+    "image": ""
   },
   {
     "candidate": 31,
@@ -253,7 +253,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$20.37",
-    "image": "https://picsum.photos/seed/book31/300/300"
+    "image": ""
   },
   {
     "candidate": 32,
@@ -261,7 +261,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$21.44",
-    "image": "https://picsum.photos/seed/book32/300/300"
+    "image": ""
   },
   {
     "candidate": 33,
@@ -269,7 +269,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$22.51",
-    "image": "https://picsum.photos/seed/book33/300/300"
+    "image": ""
   },
   {
     "candidate": 34,
@@ -277,7 +277,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$23.58",
-    "image": "https://picsum.photos/seed/book34/300/300"
+    "image": ""
   },
   {
     "candidate": 35,
@@ -285,7 +285,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$24.65",
-    "image": "https://picsum.photos/seed/book35/300/300"
+    "image": ""
   },
   {
     "candidate": 36,
@@ -293,7 +293,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$25.72",
-    "image": "https://picsum.photos/seed/book36/300/300"
+    "image": ""
   },
   {
     "candidate": 37,
@@ -301,7 +301,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$26.79",
-    "image": "https://picsum.photos/seed/book37/300/300"
+    "image": ""
   },
   {
     "candidate": 38,
@@ -309,7 +309,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$27.86",
-    "image": "https://picsum.photos/seed/book38/300/300"
+    "image": ""
   },
   {
     "candidate": 39,
@@ -317,7 +317,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$28.03",
-    "image": "https://picsum.photos/seed/book39/300/300"
+    "image": ""
   },
   {
     "candidate": 40,
@@ -325,7 +325,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$9.10",
-    "image": "https://picsum.photos/seed/book40/300/300"
+    "image": ""
   },
   {
     "candidate": 41,
@@ -333,7 +333,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$10.17",
-    "image": "https://picsum.photos/seed/book41/300/300"
+    "image": ""
   },
   {
     "candidate": 42,
@@ -341,7 +341,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$11.24",
-    "image": "https://picsum.photos/seed/book42/300/300"
+    "image": ""
   },
   {
     "candidate": 43,
@@ -349,7 +349,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$12.31",
-    "image": "https://picsum.photos/seed/book43/300/300"
+    "image": ""
   },
   {
     "candidate": 44,
@@ -357,7 +357,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$13.38",
-    "image": "https://picsum.photos/seed/book44/300/300"
+    "image": ""
   },
   {
     "candidate": 45,
@@ -365,7 +365,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$14.45",
-    "image": "https://picsum.photos/seed/book45/300/300"
+    "image": ""
   },
   {
     "candidate": 46,
@@ -373,7 +373,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$15.52",
-    "image": "https://picsum.photos/seed/book46/300/300"
+    "image": ""
   },
   {
     "candidate": 47,
@@ -381,7 +381,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$16.59",
-    "image": "https://picsum.photos/seed/book47/300/300"
+    "image": ""
   },
   {
     "candidate": 48,
@@ -389,7 +389,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$17.66",
-    "image": "https://picsum.photos/seed/book48/300/300"
+    "image": ""
   },
   {
     "candidate": 49,
@@ -397,7 +397,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$18.73",
-    "image": "https://picsum.photos/seed/book49/300/300"
+    "image": ""
   },
   {
     "candidate": 50,
@@ -405,7 +405,7 @@
     "category": "Books",
     "brand": "Book",
     "price": "$19.80",
-    "image": "https://picsum.photos/seed/book50/300/300"
+    "image": ""
   },
   {
     "candidate": 51,
@@ -413,7 +413,7 @@
     "category": "Electronics",
     "brand": "Sony",
     "price": "$80.33",
-    "image": "https://picsum.photos/seed/elec51/300/300"
+    "image": ""
   },
   {
     "candidate": 52,
@@ -421,7 +421,7 @@
     "category": "Electronics",
     "brand": "Apple",
     "price": "$81.46",
-    "image": "https://picsum.photos/seed/elec52/300/300"
+    "image": ""
   },
   {
     "candidate": 53,
@@ -429,7 +429,7 @@
     "category": "Electronics",
     "brand": "Anker",
     "price": "$82.59",
-    "image": "https://picsum.photos/seed/elec53/300/300"
+    "image": ""
   },
   {
     "candidate": 54,
@@ -437,7 +437,7 @@
     "category": "Electronics",
     "brand": "Logitech",
     "price": "$83.72",
-    "image": "https://picsum.photos/seed/elec54/300/300"
+    "image": ""
   },
   {
     "candidate": 55,
@@ -445,7 +445,7 @@
     "category": "Electronics",
     "brand": "Samsung",
     "price": "$84.85",
-    "image": "https://picsum.photos/seed/elec55/300/300"
+    "image": ""
   },
   {
     "candidate": 56,
@@ -453,7 +453,7 @@
     "category": "Electronics",
     "brand": "Kindle",
     "price": "$85.08",
-    "image": "https://picsum.photos/seed/elec56/300/300"
+    "image": ""
   },
   {
     "candidate": 57,
@@ -461,7 +461,7 @@
     "category": "Electronics",
     "brand": "Apple",
     "price": "$86.21",
-    "image": "https://picsum.photos/seed/elec57/300/300"
+    "image": ""
   },
   {
     "candidate": 58,
@@ -469,7 +469,7 @@
     "category": "Electronics",
     "brand": "SanDisk",
     "price": "$87.34",
-    "image": "https://picsum.photos/seed/elec58/300/300"
+    "image": ""
   },
   {
     "candidate": 59,
@@ -477,7 +477,7 @@
     "category": "Electronics",
     "brand": "Raspberry",
     "price": "$88.47",
-    "image": "https://picsum.photos/seed/elec59/300/300"
+    "image": ""
   },
   {
     "candidate": 60,
@@ -485,7 +485,7 @@
     "category": "Electronics",
     "brand": "TP-Link",
     "price": "$89.60",
-    "image": "https://picsum.photos/seed/elec60/300/300"
+    "image": ""
   },
   {
     "candidate": 61,
@@ -493,7 +493,7 @@
     "category": "Electronics",
     "brand": "Keychron",
     "price": "$90.73",
-    "image": "https://picsum.photos/seed/elec61/300/300"
+    "image": ""
   },
   {
     "candidate": 62,
@@ -501,7 +501,7 @@
     "category": "Electronics",
     "brand": "LG",
     "price": "$91.86",
-    "image": "https://picsum.photos/seed/elec62/300/300"
+    "image": ""
   },
   {
     "candidate": 63,
@@ -509,7 +509,7 @@
     "category": "Electronics",
     "brand": "JBL",
     "price": "$92.09",
-    "image": "https://picsum.photos/seed/elec63/300/300"
+    "image": ""
   },
   {
     "candidate": 64,
@@ -517,7 +517,7 @@
     "category": "Electronics",
     "brand": "GoPro",
     "price": "$93.22",
-    "image": "https://picsum.photos/seed/elec64/300/300"
+    "image": ""
   },
   {
     "candidate": 65,
@@ -525,7 +525,7 @@
     "category": "Electronics",
     "brand": "Philips",
     "price": "$94.35",
-    "image": "https://picsum.photos/seed/elec65/300/300"
+    "image": ""
   },
   {
     "candidate": 66,
@@ -533,7 +533,7 @@
     "category": "Electronics",
     "brand": "Echo",
     "price": "$95.48",
-    "image": "https://picsum.photos/seed/elec66/300/300"
+    "image": ""
   },
   {
     "candidate": 67,
@@ -541,7 +541,7 @@
     "category": "Electronics",
     "brand": "Google",
     "price": "$96.61",
-    "image": "https://picsum.photos/seed/elec67/300/300"
+    "image": ""
   },
   {
     "candidate": 68,
@@ -549,7 +549,7 @@
     "category": "Electronics",
     "brand": "Samsung",
     "price": "$97.74",
-    "image": "https://picsum.photos/seed/elec68/300/300"
+    "image": ""
   },
   {
     "candidate": 69,
@@ -557,7 +557,7 @@
     "category": "Electronics",
     "brand": "ASUS",
     "price": "$98.87",
-    "image": "https://picsum.photos/seed/elec69/300/300"
+    "image": ""
   },
   {
     "candidate": 70,
@@ -565,7 +565,7 @@
     "category": "Electronics",
     "brand": "WD",
     "price": "$99.10",
-    "image": "https://picsum.photos/seed/elec70/300/300"
+    "image": ""
   },
   {
     "candidate": 71,
@@ -573,7 +573,7 @@
     "category": "Electronics",
     "brand": "Canon",
     "price": "$100.23",
-    "image": "https://picsum.photos/seed/elec71/300/300"
+    "image": ""
   },
   {
     "candidate": 72,
@@ -581,7 +581,7 @@
     "category": "Electronics",
     "brand": "DJI",
     "price": "$101.36",
-    "image": "https://picsum.photos/seed/elec72/300/300"
+    "image": ""
   },
   {
     "candidate": 73,
@@ -589,7 +589,7 @@
     "category": "Electronics",
     "brand": "Anker",
     "price": "$102.49",
-    "image": "https://picsum.photos/seed/elec73/300/300"
+    "image": ""
   },
   {
     "candidate": 74,
@@ -597,7 +597,7 @@
     "category": "Electronics",
     "brand": "Bose",
     "price": "$103.62",
-    "image": "https://picsum.photos/seed/elec74/300/300"
+    "image": ""
   },
   {
     "candidate": 75,
@@ -605,7 +605,7 @@
     "category": "Electronics",
     "brand": "Dell",
     "price": "$104.75",
-    "image": "https://picsum.photos/seed/elec75/300/300"
+    "image": ""
   },
   {
     "candidate": 76,
@@ -613,7 +613,7 @@
     "category": "Electronics",
     "brand": "Seagate",
     "price": "$105.88",
-    "image": "https://picsum.photos/seed/elec76/300/300"
+    "image": ""
   },
   {
     "candidate": 77,
@@ -621,7 +621,7 @@
     "category": "Electronics",
     "brand": "Fitbit",
     "price": "$106.11",
-    "image": "https://picsum.photos/seed/elec77/300/300"
+    "image": ""
   },
   {
     "candidate": 78,
@@ -629,7 +629,7 @@
     "category": "Electronics",
     "brand": "Xiaomi",
     "price": "$107.24",
-    "image": "https://picsum.photos/seed/elec78/300/300"
+    "image": ""
   },
   {
     "candidate": 79,
@@ -637,7 +637,7 @@
     "category": "Electronics",
     "brand": "Garmin",
     "price": "$108.37",
-    "image": "https://picsum.photos/seed/elec79/300/300"
+    "image": ""
   },
   {
     "candidate": 80,
@@ -645,7 +645,7 @@
     "category": "Electronics",
     "brand": "Apple",
     "price": "$109.50",
-    "image": "https://picsum.photos/seed/elec80/300/300"
+    "image": ""
   },
   {
     "candidate": 81,
@@ -653,7 +653,7 @@
     "category": "Electronics",
     "brand": "Nintendo",
     "price": "$110.63",
-    "image": "https://picsum.photos/seed/elec81/300/300"
+    "image": ""
   },
   {
     "candidate": 82,
@@ -661,7 +661,7 @@
     "category": "Electronics",
     "brand": "Sony",
     "price": "$111.76",
-    "image": "https://picsum.photos/seed/elec82/300/300"
+    "image": ""
   },
   {
     "candidate": 83,
@@ -669,7 +669,7 @@
     "category": "Electronics",
     "brand": "Xbox",
     "price": "$112.89",
-    "image": "https://picsum.photos/seed/elec83/300/300"
+    "image": ""
   },
   {
     "candidate": 84,
@@ -677,7 +677,7 @@
     "category": "Electronics",
     "brand": "Elgato",
     "price": "$113.12",
-    "image": "https://picsum.photos/seed/elec84/300/300"
+    "image": ""
   },
   {
     "candidate": 85,
@@ -685,7 +685,7 @@
     "category": "Electronics",
     "brand": "Blue",
     "price": "$114.25",
-    "image": "https://picsum.photos/seed/elec85/300/300"
+    "image": ""
   },
   {
     "candidate": 86,
@@ -693,7 +693,7 @@
     "category": "Electronics",
     "brand": "Roku",
     "price": "$115.38",
-    "image": "https://picsum.photos/seed/elec86/300/300"
+    "image": ""
   },
   {
     "candidate": 87,
@@ -701,7 +701,7 @@
     "category": "Electronics",
     "brand": "Fire",
     "price": "$116.51",
-    "image": "https://picsum.photos/seed/elec87/300/300"
+    "image": ""
   },
   {
     "candidate": 88,
@@ -709,7 +709,7 @@
     "category": "Electronics",
     "brand": "Logitech",
     "price": "$117.64",
-    "image": "https://picsum.photos/seed/elec88/300/300"
+    "image": ""
   },
   {
     "candidate": 89,
@@ -717,7 +717,7 @@
     "category": "Electronics",
     "brand": "Samsung",
     "price": "$118.77",
-    "image": "https://picsum.photos/seed/elec89/300/300"
+    "image": ""
   },
   {
     "candidate": 90,
@@ -725,7 +725,7 @@
     "category": "Electronics",
     "brand": "Crucial",
     "price": "$119.00",
-    "image": "https://picsum.photos/seed/elec90/300/300"
+    "image": ""
   },
   {
     "candidate": 91,
@@ -733,7 +733,7 @@
     "category": "Electronics",
     "brand": "ASUS",
     "price": "$120.13",
-    "image": "https://picsum.photos/seed/elec91/300/300"
+    "image": ""
   },
   {
     "candidate": 92,
@@ -741,7 +741,7 @@
     "category": "Electronics",
     "brand": "Ubiquiti",
     "price": "$121.26",
-    "image": "https://picsum.photos/seed/elec92/300/300"
+    "image": ""
   },
   {
     "candidate": 93,
@@ -749,7 +749,7 @@
     "category": "Electronics",
     "brand": "Tile",
     "price": "$122.39",
-    "image": "https://picsum.photos/seed/elec93/300/300"
+    "image": ""
   },
   {
     "candidate": 94,
@@ -757,7 +757,7 @@
     "category": "Electronics",
     "brand": "Belkin",
     "price": "$123.52",
-    "image": "https://picsum.photos/seed/elec94/300/300"
+    "image": ""
   },
   {
     "candidate": 95,
@@ -765,7 +765,7 @@
     "category": "Electronics",
     "brand": "Baseus",
     "price": "$124.65",
-    "image": "https://picsum.photos/seed/elec95/300/300"
+    "image": ""
   },
   {
     "candidate": 96,
@@ -773,7 +773,7 @@
     "category": "Electronics",
     "brand": "Anker",
     "price": "$125.78",
-    "image": "https://picsum.photos/seed/elec96/300/300"
+    "image": ""
   },
   {
     "candidate": 97,
@@ -781,7 +781,7 @@
     "category": "Electronics",
     "brand": "Sony",
     "price": "$126.01",
-    "image": "https://picsum.photos/seed/elec97/300/300"
+    "image": ""
   },
   {
     "candidate": 98,
@@ -789,7 +789,7 @@
     "category": "Electronics",
     "brand": "Lenovo",
     "price": "$127.14",
-    "image": "https://picsum.photos/seed/elec98/300/300"
+    "image": ""
   },
   {
     "candidate": 99,
@@ -797,7 +797,7 @@
     "category": "Electronics",
     "brand": "HP",
     "price": "$128.27",
-    "image": "https://picsum.photos/seed/elec99/300/300"
+    "image": ""
   },
   {
     "candidate": 100,
@@ -805,6 +805,6 @@
     "category": "Electronics",
     "brand": "Epson",
     "price": "$129.40",
-    "image": "https://picsum.photos/seed/elec100/300/300"
+    "image": ""
   }
 ]
