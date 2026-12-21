@@ -1,8 +1,8 @@
 Kaggle key
 =============
-minhteonguyn: 
-nguynteo:
-khnhnguyngianht:
+minhteonguyn: export KAGGLE_API_TOKEN=REDACTED
+nguynteo: export KAGGLE_API_TOKEN=REDACTED
+khnhnguyngianht: export KAGGLE_API_TOKEN=REDACTED
 
 
 
@@ -10,3 +10,7 @@ Công việc cần làm
 - Train mô hình hybrid với việc chia 2 kiểu train là Early Fusion và LateFusion, đánh giá trên một bộ dữ liệu với epoch nhỏ để có đánh giá nhanh nên chọn kiểu hybrid nào.
 
 Model Baseline: SASRec
+
+
+CF  dataset: https://www.kaggle.com/datasets/minhteonguyn/data-prep
+CB dataset: 

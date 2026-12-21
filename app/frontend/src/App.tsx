@@ -105,7 +105,7 @@ export default function App() {
   const [cleanRows, setCleanRows] = useState<any[]>([]);
   const [cleanCounts, setCleanCounts] = useState<any>(null);
   const [cleanOffset, setCleanOffset] = useState<number>(0);
-  const [cleanN, setCleanN] = useState<number>(10);
+  const [cleanN, setCleanN] = useState<number>(100);
   const [cleanLoading, setCleanLoading] = useState<boolean>(false);
   const [cleanError, setCleanError] = useState<string | null>(null);
   const [cleanSelected, setCleanSelected] = useState<number>(0);
@@ -216,7 +216,7 @@ export default function App() {
     } finally { setCleanLoading(false); }
   };
 
-  useEffect(() => { if (activeTab === 'clean' && cleanRows.length === 0 && !cleanLoading) loadCleanDemo(0, cleanN); }, [activeTab]);
+  useEffect(() => { if (activeTab === 'clean' && cleanRows.length === 0 && !cleanLoading) loadCleanDemo(0, 100); }, [activeTab]);
 
   if (!token) return <LoginScreen onLogin={onLogin} />;
 
@@ -364,6 +364,12 @@ export default function App() {
                 <h2 className="text-base font-bold">Recommended for You</h2>
                 <span className={`text-xs ${muted}`}>{(searchQuery ? itemsMeta.filter(it => [it.title,it.brand,it.category].join(' ').toLowerCase().includes(searchQuery.toLowerCase())) : itemsMeta).length} items{searchQuery ? ' (filtered)' : ''}</span>
               </div>
+              {!isLoading && itemsMeta.length === 0 && (
+                <div className={`${card} border rounded-lg p-4 text-sm ${muted}`}>
+                  <div className="font-semibold text-slate-300 mb-1">Chưa có sản phẩm hiển thị</div>
+                  <div>Tab Store cần artifact/catalog local (`artifacts_combined`) để load sản phẩm thật. Dùng tab <b className="text-indigo-400">Clean Model</b> để xem demo model chốt (có sản phẩm gợi ý sáng lên).</div>
+                </div>
+              )}
               {isLoading ? (
                 <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2.5">
                   {Array.from({ length: 10 }).map((_, i) => (
@@ -428,7 +434,11 @@ export default function App() {
                 <div className={`p-3 rounded-lg border ${border}`}><div className={`text-xs ${muted}`}>SASRec (baseline 2)</div><div className="text-2xl font-extrabold">{cleanCounts ? `${cleanCounts.SASRec}/${cleanRows.length}` : '-'}</div><div className={`text-[11px] ${muted}`}>Hit@10 {cleanCounts ? `(${((cleanCounts.SASRec/cleanRows.length)*100).toFixed(1)}%)` : ''}</div></div>
                 <div className={`p-3 rounded-lg border border-emerald-500/50 ${isDark?'bg-emerald-950/20':'bg-emerald-50'} shadow-[0_0_0_1px_rgba(16,185,129,.2)]`}><div className={`text-xs ${muted}`}>listwise_mlp_10ep (model chốt - tốt nhất)</div><div className="text-2xl font-extrabold text-emerald-500">{cleanCounts ? `${cleanCounts.listwise_mlp_10ep}/${cleanRows.length}` : '-'}</div><div className={`text-[11px] ${muted}`}>Hit@10 {cleanCounts ? `(${((cleanCounts.listwise_mlp_10ep/cleanRows.length)*100).toFixed(1)}%)` : ''}</div></div>
               </div>
-              <div className={`mt-3 text-xs ${muted}`}>Kết quả full test (2.428.022 user): <b>ALS</b> 68.87% / <b>SASRec</b> 70.70% / <b className="text-emerald-400">listwise (chốt) 76.61%</b> Hit@10. Nút "So sánh 100 mẫu" để thấy rõ hơn trên mẫu ngẫu nhiên.</div>
+              <div className={`mt-3 p-3 rounded-lg ${isDark?'bg-emerald-950/20 border border-emerald-500/20':'bg-emerald-50 border border-emerald-200'}`}>
+  <div className="text-sm font-semibold text-emerald-400">Kết quả full test (2.428.022 user, sạch, 1+100)</div>
+  <div className="text-xs mt-1">ALS: <b>68.87%</b> Hit@10 (0.6887) | SASRec: <b>70.70%</b> (0.7070) | <span className="text-emerald-400 font-bold">listwise (model chốt): 76.61% (0.7661) — tốt nhất</span></div>
+  <div className={`text-[11px] ${muted} mt-1`}>Mẫu nhỏ có thể dao động; dùng "So sánh 100 mẫu" hoặc tăng số mẫu để thấy xu hướng.</div>
+</div>
             </div>
 
             {cleanRows.length > 0 && (
@@ -449,11 +459,11 @@ export default function App() {
                       <div key={`${cid}-${rank}`} className={`relative rounded-xl border p-3 transition-all ${isGT ? 'border-amber-400 bg-amber-500/10 shadow-[0_0_0_2px_rgba(251,191,36,0.25)]' : 'border-emerald-400/70 bg-emerald-500/10 shadow-[0_0_18px_rgba(52,211,153,0.18)]'}`}>
                         <div className="absolute -top-2 -left-2 h-6 w-6 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">#{rank+1}</div>
                         {isGT && <div className="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full bg-amber-400 text-black text-[9px] font-bold">ĐÚNG</div>}
-                        <div className={`aspect-square rounded-lg mb-2 flex items-center justify-center ${isDark?'bg-slate-800':'bg-slate-100'}`}>
-                          <Package className={`h-8 w-8 ${isGT ? 'text-amber-400' : 'text-emerald-400'}`} />
+                        <div className={`aspect-square rounded-lg mb-2 overflow-hidden ${isDark?'bg-slate-800':'bg-slate-100'}`}>
+                          <img src={`https://picsum.photos/seed/item-${cid}-${cleanOffset}/300/300`} alt={`Sản phẩm #${cid}`} className="w-full h-full object-cover" loading="lazy" />
                         </div>
                         <div className="text-xs font-semibold truncate">Sản phẩm #{cid}</div>
-                        <div className={`text-[10px] ${muted}`}>Candidate {cid === 0 ? '(ground truth)' : '(negative)'}</div>
+                        <div className={`text-[10px] ${muted}`}>{cid === 0 ? 'Ground truth (đúng)' : `Candidate #${cid}`}</div>
                         <div className="mt-2"><span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isGT ? 'bg-amber-400/20 text-amber-300 border border-amber-400/30' : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'}`}>{isGT ? 'HIT' : 'GỢI Ý'}</span></div>
                       </div>
                     );

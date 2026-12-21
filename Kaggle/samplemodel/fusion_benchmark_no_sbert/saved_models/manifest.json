@@ -1,0 +1,41 @@
+{
+  "saved_at_utc": "2026-12-20T14:06:48.887243+00:00",
+  "device": "cuda",
+  "artifacts": {
+    "listwise_mlp_10ep": "/kaggle/working/fusion_benchmark_no_sbert/saved_models/listwise_mlp_10ep.pt",
+    "lgbm_reranker_booster": "/kaggle/working/fusion_benchmark_no_sbert/saved_models/lgbm_reranker_booster.txt",
+    "inblock_sasrec_best": "/kaggle/working/fusion_benchmark_no_sbert/saved_models/inblock_sasrec_best.pt",
+    "benchmark_no_sbert.json": "/kaggle/working/fusion_benchmark_no_sbert/saved_models/benchmark_no_sbert.json",
+    "benchmark_no_sbert.md": "/kaggle/working/fusion_benchmark_no_sbert/saved_models/benchmark_no_sbert.md",
+    "extra_hybrid_test.json": "/kaggle/working/fusion_benchmark_no_sbert/saved_models/extra_hybrid_test.json",
+    "final_test_comparison.json": "/kaggle/working/fusion_benchmark_no_sbert/saved_models/final_test_comparison.json",
+    "final_test_comparison.md": "/kaggle/working/fusion_benchmark_no_sbert/saved_models/final_test_comparison.md",
+    "ci95_summary.json": "/kaggle/working/fusion_benchmark_no_sbert/saved_models/ci95_summary.json"
+  },
+  "saturation": {
+    "rrf60_val_curve": {
+      "0.2": 0.5369,
+      "0.3": 0.5497,
+      "0.4": 0.5537,
+      "0.5": 0.5503,
+      "0.6": 0.5397,
+      "0.7": 0.5225,
+      "0.8": 0.4925
+    },
+    "rrf60_spread_04_06": 0.014,
+    "mlp_gpu_probe": [
+      {
+        "epoch": 1,
+        "val_ndcg@10": 0.4589
+      },
+      {
+        "epoch": 2,
+        "val_ndcg@10": 0.5244
+      },
+      {
+        "epoch": 3,
+        "val_ndcg@10": 0.5227
+      }
+    ]
+  }
+}

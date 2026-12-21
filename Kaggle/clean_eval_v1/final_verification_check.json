@@ -1,0 +1,59 @@
+{
+  "ef_mlp_ckpt": {
+    "exists": true,
+    "type": "dict",
+    "keys": [
+      "epoch",
+      "val",
+      "model_state_dict"
+    ],
+    "tensor_shapes": {
+      "net.0.weight": [
+        64,
+        9
+      ],
+      "net.0.bias": [
+        64
+      ],
+      "net.2.weight": [
+        32,
+        64
+      ],
+      "net.2.bias": [
+        32
+      ],
+      "net.4.weight": [
+        1,
+        32
+      ],
+      "net.4.bias": [
+        1
+      ]
+    }
+  },
+  "val_shapes": {
+    "als_val": [
+      50000,
+      101
+    ],
+    "sas_val": [
+      50000,
+      101
+    ],
+    "sbert_val": [
+      2428022,
+      101
+    ]
+  },
+  "quarantined_from_manifest": [
+    "sasrec_recheck",
+    "sasrec_recheck_exact",
+    "hybrid_sasrec_als",
+    "ef_mlp_sbert_2gpu_best",
+    "inblock_sasrec_ep1",
+    "inblock_sasrec_ep2",
+    "sasrec_sbert_scratch_last",
+    "hybrid_late_fusion",
+    "early_fusion_exp"
+  ]
+}
