@@ -365,3 +365,14 @@ Không đưa 0,5980/0,5801 vào kết luận: input SASRec sai. Đã train lại
 - `Kaggle/outputs/score_sasrec_clean.py`, `Kaggle/outputs/fusion_clean.py` — script tái tạo.
 - `Kaggle/clean_eval_v1/ci95_static_fusions_audit.json` — CI95 prefix 500k.
 - `Kaggle/audit_als_sasrec/audit_report.json` — kiểm tra vệ sinh mảng điểm cũ.
+
+## 13. Demo
+
+- Model file (chốt): `model_demo/listwise_mlp_10ep.pt` (https://github.com/TnClync/DATN/blob/main/model_demo/listwise_mlp_10ep.pt)
+- Config: `model_demo/model_config.json`
+
+- Model demo: `listwise_mlp_10ep` (chốt, tốt nhất). Baseline: ALS, SASRec.
+- Offline: `python scripts/demo_clean_rerank.py --n 10`.
+- App/UI: tab **Clean Model** (`/demo.html` hoặc `http://localhost:8000`, login `demo/demo123`) gọi `/demo/clean?n=100&offset=0`; hiển thị top-10 gợi ý và tô sáng hit.
+- Lưu ý đọc demo: mẫu nhỏ có thể dao động; kết luận dùng full test 2.428.022 user (listwise 0.7661/0.5830 > early_mlp 0.7641/0.5794 > SASRec 0.7070/0.4900 > ALS 0.6887/0.5351).
+- Hạn chế demo: protocol 1+100 dùng candidate nội bộ nên không có ảnh/tên sản phẩm thật; Storefront cần `artifacts_combined` + metadata DB local.
