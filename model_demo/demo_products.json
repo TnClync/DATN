@@ -1,0 +1,810 @@
+[
+  {
+    "candidate": 0,
+    "name": "Ground Truth Product (đúng)",
+    "category": "Ground Truth",
+    "brand": "Target",
+    "price": "-",
+    "image": "https://picsum.photos/seed/gt/300/300"
+  },
+  {
+    "candidate": 1,
+    "name": "Atomic Habits",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$10.07",
+    "image": "https://picsum.photos/seed/book1/300/300"
+  },
+  {
+    "candidate": 2,
+    "name": "Deep Work",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$11.14",
+    "image": "https://picsum.photos/seed/book2/300/300"
+  },
+  {
+    "candidate": 3,
+    "name": "Clean Code",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$12.21",
+    "image": "https://picsum.photos/seed/book3/300/300"
+  },
+  {
+    "candidate": 4,
+    "name": "The Pragmatic Programmer",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$13.28",
+    "image": "https://picsum.photos/seed/book4/300/300"
+  },
+  {
+    "candidate": 5,
+    "name": "Designing Data-Intensive Applications",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$14.35",
+    "image": "https://picsum.photos/seed/book5/300/300"
+  },
+  {
+    "candidate": 6,
+    "name": "Introduction to Algorithms",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$15.42",
+    "image": "https://picsum.photos/seed/book6/300/300"
+  },
+  {
+    "candidate": 7,
+    "name": "Machine Learning Yearning",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$16.49",
+    "image": "https://picsum.photos/seed/book7/300/300"
+  },
+  {
+    "candidate": 8,
+    "name": "Hands-On Machine Learning",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$17.56",
+    "image": "https://picsum.photos/seed/book8/300/300"
+  },
+  {
+    "candidate": 9,
+    "name": "Python Crash Course",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$18.63",
+    "image": "https://picsum.photos/seed/book9/300/300"
+  },
+  {
+    "candidate": 10,
+    "name": "Fluent Python",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$19.70",
+    "image": "https://picsum.photos/seed/book10/300/300"
+  },
+  {
+    "candidate": 11,
+    "name": "The Lean Startup",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$20.77",
+    "image": "https://picsum.photos/seed/book11/300/300"
+  },
+  {
+    "candidate": 12,
+    "name": "Zero to One",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$21.84",
+    "image": "https://picsum.photos/seed/book12/300/300"
+  },
+  {
+    "candidate": 13,
+    "name": "Sapiens",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$22.01",
+    "image": "https://picsum.photos/seed/book13/300/300"
+  },
+  {
+    "candidate": 14,
+    "name": "Thinking, Fast and Slow",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$23.08",
+    "image": "https://picsum.photos/seed/book14/300/300"
+  },
+  {
+    "candidate": 15,
+    "name": "The Psychology of Money",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$24.15",
+    "image": "https://picsum.photos/seed/book15/300/300"
+  },
+  {
+    "candidate": 16,
+    "name": "Rich Dad Poor Dad",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$25.22",
+    "image": "https://picsum.photos/seed/book16/300/300"
+  },
+  {
+    "candidate": 17,
+    "name": "The Alchemist",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$26.29",
+    "image": "https://picsum.photos/seed/book17/300/300"
+  },
+  {
+    "candidate": 18,
+    "name": "Dune",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$27.36",
+    "image": "https://picsum.photos/seed/book18/300/300"
+  },
+  {
+    "candidate": 19,
+    "name": "The Hobbit",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$28.43",
+    "image": "https://picsum.photos/seed/book19/300/300"
+  },
+  {
+    "candidate": 20,
+    "name": "1984",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$9.50",
+    "image": "https://picsum.photos/seed/book20/300/300"
+  },
+  {
+    "candidate": 21,
+    "name": "To Kill a Mockingbird",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$10.57",
+    "image": "https://picsum.photos/seed/book21/300/300"
+  },
+  {
+    "candidate": 22,
+    "name": "The Great Gatsby",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$11.64",
+    "image": "https://picsum.photos/seed/book22/300/300"
+  },
+  {
+    "candidate": 23,
+    "name": "Harry Potter and the Sorcerer's Stone",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$12.71",
+    "image": "https://picsum.photos/seed/book23/300/300"
+  },
+  {
+    "candidate": 24,
+    "name": "The Martian",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$13.78",
+    "image": "https://picsum.photos/seed/book24/300/300"
+  },
+  {
+    "candidate": 25,
+    "name": "Project Hail Mary",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$14.85",
+    "image": "https://picsum.photos/seed/book25/300/300"
+  },
+  {
+    "candidate": 26,
+    "name": "Educated",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$15.02",
+    "image": "https://picsum.photos/seed/book26/300/300"
+  },
+  {
+    "candidate": 27,
+    "name": "Becoming",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$16.09",
+    "image": "https://picsum.photos/seed/book27/300/300"
+  },
+  {
+    "candidate": 28,
+    "name": "The Subtle Art of Not Giving a F*ck",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$17.16",
+    "image": "https://picsum.photos/seed/book28/300/300"
+  },
+  {
+    "candidate": 29,
+    "name": "Start With Why",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$18.23",
+    "image": "https://picsum.photos/seed/book29/300/300"
+  },
+  {
+    "candidate": 30,
+    "name": "Good to Great",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$19.30",
+    "image": "https://picsum.photos/seed/book30/300/300"
+  },
+  {
+    "candidate": 31,
+    "name": "The Design of Everyday Things",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$20.37",
+    "image": "https://picsum.photos/seed/book31/300/300"
+  },
+  {
+    "candidate": 32,
+    "name": "Don't Make Me Think",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$21.44",
+    "image": "https://picsum.photos/seed/book32/300/300"
+  },
+  {
+    "candidate": 33,
+    "name": "Hooked",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$22.51",
+    "image": "https://picsum.photos/seed/book33/300/300"
+  },
+  {
+    "candidate": 34,
+    "name": "Rework",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$23.58",
+    "image": "https://picsum.photos/seed/book34/300/300"
+  },
+  {
+    "candidate": 35,
+    "name": "The Effective Engineer",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$24.65",
+    "image": "https://picsum.photos/seed/book35/300/300"
+  },
+  {
+    "candidate": 36,
+    "name": "System Design Interview",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$25.72",
+    "image": "https://picsum.photos/seed/book36/300/300"
+  },
+  {
+    "candidate": 37,
+    "name": "Cracking the Coding Interview",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$26.79",
+    "image": "https://picsum.photos/seed/book37/300/300"
+  },
+  {
+    "candidate": 38,
+    "name": "Grokking Algorithms",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$27.86",
+    "image": "https://picsum.photos/seed/book38/300/300"
+  },
+  {
+    "candidate": 39,
+    "name": "Data Science from Scratch",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$28.03",
+    "image": "https://picsum.photos/seed/book39/300/300"
+  },
+  {
+    "candidate": 40,
+    "name": "Storytelling with Data",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$9.10",
+    "image": "https://picsum.photos/seed/book40/300/300"
+  },
+  {
+    "candidate": 41,
+    "name": "The Manager's Path",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$10.17",
+    "image": "https://picsum.photos/seed/book41/300/300"
+  },
+  {
+    "candidate": 42,
+    "name": "Site Reliability Engineering",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$11.24",
+    "image": "https://picsum.photos/seed/book42/300/300"
+  },
+  {
+    "candidate": 43,
+    "name": "Refactoring",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$12.31",
+    "image": "https://picsum.photos/seed/book43/300/300"
+  },
+  {
+    "candidate": 44,
+    "name": "Domain-Driven Design",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$13.38",
+    "image": "https://picsum.photos/seed/book44/300/300"
+  },
+  {
+    "candidate": 45,
+    "name": "Microservices Patterns",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$14.45",
+    "image": "https://picsum.photos/seed/book45/300/300"
+  },
+  {
+    "candidate": 46,
+    "name": "Building Microservices",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$15.52",
+    "image": "https://picsum.photos/seed/book46/300/300"
+  },
+  {
+    "candidate": 47,
+    "name": "Kubernetes Up & Running",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$16.59",
+    "image": "https://picsum.photos/seed/book47/300/300"
+  },
+  {
+    "candidate": 48,
+    "name": "Learning SQL",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$17.66",
+    "image": "https://picsum.photos/seed/book48/300/300"
+  },
+  {
+    "candidate": 49,
+    "name": "SQL Cookbook",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$18.73",
+    "image": "https://picsum.photos/seed/book49/300/300"
+  },
+  {
+    "candidate": 50,
+    "name": "Database Internals",
+    "category": "Books",
+    "brand": "Book",
+    "price": "$19.80",
+    "image": "https://picsum.photos/seed/book50/300/300"
+  },
+  {
+    "candidate": 51,
+    "name": "Sony WH-1000XM5 Wireless Headphones",
+    "category": "Electronics",
+    "brand": "Sony",
+    "price": "$80.33",
+    "image": "https://picsum.photos/seed/elec51/300/300"
+  },
+  {
+    "candidate": 52,
+    "name": "Apple AirPods Pro 2",
+    "category": "Electronics",
+    "brand": "Apple",
+    "price": "$81.46",
+    "image": "https://picsum.photos/seed/elec52/300/300"
+  },
+  {
+    "candidate": 53,
+    "name": "Anker 65W GaN Charger",
+    "category": "Electronics",
+    "brand": "Anker",
+    "price": "$82.59",
+    "image": "https://picsum.photos/seed/elec53/300/300"
+  },
+  {
+    "candidate": 54,
+    "name": "Logitech MX Master 3S Mouse",
+    "category": "Electronics",
+    "brand": "Logitech",
+    "price": "$83.72",
+    "image": "https://picsum.photos/seed/elec54/300/300"
+  },
+  {
+    "candidate": 55,
+    "name": "Samsung T7 Portable SSD 1TB",
+    "category": "Electronics",
+    "brand": "Samsung",
+    "price": "$84.85",
+    "image": "https://picsum.photos/seed/elec55/300/300"
+  },
+  {
+    "candidate": 56,
+    "name": "Kindle Paperwhite 11th Gen",
+    "category": "Electronics",
+    "brand": "Kindle",
+    "price": "$85.08",
+    "image": "https://picsum.photos/seed/elec56/300/300"
+  },
+  {
+    "candidate": 57,
+    "name": "Apple iPad Air",
+    "category": "Electronics",
+    "brand": "Apple",
+    "price": "$86.21",
+    "image": "https://picsum.photos/seed/elec57/300/300"
+  },
+  {
+    "candidate": 58,
+    "name": "SanDisk Extreme microSD 256GB",
+    "category": "Electronics",
+    "brand": "SanDisk",
+    "price": "$87.34",
+    "image": "https://picsum.photos/seed/elec58/300/300"
+  },
+  {
+    "candidate": 59,
+    "name": "Raspberry Pi 4 Model B",
+    "category": "Electronics",
+    "brand": "Raspberry",
+    "price": "$88.47",
+    "image": "https://picsum.photos/seed/elec59/300/300"
+  },
+  {
+    "candidate": 60,
+    "name": "TP-Link WiFi 6 Router",
+    "category": "Electronics",
+    "brand": "TP-Link",
+    "price": "$89.60",
+    "image": "https://picsum.photos/seed/elec60/300/300"
+  },
+  {
+    "candidate": 61,
+    "name": "Keychron K2 Mechanical Keyboard",
+    "category": "Electronics",
+    "brand": "Keychron",
+    "price": "$90.73",
+    "image": "https://picsum.photos/seed/elec61/300/300"
+  },
+  {
+    "candidate": 62,
+    "name": "LG 27-inch 4K Monitor",
+    "category": "Electronics",
+    "brand": "LG",
+    "price": "$91.86",
+    "image": "https://picsum.photos/seed/elec62/300/300"
+  },
+  {
+    "candidate": 63,
+    "name": "JBL Flip 6 Bluetooth Speaker",
+    "category": "Electronics",
+    "brand": "JBL",
+    "price": "$92.09",
+    "image": "https://picsum.photos/seed/elec63/300/300"
+  },
+  {
+    "candidate": 64,
+    "name": "GoPro HERO12 Black",
+    "category": "Electronics",
+    "brand": "GoPro",
+    "price": "$93.22",
+    "image": "https://picsum.photos/seed/elec64/300/300"
+  },
+  {
+    "candidate": 65,
+    "name": "Philips Hue Smart Bulb",
+    "category": "Electronics",
+    "brand": "Philips",
+    "price": "$94.35",
+    "image": "https://picsum.photos/seed/elec65/300/300"
+  },
+  {
+    "candidate": 66,
+    "name": "Echo Dot 5th Gen",
+    "category": "Electronics",
+    "brand": "Echo",
+    "price": "$95.48",
+    "image": "https://picsum.photos/seed/elec66/300/300"
+  },
+  {
+    "candidate": 67,
+    "name": "Google Nest Mini",
+    "category": "Electronics",
+    "brand": "Google",
+    "price": "$96.61",
+    "image": "https://picsum.photos/seed/elec67/300/300"
+  },
+  {
+    "candidate": 68,
+    "name": "Samsung Galaxy Tab S9",
+    "category": "Electronics",
+    "brand": "Samsung",
+    "price": "$97.74",
+    "image": "https://picsum.photos/seed/elec68/300/300"
+  },
+  {
+    "candidate": 69,
+    "name": "ASUS ROG Gaming Mouse",
+    "category": "Electronics",
+    "brand": "ASUS",
+    "price": "$98.87",
+    "image": "https://picsum.photos/seed/elec69/300/300"
+  },
+  {
+    "candidate": 70,
+    "name": "WD My Passport 2TB",
+    "category": "Electronics",
+    "brand": "WD",
+    "price": "$99.10",
+    "image": "https://picsum.photos/seed/elec70/300/300"
+  },
+  {
+    "candidate": 71,
+    "name": "Canon EOS M50 Camera",
+    "category": "Electronics",
+    "brand": "Canon",
+    "price": "$100.23",
+    "image": "https://picsum.photos/seed/elec71/300/300"
+  },
+  {
+    "candidate": 72,
+    "name": "DJI Mini 3 Drone",
+    "category": "Electronics",
+    "brand": "DJI",
+    "price": "$101.36",
+    "image": "https://picsum.photos/seed/elec72/300/300"
+  },
+  {
+    "candidate": 73,
+    "name": "Anker PowerCore 20000mAh",
+    "category": "Electronics",
+    "brand": "Anker",
+    "price": "$102.49",
+    "image": "https://picsum.photos/seed/elec73/300/300"
+  },
+  {
+    "candidate": 74,
+    "name": "Bose QuietComfort Earbuds",
+    "category": "Electronics",
+    "brand": "Bose",
+    "price": "$103.62",
+    "image": "https://picsum.photos/seed/elec74/300/300"
+  },
+  {
+    "candidate": 75,
+    "name": "Dell USB-C Hub",
+    "category": "Electronics",
+    "brand": "Dell",
+    "price": "$104.75",
+    "image": "https://picsum.photos/seed/elec75/300/300"
+  },
+  {
+    "candidate": 76,
+    "name": "Seagate 4TB External HDD",
+    "category": "Electronics",
+    "brand": "Seagate",
+    "price": "$105.88",
+    "image": "https://picsum.photos/seed/elec76/300/300"
+  },
+  {
+    "candidate": 77,
+    "name": "Fitbit Charge 6",
+    "category": "Electronics",
+    "brand": "Fitbit",
+    "price": "$106.11",
+    "image": "https://picsum.photos/seed/elec77/300/300"
+  },
+  {
+    "candidate": 78,
+    "name": "Xiaomi Smart Band 8",
+    "category": "Electronics",
+    "brand": "Xiaomi",
+    "price": "$107.24",
+    "image": "https://picsum.photos/seed/elec78/300/300"
+  },
+  {
+    "candidate": 79,
+    "name": "Garmin Forerunner 55",
+    "category": "Electronics",
+    "brand": "Garmin",
+    "price": "$108.37",
+    "image": "https://picsum.photos/seed/elec79/300/300"
+  },
+  {
+    "candidate": 80,
+    "name": "Apple Watch SE",
+    "category": "Electronics",
+    "brand": "Apple",
+    "price": "$109.50",
+    "image": "https://picsum.photos/seed/elec80/300/300"
+  },
+  {
+    "candidate": 81,
+    "name": "Nintendo Switch OLED",
+    "category": "Electronics",
+    "brand": "Nintendo",
+    "price": "$110.63",
+    "image": "https://picsum.photos/seed/elec81/300/300"
+  },
+  {
+    "candidate": 82,
+    "name": "Sony PlayStation 5 DualSense",
+    "category": "Electronics",
+    "brand": "Sony",
+    "price": "$111.76",
+    "image": "https://picsum.photos/seed/elec82/300/300"
+  },
+  {
+    "candidate": 83,
+    "name": "Xbox Wireless Controller",
+    "category": "Electronics",
+    "brand": "Xbox",
+    "price": "$112.89",
+    "image": "https://picsum.photos/seed/elec83/300/300"
+  },
+  {
+    "candidate": 84,
+    "name": "Elgato Stream Deck MK.2",
+    "category": "Electronics",
+    "brand": "Elgato",
+    "price": "$113.12",
+    "image": "https://picsum.photos/seed/elec84/300/300"
+  },
+  {
+    "candidate": 85,
+    "name": "Blue Yeti USB Microphone",
+    "category": "Electronics",
+    "brand": "Blue",
+    "price": "$114.25",
+    "image": "https://picsum.photos/seed/elec85/300/300"
+  },
+  {
+    "candidate": 86,
+    "name": "Roku Streaming Stick 4K",
+    "category": "Electronics",
+    "brand": "Roku",
+    "price": "$115.38",
+    "image": "https://picsum.photos/seed/elec86/300/300"
+  },
+  {
+    "candidate": 87,
+    "name": "Fire TV Stick 4K Max",
+    "category": "Electronics",
+    "brand": "Fire",
+    "price": "$116.51",
+    "image": "https://picsum.photos/seed/elec87/300/300"
+  },
+  {
+    "candidate": 88,
+    "name": "Logitech C920 Webcam",
+    "category": "Electronics",
+    "brand": "Logitech",
+    "price": "$117.64",
+    "image": "https://picsum.photos/seed/elec88/300/300"
+  },
+  {
+    "candidate": 89,
+    "name": "Samsung 980 PRO NVMe SSD",
+    "category": "Electronics",
+    "brand": "Samsung",
+    "price": "$118.77",
+    "image": "https://picsum.photos/seed/elec89/300/300"
+  },
+  {
+    "candidate": 90,
+    "name": "Crucial MX500 1TB SSD",
+    "category": "Electronics",
+    "brand": "Crucial",
+    "price": "$119.00",
+    "image": "https://picsum.photos/seed/elec90/300/300"
+  },
+  {
+    "candidate": 91,
+    "name": "ASUS RT-AX86U Router",
+    "category": "Electronics",
+    "brand": "ASUS",
+    "price": "$120.13",
+    "image": "https://picsum.photos/seed/elec91/300/300"
+  },
+  {
+    "candidate": 92,
+    "name": "Ubiquiti UniFi AP",
+    "category": "Electronics",
+    "brand": "Ubiquiti",
+    "price": "$121.26",
+    "image": "https://picsum.photos/seed/elec92/300/300"
+  },
+  {
+    "candidate": 93,
+    "name": "Tile Mate Tracker",
+    "category": "Electronics",
+    "brand": "Tile",
+    "price": "$122.39",
+    "image": "https://picsum.photos/seed/elec93/300/300"
+  },
+  {
+    "candidate": 94,
+    "name": "Belkin MagSafe Charger",
+    "category": "Electronics",
+    "brand": "Belkin",
+    "price": "$123.52",
+    "image": "https://picsum.photos/seed/elec94/300/300"
+  },
+  {
+    "candidate": 95,
+    "name": "Baseus USB-C Cable 100W",
+    "category": "Electronics",
+    "brand": "Baseus",
+    "price": "$124.65",
+    "image": "https://picsum.photos/seed/elec95/300/300"
+  },
+  {
+    "candidate": 96,
+    "name": "Anker Soundcore Liberty 4",
+    "category": "Electronics",
+    "brand": "Anker",
+    "price": "$125.78",
+    "image": "https://picsum.photos/seed/elec96/300/300"
+  },
+  {
+    "candidate": 97,
+    "name": "Sony WF-1000XM5 Earbuds",
+    "category": "Electronics",
+    "brand": "Sony",
+    "price": "$126.01",
+    "image": "https://picsum.photos/seed/elec97/300/300"
+  },
+  {
+    "candidate": 98,
+    "name": "Lenovo ThinkPad Dock",
+    "category": "Electronics",
+    "brand": "Lenovo",
+    "price": "$127.14",
+    "image": "https://picsum.photos/seed/elec98/300/300"
+  },
+  {
+    "candidate": 99,
+    "name": "HP LaserJet Printer",
+    "category": "Electronics",
+    "brand": "HP",
+    "price": "$128.27",
+    "image": "https://picsum.photos/seed/elec99/300/300"
+  },
+  {
+    "candidate": 100,
+    "name": "Epson EcoTank Printer",
+    "category": "Electronics",
+    "brand": "Epson",
+    "price": "$129.40",
+    "image": "https://picsum.photos/seed/elec100/300/300"
+  }
+]
