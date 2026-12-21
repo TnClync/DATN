@@ -1,0 +1,31 @@
+{
+  "chosen_model": "early_mlp_clean",
+  "task": "Books+Electronics 1+100 rerank (ALS + SASRec)",
+  "inputs": {
+    "als_scores": "float16 [N,101] (candidate 0 = ground truth)",
+    "sasrec_scores": "float16 [N,101]"
+  },
+  "features_6": ["sas_z", "als_z", "sas_rank", "als_rank", "sas_rank-als_rank", "sas_rank*als_rank"],
+  "model": {
+    "type": "MLP",
+    "arch": "Linear(6,32)->GELU->Linear(32,1)",
+    "state_dict": "early_mlp_clean_state.pt"
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 5,
+    "seed": 42,
+    "fit_on": "full val (2,428,022 users)",
+    "scored_on": "full test (2,428,022 users) once"
+  },
+  "metrics_test_clean": {"HR@10": 0.764086, "NDCG@10": 0.579414, "MRR": 0.530855},
+  "ci95_ndcg10_vs_zscore_static": [0.02699, 0.02738],
+  "required_big_artifacts_not_in_git": [
+    "Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt",
+    "Kaggle/models/als_implicit_cpu/als_user_factors_aligned.npy",
+    "Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy",
+    "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz"
+  ]
+}
