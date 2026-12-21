@@ -1,810 +1,1013 @@
 [
   {
+    "name": "First International Digital irock! 300W Car FM Modulator iRock",
+    "category": "Electronics",
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31QHJ1N3T2L.jpg",
+    "asin": "B00006BAKJ",
     "candidate": 0,
-    "name": "Ground Truth Product (đúng)",
-    "category": "Ground Truth",
-    "brand": "Target",
-    "price": "-",
-    "image": ""
+    "category_label": "Ground Truth"
   },
   {
-    "candidate": 1,
-    "name": "Atomic Habits",
+    "name": "A Year Of Hope & Inspiration - By Deborah Mori 2018 Mini Calendar",
     "category": "Books",
-    "brand": "Book",
-    "price": "$10.07",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/515G7FSakgL.jpg",
+    "asin": "1531902073",
+    "candidate": 1
   },
   {
-    "candidate": 2,
-    "name": "Deep Work",
+    "name": "The Ultimate Hiker39;s Gear Guide by Andrew Skurka National Geographic",
     "category": "Books",
-    "brand": "Book",
-    "price": "$11.14",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31RyRL%2BcnFL.jpg",
+    "asin": "1426209207",
+    "candidate": 2
   },
   {
-    "candidate": 3,
-    "name": "Clean Code",
+    "name": "Mind Benders Book 1 (Grades PreK-K) The Critical Thinking",
     "category": "Books",
-    "brand": "Book",
-    "price": "$12.21",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51gbspo1OKL.jpg",
+    "asin": "0894558722",
+    "candidate": 3
   },
   {
-    "candidate": 4,
-    "name": "The Pragmatic Programmer",
+    "name": "GameMastery Face Cards: Rise of the Runelords Adventure Path Paizo",
     "category": "Books",
-    "brand": "Book",
-    "price": "$13.28",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51b4HlCn7XL.jpg",
+    "asin": "1601254423",
+    "candidate": 4
   },
   {
-    "candidate": 5,
-    "name": "Designing Data-Intensive Applications",
+    "name": "Talisman: Reaper Expansion Games Workshop",
     "category": "Books",
-    "brand": "Book",
-    "price": "$14.35",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31ugaUTLRRL.jpg",
+    "asin": "158994464X",
+    "candidate": 5
   },
   {
-    "candidate": 6,
-    "name": "Introduction to Algorithms",
+    "name": "RMC Classic United States USA and World Wall Map Set (Laminated)",
     "category": "Books",
-    "brand": "Book",
-    "price": "$15.42",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51yPNyPEKcL.jpg",
+    "asin": "B01D1T9NP4",
+    "candidate": 6
   },
   {
-    "candidate": 7,
-    "name": "Machine Learning Yearning",
+    "name": "The Butterfly Alphabet (tr Pb) Butterfly Alphabet",
     "category": "Books",
-    "brand": "Book",
-    "price": "$16.49",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51GX9zkDYJL.jpg",
+    "asin": "0439079470",
+    "candidate": 7
   },
   {
-    "candidate": 8,
-    "name": "Hands-On Machine Learning",
+    "name": "Moleskine 2015 Mickey Mouse Limited Edition Weekly Planner, 12 Month,",
     "category": "Books",
-    "brand": "Book",
-    "price": "$17.56",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31Vv-T%2BFF0L.jpg",
+    "asin": "8867323156",
+    "candidate": 8
   },
   {
-    "candidate": 9,
-    "name": "Python Crash Course",
+    "name": "I Can Learn To Read Collection: Level A Scholastic",
     "category": "Books",
-    "brand": "Book",
-    "price": "$18.63",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51-MnnCglDL.jpg",
+    "asin": "0545682533",
+    "candidate": 9
   },
   {
-    "candidate": 10,
-    "name": "Fluent Python",
+    "name": "A Moment to Love: A Whistle Stop Romance, book 1 (Volume 1) Babebay",
     "category": "Books",
-    "brand": "Book",
-    "price": "$19.70",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/61YWhVtKNKL.jpg",
+    "asin": "1942680015",
+    "candidate": 10
   },
   {
-    "candidate": 11,
-    "name": "The Lean Startup",
+    "name": "Celebrate with Fondant Wilton",
     "category": "Books",
-    "brand": "Book",
-    "price": "$20.77",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41DTG5hGwdL.jpg",
+    "asin": "0912696257",
+    "candidate": 11
   },
   {
-    "candidate": 12,
-    "name": "Zero to One",
+    "name": "When I Feel Scared (Way I Feel Books) Albert Whitman & Co",
     "category": "Books",
-    "brand": "Book",
-    "price": "$21.84",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31pa0pH-QbL.jpg",
+    "asin": "0807589004",
+    "candidate": 12
   },
   {
-    "candidate": 13,
-    "name": "Sapiens",
+    "name": "National Geographic: Middle East Classic Wall Map - Laminated (30.25",
     "category": "Books",
-    "brand": "Book",
-    "price": "$22.01",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/61vACuaqGJL.jpg",
+    "asin": "0792250222",
+    "candidate": 13
   },
   {
-    "candidate": 14,
-    "name": "Thinking, Fast and Slow",
+    "name": "Alfred Suzuki Violin School Violin Part & CD Volume 4 Alfred",
     "category": "Books",
-    "brand": "Book",
-    "price": "$23.08",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41oT%2BblgZuL.jpg",
+    "asin": "B0027PGL3Q",
+    "candidate": 14
   },
   {
-    "candidate": 15,
-    "name": "The Psychology of Money",
+    "name": "Rory's Fortune Macdonald & Janes's",
     "category": "Books",
-    "brand": "Book",
-    "price": "$24.15",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/61NDxlGyO2L.jpg",
+    "asin": "035611998X",
+    "candidate": 15
   },
   {
-    "candidate": 16,
-    "name": "Rich Dad Poor Dad",
+    "name": "F&W Publications Scrapbooking Your Wedding F&W Publications",
     "category": "Books",
-    "brand": "Book",
-    "price": "$25.22",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51QPW8V6QYL.jpg",
+    "asin": "1892127466",
+    "candidate": 16
   },
   {
-    "candidate": 17,
-    "name": "The Alchemist",
+    "name": "Postcards from Ed Alpen",
     "category": "Books",
-    "brand": "Book",
-    "price": "$26.29",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31fGCf%2BCOBL.jpg",
+    "asin": "1571312846",
+    "candidate": 17
   },
   {
-    "candidate": 18,
-    "name": "Dune",
+    "name": "Disney Moana Hearts and Heroes (Sticker Scenes & Coloring Book)",
     "category": "Books",
-    "brand": "Book",
-    "price": "$27.36",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51TbWgqkKyL.jpg",
+    "asin": "147485267X",
+    "candidate": 18
   },
   {
-    "candidate": 19,
-    "name": "The Hobbit",
+    "name": "Moleskine 2015 Weekly Planner, Horizontal, 12 Month, Large, Black,",
     "category": "Books",
-    "brand": "Book",
-    "price": "$28.43",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31jkott5sbL.jpg",
+    "asin": "8867322389",
+    "candidate": 19
   },
   {
-    "candidate": 20,
-    "name": "1984",
+    "name": "Stackpole Books Paddling Pennsylvania Guide Book Stackpole Books",
     "category": "Books",
-    "brand": "Book",
-    "price": "$9.50",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31QSn4IsUGL.jpg",
+    "asin": "0811736261",
+    "candidate": 20
   },
   {
-    "candidate": 21,
-    "name": "To Kill a Mockingbird",
+    "name": "The Shrinky Dinks Book Klutz",
     "category": "Books",
-    "brand": "Book",
-    "price": "$10.57",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/417HsuO3-nL.jpg",
+    "asin": "1570544077",
+    "candidate": 21
   },
   {
-    "candidate": 22,
-    "name": "The Great Gatsby",
+    "name": "Ball Blue Book : Easy Guide to Tasty, Thrifty Home Canning and",
     "category": "Books",
-    "brand": "Book",
-    "price": "$11.64",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51Us%2BYP1jCL.jpg",
+    "asin": "B00157RY06",
+    "candidate": 22
   },
   {
-    "candidate": 23,
-    "name": "Harry Potter and the Sorcerer's Stone",
+    "name": "Shih Tzu Calendar 2017 - Dog Breed Calendars - 2016 - 2017 wall",
     "category": "Books",
-    "brand": "Book",
-    "price": "$12.71",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/61ACJX%2BTEQL.jpg",
+    "asin": "1782086161",
+    "candidate": 23
   },
   {
-    "candidate": 24,
-    "name": "The Martian",
+    "name": "Alaskan Travels: Far Flung Tales of Love and Adventure W.W. Norton &",
     "category": "Books",
-    "brand": "Book",
-    "price": "$13.78",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31OC3zDwTRL.jpg",
+    "asin": "1611455030",
+    "candidate": 24
   },
   {
-    "candidate": 25,
-    "name": "Project Hail Mary",
+    "name": "Essential Survival Skills - Key Techniques For The Great Outdoors",
     "category": "Books",
-    "brand": "Book",
-    "price": "$14.85",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31vlqyHqJQL.jpg",
+    "asin": "0756659981",
+    "candidate": 25
   },
   {
-    "candidate": 26,
-    "name": "Educated",
+    "name": "Spectrum Science, Grade 8 Carson-Dellosa",
     "category": "Books",
-    "brand": "Book",
-    "price": "$15.02",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51T0ESLCY6L.jpg",
+    "asin": "1483811727",
+    "candidate": 26
   },
   {
-    "candidate": 27,
-    "name": "Becoming",
+    "name": "Klutz Nail Style Studio Book Kit Klutz",
     "category": "Books",
-    "brand": "Book",
-    "price": "$16.09",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41NHmdo89IL.jpg",
+    "asin": "0545561639",
+    "candidate": 27
   },
   {
-    "candidate": 28,
-    "name": "The Subtle Art of Not Giving a F*ck",
+    "name": "The BIG Book on the Gastric Bypass: Everything You Need To Know To",
     "category": "Books",
-    "brand": "Book",
-    "price": "$17.16",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31KE8rdId3L.jpg",
+    "asin": "0988388251",
+    "candidate": 28
   },
   {
-    "candidate": 29,
-    "name": "Start With Why",
+    "name": "Gun Laws By State - 2012 Edition (Reciprocity and Gun Laws Quick",
     "category": "Books",
-    "brand": "Book",
-    "price": "$18.23",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41evsqElRuL.jpg",
+    "asin": "0985498420",
+    "candidate": 29
   },
   {
-    "candidate": 30,
-    "name": "Good to Great",
+    "name": "Hawke39;s Special Forces Survival Handbook Perseus/Publishers Group",
     "category": "Books",
-    "brand": "Book",
-    "price": "$19.30",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/411SxZLNnEL.jpg",
+    "asin": "0762440643",
+    "candidate": 30
   },
   {
-    "candidate": 31,
-    "name": "The Design of Everyday Things",
+    "name": "MindWare Grid Perplexors: Level D MindWare",
     "category": "Books",
-    "brand": "Book",
-    "price": "$20.37",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/613aNjk5UkL.jpg",
+    "asin": "1933054085",
+    "candidate": 31
   },
   {
-    "candidate": 32,
-    "name": "Don't Make Me Think",
+    "name": "Spectrum Science, Grade 4 Carson-Dellosa",
     "category": "Books",
-    "brand": "Book",
-    "price": "$21.44",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51qK53pq3jL.jpg",
+    "asin": "1483811689",
+    "candidate": 32
   },
   {
-    "candidate": 33,
-    "name": "Hooked",
+    "name": "Homier Blue Color Linen Blend Decorative Pillow Cover Throw Cushion",
     "category": "Books",
-    "brand": "Book",
-    "price": "$22.51",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/71oVZFgB09L.jpg",
+    "asin": "B01884CB74",
+    "candidate": 33
   },
   {
-    "candidate": 34,
-    "name": "Rework",
+    "name": "Moleskine 2014 Peanuts Limited Edition Weekly Planner+Notes, 12",
     "category": "Books",
-    "brand": "Book",
-    "price": "$23.58",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31r2KmKGotL.jpg",
+    "asin": "8866137464",
+    "candidate": 34
   },
   {
-    "candidate": 35,
-    "name": "The Effective Engineer",
+    "name": "Navillus Press 100 Hikes/Travel Guide Central Oregon Cascades",
     "category": "Books",
-    "brand": "Book",
-    "price": "$24.65",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/313VhhnNeuL.jpg",
+    "asin": "0981570178",
+    "candidate": 35
   },
   {
-    "candidate": 36,
-    "name": "System Design Interview",
+    "name": "National Geographic Guide to National Parks of the United States",
     "category": "Books",
-    "brand": "Book",
-    "price": "$25.72",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31L6aJrr7KL.jpg",
+    "asin": "1426208693",
+    "candidate": 36
   },
   {
-    "candidate": 37,
-    "name": "Cracking the Coding Interview",
+    "name": "Moleskine 2014 Weekly Planner, Horizontal, 12 Month, Large, Black,",
     "category": "Books",
-    "brand": "Book",
-    "price": "$26.79",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31M2OSnj6jL.jpg",
+    "asin": "8866135674",
+    "candidate": 37
   },
   {
-    "candidate": 38,
-    "name": "Grokking Algorithms",
+    "name": "Pink Floyd Guitar Tab Anthology Alfred",
     "category": "Books",
-    "brand": "Book",
-    "price": "$27.86",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31HRpb%2B5b5L.jpg",
+    "asin": "8882917533",
+    "candidate": 38
   },
   {
-    "candidate": 39,
-    "name": "Data Science from Scratch",
+    "name": "Moleskine 2013 Daily Planner, 12 Month, Large, Black, Hard Cover (5 x",
     "category": "Books",
-    "brand": "Book",
-    "price": "$28.03",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31JOaR5uIzL.jpg",
+    "asin": "8866131105",
+    "candidate": 39
   },
   {
-    "candidate": 40,
-    "name": "Storytelling with Data",
+    "name": "Navillus Press 100 Hikes/Travel Guide Southern Oregon Navillus Press",
     "category": "Books",
-    "brand": "Book",
-    "price": "$9.10",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31uothkv49L.jpg",
+    "asin": "0981570135",
+    "candidate": 40
   },
   {
-    "candidate": 41,
-    "name": "The Manager's Path",
+    "name": "Simplicity: Inspirations For A Simpler Life By Deborah Dewit 2018",
     "category": "Books",
-    "brand": "Book",
-    "price": "$10.17",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51chlCiPS9L.jpg",
+    "asin": "1531902022",
+    "candidate": 41
   },
   {
-    "candidate": 42,
-    "name": "Site Reliability Engineering",
+    "name": "Wilderness Press Day and Section Hikes Pacific Crest Trail: Southern",
     "category": "Books",
-    "brand": "Book",
-    "price": "$11.24",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41eBlJxxHpL.jpg",
+    "asin": "0899976840",
+    "candidate": 42
   },
   {
-    "candidate": 43,
-    "name": "Refactoring",
+    "name": "25 Complex Text Passages to Meet the Common Core: Literature and",
     "category": "Books",
-    "brand": "Book",
-    "price": "$12.31",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51pxPoNv13L.jpg",
+    "asin": "0545577098",
+    "candidate": 43
   },
   {
-    "candidate": 44,
-    "name": "Domain-Driven Design",
+    "name": "Stackpole Books A Child39;s Walk in the Wilderness: An 8-Year-Old Boy",
     "category": "Books",
-    "brand": "Book",
-    "price": "$13.38",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31UFecu5-FL.jpg",
+    "asin": "0811711781",
+    "candidate": 44
   },
   {
-    "candidate": 45,
-    "name": "Microservices Patterns",
+    "name": "Beyonc? 2015 Calendar 12 x 12in BrownTrout Publishers",
     "category": "Books",
-    "brand": "Book",
-    "price": "$14.45",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51zxKqL3a%2BL.jpg",
+    "asin": "1465035400",
+    "candidate": 45
   },
   {
-    "candidate": 46,
-    "name": "Building Microservices",
+    "name": "Moleskine Reporter Notebook, Pocket, Squared, Black, Hard Cover (3.5",
     "category": "Books",
-    "brand": "Book",
-    "price": "$15.52",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51VjapBN61L.jpg",
+    "asin": "8883705491",
+    "candidate": 46
   },
   {
-    "candidate": 47,
-    "name": "Kubernetes Up & Running",
+    "name": "Big Bubbles Book Kit- Klutz",
     "category": "Books",
-    "brand": "Book",
-    "price": "$16.59",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51WI1CaftIL.jpg",
+    "asin": "1570542570",
+    "candidate": 47
   },
   {
-    "candidate": 48,
-    "name": "Learning SQL",
+    "name": "Reusable Sticker Pad - Habitats Melissa & Doug",
     "category": "Books",
-    "brand": "Book",
-    "price": "$17.66",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51iXsWXdIEL.jpg",
+    "asin": "1223062570",
+    "candidate": 48
   },
   {
-    "candidate": 49,
-    "name": "SQL Cookbook",
+    "name": "The Superhero Starter Kit (Chicken Socks) Klutz",
     "category": "Books",
-    "brand": "Book",
-    "price": "$18.73",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/516UU8fmhyL.jpg",
+    "asin": "159174248X",
+    "candidate": 49
   },
   {
-    "candidate": 50,
-    "name": "Database Internals",
+    "name": "Klutz Safety Pin Bracelets Klutz",
     "category": "Books",
-    "brand": "Book",
-    "price": "$19.80",
-    "image": ""
+    "subcategory": "Books",
+    "brand": "Books",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51wndJnD8jL.jpg",
+    "asin": "1591749328",
+    "candidate": 50
   },
   {
-    "candidate": 51,
-    "name": "Sony WH-1000XM5 Wireless Headphones",
+    "name": "Logitech Internet Navigator Keyboard Logitech",
     "category": "Electronics",
-    "brand": "Sony",
-    "price": "$80.33",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/216FWVPVHSL.jpg",
+    "asin": "B00006HMPG",
+    "candidate": 51
   },
   {
-    "candidate": 52,
-    "name": "Apple AirPods Pro 2",
+    "name": "Global Marketing Partners Virtually Indestructible Keyboard",
     "category": "Electronics",
-    "brand": "Apple",
-    "price": "$81.46",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41931KQ0WVL.jpg",
+    "asin": "B00006B70Q",
+    "candidate": 52
   },
   {
-    "candidate": 53,
-    "name": "Anker 65W GaN Charger",
+    "name": "Cisco-Linksys BEFVP41 EtherFast Cable/DSL VPN Router with 4-Port",
     "category": "Electronics",
-    "brand": "Anker",
-    "price": "$82.59",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41GRXX11SML.jpg",
+    "asin": "B00005Y7DQ",
+    "candidate": 53
   },
   {
-    "candidate": 54,
-    "name": "Logitech MX Master 3S Mouse",
+    "name": "Bose MediaMate Computer Speakers - Computer Gray Bose",
     "category": "Electronics",
-    "brand": "Logitech",
-    "price": "$83.72",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/21MBPF0Z6NL.jpg",
+    "asin": "B00006AL0S",
+    "candidate": 54
   },
   {
-    "candidate": 55,
-    "name": "Samsung T7 Portable SSD 1TB",
+    "name": "Olympus Camedia D-370 1.2MP Digital Camera Value Package Olympus",
     "category": "Electronics",
-    "brand": "Samsung",
-    "price": "$84.85",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41W18XBE68L.jpg",
+    "asin": "B00005QCTX",
+    "candidate": 55
   },
   {
-    "candidate": 56,
-    "name": "Kindle Paperwhite 11th Gen",
+    "name": "Sony DSCF707 Cyber-shot 5MP Digital Still Camera w/ 5x Optical Zoom",
     "category": "Electronics",
-    "brand": "Kindle",
-    "price": "$85.08",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/410RPXECBFL.jpg",
+    "asin": "B00005UKBD",
+    "candidate": 56
   },
   {
-    "candidate": 57,
-    "name": "Apple iPad Air",
+    "name": "Monster I400MKII-2M 400 Series Mark II RCA Stereo Cables (2 meters)",
     "category": "Electronics",
-    "brand": "Apple",
-    "price": "$86.21",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41Y9VEDND2L.jpg",
+    "asin": "B00003CW9S",
+    "candidate": 57
   },
   {
-    "candidate": 58,
-    "name": "SanDisk Extreme microSD 256GB",
+    "name": "Fujifilm FinePix F601 3MP (SCCD) Digital Camera w/ 3x Optical Zoom",
     "category": "Electronics",
-    "brand": "SanDisk",
-    "price": "$87.34",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/415WAYAVZXL.jpg",
+    "asin": "B0000669B2",
+    "candidate": 58
   },
   {
-    "candidate": 59,
-    "name": "Raspberry Pi 4 Model B",
+    "name": "Apple iPod 10 GB White M8740LL/A (2nd Generation) (Discontinued by",
     "category": "Electronics",
-    "brand": "Raspberry",
-    "price": "$88.47",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41iKRlxJrbL.jpg",
+    "asin": "B00006FDR5",
+    "candidate": 59
   },
   {
-    "candidate": 60,
-    "name": "TP-Link WiFi 6 Router",
+    "name": "Microsoft Multimedia Keyboard Microsoft",
     "category": "Electronics",
-    "brand": "TP-Link",
-    "price": "$89.60",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41GMVGDYQGL.jpg",
+    "asin": "B00006D2LI",
+    "candidate": 60
   },
   {
-    "candidate": 61,
-    "name": "Keychron K2 Mechanical Keyboard",
+    "name": "Case Logic CT-6 Self Attaching Cable Ties (Assorted Colors) Case Logic",
     "category": "Electronics",
-    "brand": "Keychron",
-    "price": "$90.73",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51dCcL%2B2r1L.jpg",
+    "asin": "B00004TZF9",
+    "candidate": 61
   },
   {
-    "candidate": 62,
-    "name": "LG 27-inch 4K Monitor",
+    "name": "American Anko VM-1 AVB USB Vibration Mouse American Anko",
     "category": "Electronics",
-    "brand": "LG",
-    "price": "$91.86",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/318CXVT9ZTL.jpg",
+    "asin": "B00005PJMQ",
+    "candidate": 62
   },
   {
-    "candidate": 63,
-    "name": "JBL Flip 6 Bluetooth Speaker",
+    "name": "Microsoft Wireless Optical Desktop - ( K48-00001 ) Microsoft",
     "category": "Electronics",
-    "brand": "JBL",
-    "price": "$92.09",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51DT94BS3NL.jpg",
+    "asin": "B00006D2L3",
+    "candidate": 63
   },
   {
-    "candidate": 64,
-    "name": "GoPro HERO12 Black",
+    "name": "ATI All-In-Wonder 9800 Pro 128 MB 8X AGP Graphics Card ATI",
     "category": "Electronics",
-    "brand": "GoPro",
-    "price": "$93.22",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41RXWBJHFQL.jpg",
+    "asin": "B0000AINE1",
+    "candidate": 64
   },
   {
-    "candidate": 65,
-    "name": "Philips Hue Smart Bulb",
+    "name": "Koss SportaPro Stereo Headphones Koss",
     "category": "Electronics",
-    "brand": "Philips",
-    "price": "$94.35",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51IfOOTMHzL.jpg",
+    "asin": "B00001P505",
+    "candidate": 65
   },
   {
-    "candidate": 66,
-    "name": "Echo Dot 5th Gen",
+    "name": "Cisco-Linksys PCM200 EtherFast 10/100 32-Bit Integrated CardBus PC",
     "category": "Electronics",
-    "brand": "Echo",
-    "price": "$95.48",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/412Y80YMSML.jpg",
+    "asin": "B00004XRDO",
+    "candidate": 66
   },
   {
-    "candidate": 67,
-    "name": "Google Nest Mini",
+    "name": "Sennheiser HD500 Open Fusion Full-Size Headphones (Black)",
     "category": "Electronics",
-    "brand": "Google",
-    "price": "$96.61",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41J3NTK57QL.jpg",
+    "asin": "B00004SD87",
+    "candidate": 67
   },
   {
-    "candidate": 68,
-    "name": "Samsung Galaxy Tab S9",
+    "name": "Canon EOS Rebel GII 35mm Film SLR Camera Kit w/ EF 35-80mm Lens Canon",
     "category": "Electronics",
-    "brand": "Samsung",
-    "price": "$97.74",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41FMD4RV2TL.jpg",
+    "asin": "B00008URR4",
+    "candidate": 68
   },
   {
-    "candidate": 69,
-    "name": "ASUS ROG Gaming Mouse",
+    "name": "Sony SRF-59 AM/FM Radio Walkman (Black) Sony",
     "category": "Electronics",
-    "brand": "ASUS",
-    "price": "$98.87",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51F-oH6QfaL.jpg",
+    "asin": "B00005T3XV",
+    "candidate": 69
   },
   {
-    "candidate": 70,
-    "name": "WD My Passport 2TB",
+    "name": "Lowepro D-Res 4 Memory Wallet Lowepro",
     "category": "Electronics",
-    "brand": "WD",
-    "price": "$99.10",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51SKXBTDE5L.jpg",
+    "asin": "B00004TX6I",
+    "candidate": 70
   },
   {
-    "candidate": 71,
-    "name": "Canon EOS M50 Camera",
+    "name": "Kensington 64322 Studio USB Mouse Designed for Mac (PC/Mac) Kensington",
     "category": "Electronics",
-    "brand": "Canon",
-    "price": "$100.23",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/418H1JPGTXL.jpg",
+    "asin": "B000067DUW",
+    "candidate": 71
   },
   {
-    "candidate": 72,
-    "name": "DJI Mini 3 Drone",
+    "name": "Canon PowerShot A200 2MP Digital Camera Canon",
     "category": "Electronics",
-    "brand": "DJI",
-    "price": "$101.36",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/4199PVE2ANL.jpg",
+    "asin": "B00006AVV3",
+    "candidate": 72
   },
   {
-    "candidate": 73,
-    "name": "Anker PowerCore 20000mAh",
+    "name": "Verbatim CD-R 80min 52X with Digital Vinyl Surface/ White Inkjet",
     "category": "Electronics",
-    "brand": "Anker",
-    "price": "$102.49",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51Gb7ZUEs7L.jpg",
+    "asin": "B00009MVK8",
+    "candidate": 73
   },
   {
-    "candidate": 74,
-    "name": "Bose QuietComfort Earbuds",
+    "name": "Jensen Hands Free Telephone Headset (Black) RCAW9",
     "category": "Electronics",
-    "brand": "Bose",
-    "price": "$103.62",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41P232X9W3L.jpg",
+    "asin": "B00005BIDU",
+    "candidate": 74
   },
   {
-    "candidate": 75,
-    "name": "Dell USB-C Hub",
+    "name": "Creative Labs Nomad 64 MB MP3 Player Creative",
     "category": "Electronics",
-    "brand": "Dell",
-    "price": "$104.75",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/3176PR4T8KL.jpg",
+    "asin": "B00004NL3A",
+    "candidate": 75
   },
   {
-    "candidate": 76,
-    "name": "Seagate 4TB External HDD",
+    "name": "Pioneer DV-C302D 3-Disc DVD Player Pioneer",
     "category": "Electronics",
-    "brand": "Seagate",
-    "price": "$105.88",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41CPN6CV8HL.jpg",
+    "asin": "B00004RD8M",
+    "candidate": 76
   },
   {
-    "candidate": 77,
-    "name": "Fitbit Charge 6",
+    "name": "Sony DVP-S7700 DVD Player Sony",
     "category": "Electronics",
-    "brand": "Fitbit",
-    "price": "$106.11",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41PQ9EZP9KL.jpg",
+    "asin": "B00000JSEW",
+    "candidate": 77
   },
   {
-    "candidate": 78,
-    "name": "Xiaomi Smart Band 8",
+    "name": "Canon PowerShot S40 4MP Digital Camera w/ 3x Optical Zoom Canon",
     "category": "Electronics",
-    "brand": "Xiaomi",
-    "price": "$107.24",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/415CY4QE3ML.jpg",
+    "asin": "B00005QFZG",
+    "candidate": 78
   },
   {
-    "candidate": 79,
-    "name": "Garmin Forerunner 55",
+    "name": "Altec Lansing 221 Amplified Speaker System Altec Lansing",
     "category": "Electronics",
-    "brand": "Garmin",
-    "price": "$108.37",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/417HPMYPZ6L.jpg",
+    "asin": "B000068IGQ",
+    "candidate": 79
   },
   {
-    "candidate": 80,
-    "name": "Apple Watch SE",
+    "name": "Sharp MDSR60S Minidisc Player/Recorder Sharp",
     "category": "Electronics",
-    "brand": "Apple",
-    "price": "$109.50",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/21S7C8QMN8L.jpg",
+    "asin": "B00005444H",
+    "candidate": 80
   },
   {
-    "candidate": 81,
-    "name": "Nintendo Switch OLED",
+    "name": "Orion 10014 SkyQuest XT4.5 Classic Dobsonian Telescope ORION",
     "category": "Electronics",
-    "brand": "Nintendo",
-    "price": "$110.63",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41hkBflkm8L.jpg",
+    "asin": "B0000XMSNO",
+    "candidate": 81
   },
   {
-    "candidate": 82,
-    "name": "Sony PlayStation 5 DualSense",
+    "name": "Kodak Gold Max 800 Speed 24 Exposure 35mm Film (4 Pack) Kodak",
     "category": "Electronics",
-    "brand": "Sony",
-    "price": "$111.76",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51DG1BMGJML.jpg",
+    "asin": "B00004SOYO",
+    "candidate": 82
   },
   {
-    "candidate": 83,
-    "name": "Xbox Wireless Controller",
+    "name": "Hewlett Packard PhotoSmart C618 2MP Digital Camera w/ 3x Optical Zoom",
     "category": "Electronics",
-    "brand": "Xbox",
-    "price": "$112.89",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41CW8J9FZ9L.jpg",
+    "asin": "B00004Y5U0",
+    "candidate": 83
   },
   {
-    "candidate": 84,
-    "name": "Elgato Stream Deck MK.2",
+    "name": "Polaroid JoyCam 500 Instant Camera Polaroid",
     "category": "Electronics",
-    "brand": "Elgato",
-    "price": "$113.12",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/315W4B3DQJL.jpg",
+    "asin": "B00004RFC0",
+    "candidate": 84
   },
   {
-    "candidate": 85,
-    "name": "Blue Yeti USB Microphone",
+    "name": "Belkin WIRELESS ACCESS POINT (F5D7130) Belkin",
     "category": "Electronics",
-    "brand": "Blue",
-    "price": "$114.25",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/3177VSM098L.jpg",
+    "asin": "B00008I9ID",
+    "candidate": 85
   },
   {
-    "candidate": 86,
-    "name": "Roku Streaming Stick 4K",
+    "name": "Sony DEJ616CK Portable Discman Player Sony",
     "category": "Electronics",
-    "brand": "Roku",
-    "price": "$115.38",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41M08EJHKNL.jpg",
+    "asin": "B00004TDA2",
+    "candidate": 86
   },
   {
-    "candidate": 87,
-    "name": "Fire TV Stick 4K Max",
+    "name": "Lowepro Z 10 Pouch (Black) Lowepro",
     "category": "Electronics",
-    "brand": "Fire",
-    "price": "$116.51",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/416BPVDCWHL.jpg",
+    "asin": "B00004TX7I",
+    "candidate": 87
   },
   {
-    "candidate": 88,
-    "name": "Logitech C920 Webcam",
+    "name": "Sennheiser HD 600 Open Back Professional Headphone Sennheiser",
     "category": "Electronics",
-    "brand": "Logitech",
-    "price": "$117.64",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41d0aRqsc4L.jpg",
+    "asin": "B00004SY4H",
+    "candidate": 88
   },
   {
-    "candidate": 89,
-    "name": "Samsung 980 PRO NVMe SSD",
+    "name": "6in S-Video to Composite Video Adapter Cable StarTech",
     "category": "Electronics",
-    "brand": "Samsung",
-    "price": "$118.77",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31fU08B1SPL.jpg",
+    "asin": "B0000BZ2WC",
+    "candidate": 89
   },
   {
-    "candidate": 90,
-    "name": "Crucial MX500 1TB SSD",
+    "name": "Samsonite Worldproof 1.4 Digital Camera Bag -Blue/Black Samsonite",
     "category": "Electronics",
-    "brand": "Crucial",
-    "price": "$119.00",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/410P4DFJJ1L.jpg",
+    "asin": "B000063EMD",
+    "candidate": 90
   },
   {
-    "candidate": 91,
-    "name": "ASUS RT-AX86U Router",
+    "name": "Panasonic DVD-RV31K DVD Player, Black Panasonic",
     "category": "Electronics",
-    "brand": "ASUS",
-    "price": "$120.13",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41BBSDMBBYL.jpg",
+    "asin": "B00005AR4L",
+    "candidate": 91
   },
   {
-    "candidate": 92,
-    "name": "Ubiquiti UniFi AP",
+    "name": "Canon EOS Elan IIe 35mm SLR Camera (Body Only) Canon",
     "category": "Electronics",
-    "brand": "Ubiquiti",
-    "price": "$121.26",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41e2GAtqEBL.jpg",
+    "asin": "B00004TH9M",
+    "candidate": 92
   },
   {
-    "candidate": 93,
-    "name": "Tile Mate Tracker",
+    "name": "Panasonic Headphones On-Ear Lightweight with XBS RP-HT21 (Black &",
     "category": "Electronics",
-    "brand": "Tile",
-    "price": "$122.39",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51AudF%2BnTPL.jpg",
+    "asin": "B00004T8R2",
+    "candidate": 93
   },
   {
-    "candidate": 94,
-    "name": "Belkin MagSafe Charger",
+    "name": "Maxtor A01B120 OneTouch USB 7200 RPM 120 GB External Hard Drive Maxtor",
     "category": "Electronics",
-    "brand": "Belkin",
-    "price": "$123.52",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51RBMX2J5ZL.jpg",
+    "asin": "B0000AZW8X",
+    "candidate": 94
   },
   {
-    "candidate": 95,
-    "name": "Baseus USB-C Cable 100W",
+    "name": "Canon PowerShot A300 3.2MP Digital Camera with 5.1x Digital Zoom Canon",
     "category": "Electronics",
-    "brand": "Baseus",
-    "price": "$124.65",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/417K653TG7L.jpg",
+    "asin": "B00008OE43",
+    "candidate": 95
   },
   {
-    "candidate": 96,
-    "name": "Anker Soundcore Liberty 4",
+    "name": "Terk Technologies Leapfrog LF-30S Wireless 2.4 GHz A/V Distribution",
     "category": "Electronics",
-    "brand": "Anker",
-    "price": "$125.78",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/41kU9EctEVL.jpg",
+    "asin": "B00009UHXR",
+    "candidate": 96
   },
   {
-    "candidate": 97,
-    "name": "Sony WF-1000XM5 Earbuds",
+    "name": "SanDisk SDCZ2-128-A10 128 MB Cruzer Mini USB 2.0 Flash Drive SanDisk",
     "category": "Electronics",
-    "brand": "Sony",
-    "price": "$126.01",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/4115B049QFL.jpg",
+    "asin": "B0000AZ67Y",
+    "candidate": 97
   },
   {
-    "candidate": 98,
-    "name": "Lenovo ThinkPad Dock",
+    "name": "SanDisk 64 MB CompactFlash Card SanDisk",
     "category": "Electronics",
-    "brand": "Lenovo",
-    "price": "$127.14",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/51M4K0BNKKL.jpg",
+    "asin": "B00004T3F8",
+    "candidate": 98
   },
   {
-    "candidate": 99,
-    "name": "HP LaserJet Printer",
+    "name": "Microsoft M03-00045 Wireless Intellimouse Explorer with Tilt Wheel",
     "category": "Electronics",
-    "brand": "HP",
-    "price": "$128.27",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/31CK2SSZANL.jpg",
+    "asin": "B0000AOWW9",
+    "candidate": 99
   },
   {
-    "candidate": 100,
-    "name": "Epson EcoTank Printer",
+    "name": "Monster Cable IP400-1.5M Interlink Portable 400 4.92-Foot MkII",
     "category": "Electronics",
-    "brand": "Epson",
-    "price": "$129.40",
-    "image": ""
+    "subcategory": "Electronics",
+    "brand": "Electronics",
+    "price": "",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/414y06456dL.jpg",
+    "asin": "B00003CWAH",
+    "candidate": 100
   }
 ]
