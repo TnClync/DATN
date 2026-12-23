@@ -1,24 +1,26 @@
 # Kết quả đánh giá (Books + Electronics)
 
-## Báo cáo chính
-- `bao_cao_tong_hop_danh_gia.md` — báo cáo tổng hợp (model chốt, số liệu sạch, CI95, thông số, kiểm tra leak).
-- `Chuong4_danh_gia_sua.md` — Chương 4 dạng luận văn.
-- `HoThiLinh_Chuong4_sua_clean.docx` — bản Word.
+Kết quả/báo cáo sạch (cùng ma trận ứng viên 1+100, seed 2027, N=2.428.022; reranker fit trên val, chấm test 1 lần).
 
-## Model chốt
-- `listwise_mlp_10ep` (ALS + SASRec, 9 feature, listwise MLP, fit full val, test 1 lần) — tốt nhất NDCG@10.
-- Số test sạch: HR@10 0.7661 / NDCG@10 0.5830 / MRR 0.5342.
-- Đối chứng gọn: `early_mlp` 6 feat 5ep (0.7641/0.5794, bão hòa).
+## Model được chọn
+- `listwise_mlp_3b_sbert` (ALS + SASRec + SBERT, 14 đặc trưng, 1.025 tham số, fit 500k val users) — HR@10 **0.8009** / NDCG@10 **0.6122** (test).
+- Demo hiện đóng gói bản 2 nhánh `listwise_mlp_10ep` (ALS + SASRec, 9 đặc trưng, 705 tham số): HR@10 0.7661 / NDCG@10 0.5830.
 
-## Evidence (trong repo)
-- `Kaggle/outputs/fusion_clean_report.json` — kết quả clean local.
-- `Kaggle/outputs/ci95_clean_models.json` — bootstrap CI95.
+## Báo cáo
+- `BAO_CAO_DATN.md` — báo cáo chính.
+- `BAO_CAO_DATN_CHI_TIET.md` — phụ lục + Q&A phản biện.
+- `bao_cao_sbert.md` — chi tiết SBERT / fusion suite.
+- `data_pipeline.md` — pipeline dữ liệu.
+
+## Evidence (số gốc)
+- `Kaggle/outputs/sbert_fusion_suite/sbert_fusion_suite_report.json` — kết quả 3 nhánh +SBERT, paired delta, CI95.
+- `Kaggle/outputs/sbert_clean/sbert_clean_coverage.json` — coverage SBERT (930.488/930.677).
+- `Kaggle/bpr/bpr_clean_local_test.json`, `Kaggle/bpr/bpr_clean_val_local.json` — BPR-MF sạch (best epoch 5).
+- `Kaggle/outputs/hybrid_bpr_clean_200kval_report.json`, `Kaggle/outputs/early_mlp_bpr_clean_200kval_report.json` — hybrid +BPR 200k val.
+- `Kaggle/outputs/ci95_clean_models.json` — CI95 bootstrap các model sạch.
+- `Kaggle/outputs/fusion_clean_report.json` — kết quả clean 2 nhánh local.
 - `Kaggle/outputs/kaggle_v5_clean_rerank_report.json` — xác nhận Kaggle v5.
-- `Kaggle/outputs/sasrec_clean_check.json` — SASRec khớp checkpoint.
-- `Kaggle/outputs/clean_model_verification.json` — kiểm tra shape/NaN/leak.
-- `Kaggle/outputs/listwise_mlp_10ep.pt` — trọng số model chốt.
-- `Kaggle/outputs/score_sasrec_clean.py`, `Kaggle/outputs/fusion_clean.py` — script đánh giá sạch.
 
 ## Ghi chú
 - Không dùng số cũ có leak history/train-on-test làm kết luận.
-- File lớn (`*.npy/*.npz`, model dirs) và `task.txt` (token) không push.
+- File lớn (`*.npy/*.npz/*.pt` model/score) và `task.txt` (token) không push.

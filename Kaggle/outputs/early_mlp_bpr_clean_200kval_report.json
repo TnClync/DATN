@@ -1,0 +1,40 @@
+{
+  "n": 2428022,
+  "hit@5": 0.6890518290196711,
+  "ndcg@5": 0.5663225481141422,
+  "hit@10": 0.7810728238870982,
+  "ndcg@10": 0.5962080990317375,
+  "hit@20": 0.8600515151839646,
+  "ndcg@20": 0.6162403337594022,
+  "mrr": 0.5469590040165003,
+  "hit@10_ci95": [
+    0.7805584073066711,
+    0.7816004678606987
+  ],
+  "ndcg@10_ci95": [
+    0.5957047075033188,
+    0.5967215433716774
+  ],
+  "fit_on": "val subset (200000 users)",
+  "scored_on": "full test (2428022 users) once",
+  "arch": "Linear(10,32)->GELU->Linear(32,1)",
+  "params": 385,
+  "loss": "BCEWithLogitsLoss (1 pos + 1 neg/user)",
+  "optimizer": "AdamW(lr=1e-3, weight_decay=1e-4)",
+  "epochs": 5,
+  "batch_size": 1024,
+  "seed": 42,
+  "bootstrap_resamples": 2000,
+  "features": [
+    "sas_z",
+    "als_z",
+    "bpr_z",
+    "sas_rank",
+    "als_rank",
+    "bpr_rank",
+    "sas_r-als_r",
+    "sas_r*als_r",
+    "sas_r-bpr_r",
+    "als_r-bpr_r"
+  ]
+}
