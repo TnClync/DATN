@@ -1,0 +1,19 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dim": 384,
+  "num_items": 930677,
+  "total_matched": 930488,
+  "total_coverage": 0.9997969220255792,
+  "per_domain": {
+    "Books": {
+      "matched": 743554,
+      "total": 743625,
+      "coverage": 0.9999045217683644
+    },
+    "Electronics": {
+      "matched": 186934,
+      "total": 187052,
+      "coverage": 0.9993691593781409
+    }
+  }
+}
