@@ -4,15 +4,17 @@
 flowchart TD
     A["TRƯỚC XỬ LÝ — raw<br/>71,737,662 dòng · 6 cột<br/><br/>1. item_key = domain::asin<br/>2. reviewerID<br/>3. asin<br/>4. rating<br/>5. unixReviewTime<br/>6. domain"] --> B
 
-    B["XỬ LÝ<br/>• dedup theo (user, item), giữ lần mới nhất<br/>• 5-core 2 chiều: user ≥ 5, item ≥ 5, lặp đến hội tụ<br/>• sắp xếp theo unixReviewTime trong từng user"] --> C
+    B["LƯỢT 1 — gộp Books + Electronics<br/>• dedup theo (user, item), giữ lần mới nhất<br/>• 5-core 2 chiều toàn cục: user ≥ 5, item ≥ 5, lặp đến hội tụ"] --> C
 
-    C["SAU 5-CORE<br/>37,356,341 dòng · vẫn 6 cột<br/>2,807,579 user · 930,940 item"] --> D
+    C["SAU 5-CORE TOÀN CỤC<br/>37,356,341 dòng · vẫn 6 cột<br/>2,807,579 user · 930,940 item"] --> D
 
-    D["SAU CHIA SPLIT<br/>33,800,272 dòng · 7 cột<br/>= 6 cột gốc + split"]
+    D["LƯỢT 2 — 5-core riêng từng domain<br/>user ≥ 5, item ≥ 5; sắp xếp theo unixReviewTime;<br/>leave-one-out + cột split"] --> E
 
-    D --> T["TRAIN<br/>28,648,452 dòng · 84.8%<br/>i1 … i(n-2)"]
-    D --> V["VAL<br/>2,575,910 dòng · 7.6%<br/>i(n-1)"]
-    D --> TE["TEST<br/>2,575,910 dòng · 7.6%<br/>i_n"]
+    E["SAU CHIA SPLIT<br/>33,800,272 dòng · 7 cột<br/>= 6 cột gốc + split · 930,677 item"]
+
+    E --> T["TRAIN<br/>28,648,452 dòng · 84.8%<br/>i1 … i(n-2)"]
+    E --> V["VAL<br/>2,575,910 dòng · 7.6%<br/>i(n-1)"]
+    E --> TE["TEST<br/>2,575,910 dòng · 7.6%<br/>i_n"]
 ```
 
 Chia theo **từng user** (không phải mốc thời gian toàn cục): sau khi sort, hai tương tác cuối là validation và test, phần còn lại là train. Ảnh dùng cho báo cáo: `docs/assets/data_pipeline.png`.
@@ -32,7 +34,7 @@ Tổng: **71,737,662 dòng · 6 cột**. Mọi tương tác được xem là ph�
 
 ## 2. Schema sau xử lý
 
-Sau 5-core vẫn giữ nguyên 6 cột ở trên: **37,356,341 dòng**, 2,807,579 user, 930,940 item.
+Sau lượt 1 (5-core toàn cục) vẫn giữ nguyên 6 cột ở trên: **37,356,341 dòng**, 2,807,579 user, 930,940 item. Lượt 2 áp 5-core riêng cho từng domain trước leave-one-out, làm dòng giảm còn 33,800,272 và item còn 930,677.
 
 Sau bước chia split, file parquet có **7 cột**:
 
@@ -55,3 +57,20 @@ Tổng sau split: **33,800,272 dòng · 7 cột** = 28,648,452 train + 2,575,910
 | Chip user mẫu `/users/sample` | fallback trong API | 5 cột: `customer_id`, `user_idx`, `label`, `tier`, `interactions` |
 
 Ghi chú: giao diện hiện tại nhập lịch sử trực tiếp bằng item ID, nên `demo_events.db` là phần backend cũ; nguồn ảnh hiển thị luôn lấy từ `item_metadata.db`, không dùng ảnh placeholder.
+
+## 4. Pipeline dữ liệu nội dung (SBERT — nhánh content-based)
+
+```mermaid
+flowchart TD
+    M["nguynteo/mateea<br/>combined_cb_prep/meta_text.parquet<br/>(tách riêng khỏi train_reviews.parquet)"] --> A["Ánh xạ item_idx 1..930,677<br/>pd.factorize(sort=False) từ minhteonguyn/data-prep<br/>Books: 1..743,625 · Electronics: 743,626..930,677"]
+    A --> C["Coverage: 930,488 / 930,677 (99.98%)<br/>Books 99.99% · Electronics 99.94%"]
+    C --> E["all-MiniLM-L6-v2 (frozen, 384-d, L2-norm, fp16)<br/>sbert_clean_item_emb_fp16.npy"]
+    E --> U["User profile = mean L2-norm vector lịch sử<br/>Val: tr · Test: tr + va (loại target)"]
+    U --> S["Cosine score trên candidate 1+100 (seed 2027)<br/>sbert_clean_{val,test}_scores_fp16.npy"]
+```
+
+**Lý do không chia train/val/test riêng cho dữ liệu content:**
+- `all-MiniLM-L6-v2` là encoder pretrained **đóng băng** (không fine-tune trên dữ liệu Amazon), chỉ ánh xạ mô tả sản phẩm sang vector 384 chiều.
+- Đánh giá vẫn tuân thủ chặt chẽ cùng split **leave-last-out** của tương tác: hồ sơ user chỉ trung bình các item trong `tr` (val) hoặc `tr + va` (test), không chứa đáp án.
+- Tầng fusion (`Early`, `Listwise`, `In-Block Gated`) chỉ học trên `val` (`500,000` user), đóng băng và chấm `full test` (`2,428,022` user) đúng 1 lần.
+- Nguồn: kernel `minhteonguyn/sbert-clean-930k-eval` (`scriptVersionId=386379434`), `Kaggle/outputs/sbert_clean/sbert_clean_coverage.json`, `docs/results/bao_cao_sbert.md`.
