@@ -57,9 +57,25 @@ PY
 
 Cách 2 (không cần Python): bấm trực tiếp vào link `item_metadata.db` / `user_history.db` ở trên để tải, rồi chép vào `app/artifacts_combined/`.
 
-### 2.3) Dữ liệu thô 5-core (chỉ cần nếu tự huấn luyện lại)
+### 2.3) Dữ liệu thô 5-core trên Kaggle (chỉ cần nếu tự huấn luyện lại)
 
-Không cần cho demo và hiện không có link tải công khai. Dữ liệu parquet gốc nằm ở `New Data/` (local, bị ignore), gồm Books + Electronics đã lọc 5-core, lấy từ dataset Kaggle `minhteonguyn/data-prep` và metadata `nguynteo/mateea` (`combined_cb_prep/meta_text.parquet`); xem `docs/results/data_pipeline.md` và `docs/architecture/data_split.md` để dựng lại split.
+Không cần cho demo. Dữ liệu parquet gốc nằm ở `New Data/` (local, bị ignore), tải từ các dataset Kaggle công khai:
+
+| Dataset | Link | Dùng cho |
+|---|---|---|
+| [minhteonguyn/data-prep](https://www.kaggle.com/datasets/minhteonguyn/data-prep) | 0,55 GB | ánh xạ `item_idx` 1..930.677, split chuẩn |
+| [nguynteo/5-core](https://www.kaggle.com/datasets/nguynteo/5-core) | 9,60 GB | tương tác 5-core Books + Electronics |
+| [nguynteo/lastreview](https://www.kaggle.com/datasets/nguynteo/lastreview) | 9,91 GB | tương tác last-review |
+| [nguynteo/mateea](https://www.kaggle.com/datasets/nguynteo/mateea) | — | metadata sản phẩm `combined_cb_prep/meta_text.parquet` |
+
+Tải bằng CLI (cần `KAGGLE_API_TOKEN` hoặc `~/.kaggle/kaggle.json`; đã có `kaggle` trong `requirements.txt`):
+
+```bash
+kaggle datasets download -d minhteonguyn/data-prep -p "New Data" --unzip
+kaggle datasets download -d nguynteo/mateea -p "New Data" --unzip
+```
+
+Xem `docs/results/data_pipeline.md` và `docs/architecture/data_split.md` để dựng lại split từ dữ liệu thô.
 
 Chi tiết cấu hình/số liệu: `model_demo/model_config.json`, `model_demo/README.md`.
 
