@@ -23,7 +23,7 @@ pip install -r requirements.txt
 
 ## 2) Nguồn dữ liệu / artifacts
 
-Code và trọng số nhỏ nằm trong repo; **artifact lớn (npy/pt/npz)** để chạy demo cần có local.
+Toàn bộ artifact demo trong bảng dưới đã nằm trong Git LFS (~16 GB); clone xong chạy `git lfs pull` là đủ. Riêng `item_metadata.db` (ảnh/tên sản phẩm, 8,1 GB) không nằm trong git, tải theo [DEMO_REQUIREMENTS.md](DEMO_REQUIREMENTS.md).
 
 | Mục đích | File cần có | Ghi chú |
 |---|---|---|
