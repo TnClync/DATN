@@ -1,9 +1,14 @@
-"""Real-time serving for the chosen listwise model (ALS + SASRec rerank).
+"""Realtime serving for the 2-branch listwise reranker (ALS + SASRec).
 
-Scoring follows model_demo/model_config.json: the 9-feature listwise MLP sees
-z-score/rank/RRF features from ALS and SASRec over the same candidate set.
-For an explicit history, ALS uses the mean item factor of the history as a
-pseudo-user vector; SASRec consumes the same history. New users get mostpop.
+This serves `listwise_mlp_10ep` (9 features, 705 params) for interactive requests.
+The offline selected model is `listwise_mlp_3b_sbert` (14 features, +SBERT), but
+that model needs precomputed SBERT candidate scores and is served via /demo/clean.
+
+Data sources (local artifacts):
+  - ALS item factors: Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy
+  - SASRec checkpoint: Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt
+  - Prepped npz: Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz
+  - Reranker state: model_demo/listwise_mlp_10ep.pt
 """
 from __future__ import annotations
 
@@ -11,13 +16,15 @@ import importlib.util
 import sys
 import threading
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 
 from ..models.early_mlp_reranker import load_listwise_reranker, score_candidates
 
 ROOT = Path(__file__).resolve().parents[3]
+MODEL_NAME = "listwise_mlp_10ep"
+MODEL_ROLE = "realtime_2branch"
+# Data sources
 ALS_ITEM = ROOT / "Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy"
 SAS_CKPT = ROOT / "Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt"
 SAS_NPZ = ROOT / "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz"
@@ -54,7 +61,8 @@ class ListwiseService:
         self.sas.eval()
         self.seq_len = int(cfg["seq_len"])
         self.mlp = load_listwise_reranker(MLP_STATE)
-        self.status = "listwise_mlp_10ep loaded (ALS aligned + SASRec 1head)"
+        self.model_name = MODEL_NAME
+        self.status = f"{MODEL_NAME} loaded ({MODEL_ROLE}, ALS aligned + SASRec 1head)"
 
     def mostpop(self, k: int, exclude: set[int]) -> list[int]:
         out = [int(i) for i in self.popular if int(i) not in exclude]

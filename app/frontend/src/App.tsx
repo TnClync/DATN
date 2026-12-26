@@ -96,6 +96,7 @@ export default function App() {
 
   const [rows, setRows] = useState<any[]>([]);
   const [counts, setCounts] = useState<any>(null);
+  const [demoModel, setDemoModel] = useState('listwise_mlp_3b_sbert');
   const [offset, setOffset] = useState(0);
   const [selected, setSelected] = useState(0);
   const [demoLoading, setDemoLoading] = useState(false);
@@ -123,7 +124,11 @@ export default function App() {
     setDemoLoading(true);
     try {
       const d = await fetchCleanDemo(n, off);
-      setRows(d.rows || []); setCounts(d['hit@10_counts'] || null); setOffset(d.offset ?? off); setSelected(0);
+      setRows(d.rows || []);
+      setCounts(d['hit@10_counts'] || null);
+      setDemoModel(d['demo_model'] || 'listwise_mlp_3b_sbert');
+      setOffset(d.offset ?? off);
+      setSelected(0);
     } catch { setRows([]); setCounts(null); }
     finally { setDemoLoading(false); }
   };
@@ -178,7 +183,7 @@ export default function App() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h1 className="flex items-center gap-2 text-xl font-black"><Sparkles size={19} className="text-indigo-600" /> Model Demo</h1>
-                <p className="mt-1 text-xs text-slate-500">Model chốt: <b className="text-indigo-600">listwise_mlp_10ep</b> · so với ALS / SASRec trên cùng tập test 1+100.</p>
+                <p className="mt-1 text-xs text-slate-500">Model chốt: <b className="text-indigo-600">{demoModel}</b> · so với ALS / SASRec trên cùng tập test 1+100.</p>
               </div>
               <div className="flex gap-2">
                 <button onClick={() => loadDemo(0, 50)} className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700">{demoLoading ? '...' : '50 mẫu'}</button>
@@ -190,12 +195,12 @@ export default function App() {
               {[
                 ['ALS', 'ALS', 'border-slate-200', 'text-slate-700', '68.87%'],
                 ['SASRec', 'SASRec', 'border-slate-200', 'text-slate-700', '70.70%'],
-                ['Listwise (chốt)', 'listwise_mlp_10ep', 'border-emerald-400 bg-emerald-50', 'text-emerald-700', '76.61%'],
+                ['Listwise + SBERT (chốt)', demoModel, 'border-emerald-400 bg-emerald-50', 'text-emerald-700', '80.09%'],
               ].map(([label, key, box, color, full]) => (
                 <div key={key} className={`rounded-xl border p-3 ${box}`}>
                   <div className="text-[11px] text-slate-500">{label}</div>
-                  <div className={`text-2xl font-black ${color}`}>{counts ? `${pct(key)}%` : '—'}</div>
-                  <div className="text-[11px] text-slate-400">Hit@10 · {counts ? `${counts[key]}/${rows.length}` : `full test: ${full}`}</div>
+                  <div className={`text-2xl font-black ${color}`}>{counts && counts[key] != null ? `${pct(key)}%` : '—'}</div>
+                  <div className="text-[11px] text-slate-400">Hit@10 · {counts && counts[key] != null ? `${counts[key]}/${rows.length}` : `full test: ${full}`}</div>
                 </div>
               ))}
             </div>
@@ -208,9 +213,11 @@ export default function App() {
                     <div className="text-[11px] text-slate-500">Xanh = gợi ý · vàng = sản phẩm đúng (ground truth)</div>
                   </div>
                   <div className="flex max-w-full gap-1 overflow-x-auto">
-                    {rows.slice(0, 20).map((r: any, i: number) => (
-                      <button key={r.row} onClick={() => setSelected(i)} className={`shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold ${i === selected ? 'bg-indigo-600 text-white' : r['hit@10_listwise_demo'] ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>#{r.row}</button>
-                    ))}
+                    {rows.slice(0, 20).map((r: any, i: number) => {
+                      const hit = r['hit@10_demo_model'] ?? r[`hit@10_${demoModel}`] ?? r['hit@10_listwise_demo'];
+                      return (
+                      <button key={r.row} onClick={() => setSelected(i)} className={`shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold ${i === selected ? 'bg-indigo-600 text-white' : hit ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>#{r.row}</button>
+                    ); })}
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
@@ -218,7 +225,7 @@ export default function App() {
                 </div>
               </div>
             )}
-            <div className="text-[11px] text-slate-400">Full test (2,428,022 user): ALS 0.6887 / 0.5351 · SASRec 0.7070 / 0.4900 · Listwise 0.7661 / 0.5830 (HR@10 / NDCG@10). Chấm một lần trên candidate 1+100, không train-on-test.</div>
+            <div className="text-[11px] text-slate-400">Full test (2.428.022 user, 1+100, chấm 1 lần): ALS 0.6887 / 0.5351 · SASRec 0.7070 / 0.4900 · Listwise 2 nhánh 0.7661 / 0.5830 · <b className="text-slate-600">Listwise + SBERT (chốt) 0.8009 / 0.6122</b> (HR@10 / NDCG@10).</div>
           </div>
         )}
 
@@ -227,7 +234,7 @@ export default function App() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h1 className="text-xl font-black">Gợi ý cho bạn</h1>
-                <p className="mt-1 text-xs text-slate-500">Model chốt <b className="text-indigo-600">listwise_mlp_10ep</b> · nhập lịch sử hoặc click sản phẩm để gợi ý lại.</p>
+                <p className="mt-1 text-xs text-slate-500">Realtime demo: <b className="text-indigo-600">listwise_mlp_10ep</b> (2 nhánh ALS+SASRec) · nhập lịch sử hoặc click sản phẩm để gợi ý lại. (Model chốt offline: listwise_mlp_3b_sbert.)</p>
               </div>
               <button onClick={() => loadRecs()} className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600"><RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Gợi ý từ lịch sử</button>
             </div>

@@ -1,40 +1,101 @@
 {
-  "demo_model": "listwise_mlp_10ep",
-  "baselines": ["ALS_implicit_cpu_aligned", "SASRec_1head"],
-  "task": "Books+Electronics 1+100 rerank (ALS + SASRec)",
-  "inputs": {
-    "als_scores": "float16 [N,101] (candidate 0 = ground truth)",
-    "sasrec_scores": "float16 [N,101]",
-    "hist_len": "int [N] (tr+va history length, for 9-feature model)"
+  "selected_offline_model": "listwise_mlp_3b_sbert",
+  "realtime_demo_model": "listwise_mlp_10ep",
+  "baselines": [
+    "ALS_implicit_cpu_aligned",
+    "SASRec_1head"
+  ],
+  "task": "Books+Electronics 1+100 rerank (ALS + SASRec [+ SBERT])",
+  "protocol": {
+    "candidate_matrix": "1 positive + 100 negatives, shared across models",
+    "seed": 2027,
+    "test_users": 2428022,
+    "split": "leave-last-one-out per user (rn=1 test, rn=2 val, rn>=3 train)",
+    "train_on_test": false
   },
-  "features_9": ["sas_z", "als_z", "sas_rank", "als_rank", "sas_rrf60", "als_rrf60", "rank_gap", "rank_product", "log1p(hist_len)"],
-  "model": {
-    "type": "Listwise MLP",
-    "arch": "Linear(9,64)->GELU->Dropout(0.1)->Linear(64,1)",
-    "state_dict": "listwise_mlp_10ep.pt",
-    "loss": "CrossEntropy (listwise, target=0)"
+  "models": {
+    "listwise_mlp_3b_sbert": {
+      "role": "selected offline/demo model (chosen)",
+      "features": 14,
+      "feature_names": [
+        "sas_z",
+        "als_z",
+        "sas_rank",
+        "als_rank",
+        "sas_rrf60",
+        "als_rrf60",
+        "rank_gap_sa",
+        "rank_product_sa",
+        "log1p_hist_len",
+        "sbert_z",
+        "sbert_rank",
+        "sbert_rrf60",
+        "rank_gap_sb",
+        "rank_gap_ab"
+      ],
+      "arch": "Linear(14,64)->GELU->Dropout(0.1)->Linear(64,1)",
+      "params": 1025,
+      "state_dict": "Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt",
+      "metrics_test": {
+        "HR@10": 0.800938,
+        "NDCG@10": 0.612179,
+        "MRR": 0.561836
+      },
+      "ci95_ndcg10": [
+        0.61166,
+        0.61268
+      ]
+    },
+    "listwise_mlp_10ep": {
+      "role": "2-branch realtime/ablation model",
+      "features": 9,
+      "feature_names": [
+        "sas_z",
+        "als_z",
+        "sas_rank",
+        "als_rank",
+        "sas_rrf60",
+        "als_rrf60",
+        "rank_gap",
+        "rank_product",
+        "log1p(hist_len)"
+      ],
+      "arch": "Linear(9,64)->GELU->Dropout(0.1)->Linear(64,1)",
+      "params": 705,
+      "state_dict": "model_demo/listwise_mlp_10ep.pt",
+      "metrics_test": {
+        "HR@10": 0.766136,
+        "NDCG@10": 0.582954,
+        "MRR": 0.534155
+      }
+    }
   },
-  "training": {
-    "optimizer": "AdamW",
-    "lr": 0.001,
-    "weight_decay": 0.0001,
-    "epochs": 10,
-    "batch_size": 512,
-    "seed": 42,
-    "fit_on": "full val (2,428,022 users)",
-    "scored_on": "full test (2,428,022 users) once"
+  "baselines_test": {
+    "ALS_implicit_cpu_aligned": {
+      "HR@10": 0.688675,
+      "NDCG@10": 0.535084,
+      "MRR": 0.497091
+    },
+    "SASRec_1head": {
+      "HR@10": 0.706993,
+      "NDCG@10": 0.490036,
+      "MRR": 0.434201
+    }
   },
-  "metrics_test": {
-    "ALS_implicit_cpu_aligned": {"HR@10": 0.688675, "NDCG@10": 0.535084, "MRR": 0.497091},
-    "SASRec_1head": {"HR@10": 0.706993, "NDCG@10": 0.490036, "MRR": 0.434201},
-    "early_mlp_6feat_5ep": {"HR@10": 0.764086, "NDCG@10": 0.579414, "MRR": 0.530855},
-    "listwise_mlp_10ep_demo": {"HR@10": 0.766136, "NDCG@10": 0.582954, "MRR": 0.534155}
-  },
-  "ci95_ndcg10_delta_vs_early_mlp": [0.00345, 0.00363],
-  "required_big_artifacts_not_in_git": [
-    "Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt",
-    "Kaggle/models/als_implicit_cpu/als_user_factors_aligned.npy",
-    "Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy",
-    "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz"
-  ]
+  "data_sources": {
+    "offline_demo_scores": {
+      "sasrec": "Kaggle/outputs/sasrec_clean_test_scores_fp16.npy",
+      "als": "Kaggle/outputs/als_clean_test_scores_fp16.npy",
+      "sbert": "Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy",
+      "prepped_npz": "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz",
+      "demo_products": "model_demo/demo_products.json"
+    },
+    "realtime_demo": {
+      "als_item_factors": "Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy",
+      "sasrec_checkpoint": "Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt",
+      "prepped_npz": "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz",
+      "listwise_2b_state": "model_demo/listwise_mlp_10ep.pt"
+    },
+    "note": "Large .npy/.pt/.npz artifacts are local/Kaggle artifacts and are not pushed to git (except small model_demo weights tracked as needed)."
+  }
 }
