@@ -65,3 +65,8 @@ als_metrics_*.json
 bpr_metrics_*.json
 sasrec_metrics_*.json
 /tmp/
+
+# local opencode config
+.opencode/
+
+AGENTS.md

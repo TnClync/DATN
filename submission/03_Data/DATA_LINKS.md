@@ -20,12 +20,11 @@ Gồm: `Kaggle/outputs/{sasrec,als}_clean_test_scores_fp16.npy`, `Kaggle/models/
 
 Chép vào `app/artifacts_combined/`. Có thể tải tự động bằng snippet `hf_hub_download` trong `README.md` mục 2.2.
 
-## 3) Dữ liệu thô 5-core trên Kaggle (không cần cho demo)
+## 3) Dữ liệu gốc / dữ liệu huấn luyện (không cần cho demo)
 
-- [minhteonguyn/data-prep](https://www.kaggle.com/datasets/minhteonguyn/data-prep) (0,55 GB)
-- [nguynteo/5-core](https://www.kaggle.com/datasets/nguynteo/5-core) (9,60 GB)
-- [nguynteo/lastreview](https://www.kaggle.com/datasets/nguynteo/lastreview) (9,91 GB)
-- [nguynteo/mateea](https://www.kaggle.com/datasets/nguynteo/mateea) (metadata)
+- Nguồn gốc Amazon Review Data (2018), Ni et al.: https://nijianmo.github.io/amazon/index.html (chọn category *Books* và *Electronics*, bản 5-core).
+- `New Data/` (dữ liệu đã xử lý dùng để train, ~15 GB): https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data
+- Dữ liệu tham khảo trên Kaggle: [minhteonguyn/data-prep](https://www.kaggle.com/datasets/minhteonguyn/data-prep) (0,55 GB), [nguynteo/mateea](https://www.kaggle.com/datasets/nguynteo/mateea) (metadata).
 
 ```bash
 kaggle datasets download -d minhteonguyn/data-prep -p "New Data" --unzip

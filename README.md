@@ -2,6 +2,8 @@
 
 Hệ thống gợi ý lai cho Amazon Reviews (Books + Electronics). Model chốt offline: `listwise_mlp_3b_sbert` (ALS + SASRec + SBERT, 14 features, 1.025 params, HR@10 0.8009 / NDCG@10 0.6122). Realtime `/recommend` dùng `listwise_mlp_10ep` (2 nhánh, 9 features).
 
+![Demo UI](docs/assets/demo_ui.png)
+
 > Yêu cầu: Python 3.10+, Git + Git LFS, 8 GB RAM (16 GB khuyến nghị), ~25 GB disk, inference CPU (không cần GPU). Frontend đã build sẵn ở `app/frontend/dist/`, không cần Node.js.
 
 ## 1) Cài đặt
@@ -57,15 +59,16 @@ PY
 
 Cách 2 (không cần Python): bấm trực tiếp vào link `item_metadata.db` / `user_history.db` ở trên để tải, rồi chép vào `app/artifacts_combined/`.
 
-### 2.3) Dữ liệu thô 5-core trên Kaggle (chỉ cần nếu tự huấn luyện lại)
+### 2.3) Dữ liệu gốc / dữ liệu huấn luyện (chỉ cần nếu tự huấn luyện lại)
 
-Không cần cho demo. Dữ liệu parquet gốc nằm ở `New Data/` (local, bị ignore), tải từ các dataset Kaggle công khai:
+Không cần cho demo. Nguồn gốc: **Amazon Review Data (2018)**, Ni et al. — https://nijianmo.github.io/amazon/index.html (tải category *Books* và *Electronics*, bản 5-core).
+
+- **`New Data/` (dữ liệu đã xử lý dùng để train, ~15 GB):** https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data
+- Dữ liệu tham khảo trên Kaggle:
 
 | Dataset | Link | Dùng cho |
 |---|---|---|
 | [minhteonguyn/data-prep](https://www.kaggle.com/datasets/minhteonguyn/data-prep) | 0,55 GB | ánh xạ `item_idx` 1..930.677, split chuẩn |
-| [nguynteo/5-core](https://www.kaggle.com/datasets/nguynteo/5-core) | 9,60 GB | tương tác 5-core Books + Electronics |
-| [nguynteo/lastreview](https://www.kaggle.com/datasets/nguynteo/lastreview) | 9,91 GB | tương tác last-review |
 | [nguynteo/mateea](https://www.kaggle.com/datasets/nguynteo/mateea) | — | metadata sản phẩm `combined_cb_prep/meta_text.parquet` |
 
 Tải bằng CLI (cần `KAGGLE_API_TOKEN` hoặc `~/.kaggle/kaggle.json`; đã có `kaggle` trong `requirements.txt`):

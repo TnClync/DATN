@@ -17,10 +17,9 @@
    - [item_metadata.db](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db)
    - [user_history.db (tuỳ chọn)](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db)
    Chép vào `app/artifacts_combined/`, hoặc chạy snippet `hf_hub_download` trong `README.md` mục 2.2.
-3. **Dữ liệu thô 5-core (chỉ khi tự huấn luyện lại)**:
+3. **Dữ liệu gốc (chỉ khi tự huấn luyện lại)**:
+   - Nguồn gốc Amazon Review Data (2018): https://nijianmo.github.io/amazon/index.html (Books + Electronics, 5-core)
    - [minhteonguyn/data-prep](https://www.kaggle.com/datasets/minhteonguyn/data-prep)
-   - [nguynteo/5-core](https://www.kaggle.com/datasets/nguynteo/5-core)
-   - [nguynteo/lastreview](https://www.kaggle.com/datasets/nguynteo/lastreview)
    - [nguynteo/mateea](https://www.kaggle.com/datasets/nguynteo/mateea)
 
 Chi tiết đầy đủ: `README.md` mục 2.
