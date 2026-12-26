@@ -59,6 +59,7 @@ New Data/
 _meta_tmp/
 .spark-tmp/
 .virtual_documents/
+.~lock.*#
 *.tsbuildinfo
 als_metrics_*.json
 bpr_metrics_*.json
