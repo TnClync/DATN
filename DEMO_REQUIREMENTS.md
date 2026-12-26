@@ -1,6 +1,6 @@
 # Hướng dẫn tải & chạy demo — Deep Hybrid Recommender
 
-> Cập nhật theo repo `main` (model chốt `listwise_mlp_10ep`). Frontend đã build sẵn trong `app/frontend/dist/`, không cần Node.js.
+> Cập nhật theo repo `main` (offline demo chốt `listwise_mlp_3b_sbert`; realtime `/recommend` dùng `listwise_mlp_10ep`). Frontend đã build sẵn trong `app/frontend/dist/`, không cần Node.js. Xem thêm `README.md` về artifact local cần có.
 
 ## 1. Yêu cầu
 
@@ -66,7 +66,7 @@ Nếu HF bị chặn: tải thủ công 2 file ở link trên rồi chép vào `
 
 ## 6. Cách dùng
 
-- **Tab Model Demo**: top-10 của ALS, SASRec và `listwise_mlp_10ep` trên cùng một user/ứng viên.
+- **Tab Model Demo**: top-10 của ALS, SASRec và `listwise_mlp_3b_sbert` (offline, có SBERT) trên cùng một user/ứng viên.
 - **Tab Gợi ý**: nhập từ 5 item ID trở lên → listwise (ALS+SASRec); dưới 5 → mostpop. Click vào sản phẩm trong kết quả sẽ đổi lịch sử và chấm lại.
 - API nhanh:
 

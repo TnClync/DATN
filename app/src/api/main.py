@@ -260,7 +260,8 @@ def models():
             {"id": "bpr", "name": "BPR (pairwise MF)", "type": "Collaborative", "desc": "5-core combined, factors=64, sampled 1+100 Hit@10=0.5397"},
             {"id": "sbert", "name": "SBERT Content-Based", "type": "Content", "desc": "all-MiniLM-L6-v2, 768-d (384 meta + 384 review), 930,677 items"},
             {"id": "late_fusion", "name": "Late Fusion (ALS + SBERT)", "type": "Hybrid", "desc": "Linear α·ALS + (1−α)·SBERT over the combined item space"},
-            {"id": "listwise_mlp_10ep", "name": "Listwise MLP (ALS+SASRec)", "type": "Hybrid Rerank", "desc": "Model chốt: HR@10 0.7661, NDCG@10 0.5830 (1+100)"}
+            {"id": "listwise_mlp_10ep", "name": "Listwise MLP 2-branch (ALS+SASRec)", "type": "Hybrid Rerank (realtime)", "desc": "Realtime demo / 2-branch: HR@10 0.7661, NDCG@10 0.5830 (1+100)"},
+            {"id": "listwise_mlp_3b_sbert", "name": "Listwise MLP 3-branch + SBERT (chốt)", "type": "Hybrid Rerank (offline demo)", "desc": "Model chốt offline: HR@10 0.8009, NDCG@10 0.6122 (1+100, clean test 2,428,022 users)"}
         ]
     }
 
@@ -855,26 +856,42 @@ def simulate(req: SimRequest):
 
 
 # --- Clean reranker demo (offline 1+100, Books+Electronics) ---
-_CLEAN = {"loaded": False, "sas": None, "als": None, "model": None, "n": 0}
+# Data sources (local artifacts; not committed as large binaries except model_demo/*.pt).
+_DEMO_DATA = {
+    "sas_scores": "Kaggle/outputs/sasrec_clean_test_scores_fp16.npy",
+    "als_scores": "Kaggle/outputs/als_clean_test_scores_fp16.npy",
+    "sbert_scores": "Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy",
+    "prepped_npz": "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz",
+    "products": "model_demo/demo_products.json",
+    "model_2b": "model_demo/listwise_mlp_10ep.pt",
+    "model_3b": "Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt",
+}
+_CLEAN = {"loaded": False, "sas": None, "als": None, "sbert": None, "model": None, "model_name": "", "n": 0}
 
 
-def _load_clean_demo():
-    if _CLEAN["loaded"]:
+def _load_clean_demo(use_3b: bool = True):
+    key = "3b" if use_3b else "2b"
+    if _CLEAN.get("key") == key and _CLEAN.get("loaded"):
         return _CLEAN
     root = Path(__file__).resolve().parents[3]
-    sas_p = root / "Kaggle/outputs/sasrec_clean_test_scores_fp16.npy"
-    als_p = root / "Kaggle/outputs/als_clean_test_scores_fp16.npy"
-    state_p = root / "model_demo/listwise_mlp_10ep.pt"
-    npz_p = root / "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz"
-    if not (sas_p.exists() and als_p.exists() and state_p.exists()):
+    sas_p = root / _DEMO_DATA["sas_scores"]
+    als_p = root / _DEMO_DATA["als_scores"]
+    sb_p = root / _DEMO_DATA["sbert_scores"]
+    state_p = root / (_DEMO_DATA["model_3b"] if use_3b else _DEMO_DATA["model_2b"])
+    npz_p = root / _DEMO_DATA["prepped_npz"]
+    missing = [str(p) for p in [sas_p, als_p, state_p] + ([sb_p] if use_3b else []) if not p.exists()]
+    if missing:
         _CLEAN["loaded"] = True
-        _CLEAN["error"] = "missing clean score/model files"
+        _CLEAN["error"] = f"missing clean demo data: {', '.join(Path(m).name for m in missing)}"
+        _CLEAN["missing_paths"] = missing
         return _CLEAN
     import numpy as _np
     from ..models.early_mlp_reranker import load_listwise_reranker, score_candidates
     _CLEAN["sas"] = _np.load(sas_p, mmap_mode="r")
     _CLEAN["als"] = _np.load(als_p, mmap_mode="r")
+    _CLEAN["sbert"] = _np.load(sb_p, mmap_mode="r") if use_3b else None
     _CLEAN["model"] = load_listwise_reranker(state_p)
+    _CLEAN["model_name"] = "listwise_mlp_3b_sbert" if use_3b else "listwise_mlp_10ep"
     _CLEAN["score_fn"] = score_candidates
     _CLEAN["n"] = len(_CLEAN["sas"])
     _CLEAN["hist"] = None
@@ -884,16 +901,19 @@ def _load_clean_demo():
         tr_off, va_off = z["tr_off"], z["va_off"]
         _CLEAN["hist"] = _np.array([int(tr_off[u + 1] - tr_off[u]) + int(va_off[u + 1] - va_off[u]) for u in users], dtype=_np.int32)
         _CLEAN["users"] = users
-    prod_p = root / "model_demo/demo_products.json"
+    prod_p = root / _DEMO_DATA["products"]
     _CLEAN["products"] = json.loads(prod_p.read_text()) if prod_p.exists() else []
     _CLEAN["loaded"] = True
+    _CLEAN["error"] = None
+    _CLEAN["key"] = key
     return _CLEAN
 
 
 @app.get("/demo/clean")
-def clean_demo(n: int = 10, offset: int = 0):
-    """Compare ALS vs SASRec vs listwise_mlp_10ep on clean 1+100 test rows."""
-    d = _load_clean_demo()
+def clean_demo(n: int = 10, offset: int = 0, model: str = "3b"):
+    """Compare ALS vs SASRec vs chosen reranker on clean 1+100 test rows."""
+    use_3b = str(model).lower() != "2b"
+    d = _load_clean_demo(use_3b=use_3b)
     if d.get("error"):
         return {"ok": False, "error": d["error"]}
     import numpy as _np
@@ -901,10 +921,12 @@ def clean_demo(n: int = 10, offset: int = 0):
     offset = max(0, min(int(offset), d["n"] - n))
     sas = _np.asarray(d["sas"][offset:offset + n], dtype=_np.float32)
     als = _np.asarray(d["als"][offset:offset + n], dtype=_np.float32)
+    sb = _np.asarray(d["sbert"][offset:offset + n], dtype=_np.float32) if d.get("sbert") is not None else None
     hist = d["hist"][offset:offset + n] if d.get("hist") is not None else None
-    rerank = d["score_fn"](d["model"], sas, als, hist_len=hist)
+    rerank = d["score_fn"](d["model"], sas, als, hist_len=hist, sbert_scores=sb)
+    model_name = d.get("model_name") or ("listwise_mlp_3b_sbert" if use_3b else "listwise_mlp_10ep")
     rows = []
-    hits = {"ALS": 0, "SASRec": 0, "listwise_mlp_10ep": 0}
+    hits = {"ALS": 0, "SASRec": 0, model_name: 0}
     for i in range(n):
         r_sas = int((sas[i, 1:] > sas[i, 0]).sum())
         r_als = int((als[i, 1:] > als[i, 0]).sum())
@@ -919,20 +941,20 @@ def clean_demo(n: int = 10, offset: int = 0):
             "row": offset + i,
             "gt_rank_sasrec": r_sas,
             "gt_rank_als": r_als,
-            "gt_rank_listwise_demo": r_demo,
+            "gt_rank_demo_model": r_demo,
             "hit@10_sasrec": r_sas < 10,
             "hit@10_als": r_als < 10,
-            "hit@10_listwise_demo": r_demo < 10,
+            "hit@10_demo_model": r_demo < 10,
             "top10_demo_candidates": top_demo,
             "top10_products": top_products,
             "gt_candidate": 0,
         })
         hits["SASRec"] += int(r_sas < 10)
         hits["ALS"] += int(r_als < 10)
-        hits["listwise_mlp_10ep"] += int(r_demo < 10)
+        hits[model_name] += int(r_demo < 10)
     return {
         "ok": True,
-        "demo_model": "listwise_mlp_10ep",
+        "demo_model": model_name,
         "baselines": ["ALS", "SASRec"],
         "n": n,
         "offset": offset,
