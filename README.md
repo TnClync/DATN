@@ -14,17 +14,34 @@ git lfs pull            # ~16 GB artifact LFS
 uv sync                 # hoặc: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-## 2) Dữ liệu / artifacts
+## 2) Tải dữ liệu / artifacts
 
-Toàn bộ artifact demo nằm trong Git LFS (~16 GB), `git lfs pull` là đủ:
+Không cần script riêng: toàn bộ dữ liệu chạy demo tải được qua **2 nguồn** sau (`git lfs` + Hugging Face). Dữ liệu thô để huấn luyện lại là tuỳ chọn (mục 3).
 
-| Mục đích | File |
+### 2.1) Artifact demo qua Git LFS (~16 GB, bắt buộc)
+
+Nguồn: [github.com/TnClync/DATN](https://github.com/TnClync/DATN). Repo git chỉ chứa file pointer `.npy/.npz/.pt` (bấm vào file trên GitHub sẽ chỉ thấy pointer, không tải được nội dung thật); chạy lệnh này để kéo nội dung (nếu đã clone trước khi cài LFS thì chỉ cần `git lfs pull`):
+
+```bash
+git lfs install
+git lfs pull
+git lfs ls-files --size | head        # kiểm tra đã có nội dung thật
+```
+
+| Mục đích | File tải về từ LFS |
 |---|---|
 | Offline `/demo/clean` (3 nhánh, chốt) | `Kaggle/outputs/{sasrec,als}_clean_test_scores_fp16.npy`, `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy`, `Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz` |
 | Realtime `/recommend` (2 nhánh) | `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy`, `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz`, `model_demo/listwise_mlp_10ep.pt` |
-| Tên/ảnh sản phẩm UI | `model_demo/demo_products.json` + `app/artifacts_combined/item_metadata.db` (xem dưới) |
 
-`item_metadata.db` (8,1 GB, ảnh/title thật) **không nằm trong git**, tải 1 lần từ [Hugging Face](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/artifacts):
+### 2.2) Metadata sản phẩm (ảnh/tên thật) từ Hugging Face (~8,1 GB)
+
+`app/artifacts_combined/item_metadata.db` **không nằm trong git**, tải 1 lần tại:
+- [item_metadata.db (8,1 GB, bắt buộc để có ảnh/tên thật)](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db)
+- [user_history.db (358 MB, tuỳ chọn)](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db)
+
+Danh sách đầy đủ: [HF dataset · artifacts](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/artifacts). Thiếu `item_metadata.db` thì API vẫn chạy nhưng UI không hiện ảnh/tên sản phẩm thật.
+
+Cách 1 (tự động, cần `huggingface_hub` đã có trong `requirements.txt`):
 
 ```bash
 python - <<'PY'
@@ -37,6 +54,12 @@ for name in ("item_metadata.db", "user_history.db"):  # user_history.db tuỳ ch
     print("ok", name)
 PY
 ```
+
+Cách 2 (không cần Python): bấm trực tiếp vào link `item_metadata.db` / `user_history.db` ở trên để tải, rồi chép vào `app/artifacts_combined/`.
+
+### 2.3) Dữ liệu thô 5-core (chỉ cần nếu tự huấn luyện lại)
+
+Không cần cho demo và hiện không có link tải công khai. Dữ liệu parquet gốc nằm ở `New Data/` (local, bị ignore), gồm Books + Electronics đã lọc 5-core, lấy từ dataset Kaggle `minhteonguyn/data-prep` và metadata `nguynteo/mateea` (`combined_cb_prep/meta_text.parquet`); xem `docs/results/data_pipeline.md` và `docs/architecture/data_split.md` để dựng lại split.
 
 Chi tiết cấu hình/số liệu: `model_demo/model_config.json`, `model_demo/README.md`.
 
