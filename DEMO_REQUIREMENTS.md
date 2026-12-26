@@ -22,7 +22,7 @@ cd DATN
 git lfs pull
 ```
 
-LFS kéo tự động các file cần cho serving: `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy`, `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz`, `model_demo/listwise_mlp_10ep.pt`, ...
+LFS kéo tự động các file cần cho demo: `Kaggle/outputs/sasrec_clean_test_scores_fp16.npy`, `Kaggle/outputs/als_clean_test_scores_fp16.npy`, `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy`, `Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt`, `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy`, `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz`, `model_demo/listwise_mlp_10ep.pt`, ...
 
 ## 3. Cài thư viện Python
 
