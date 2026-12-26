@@ -473,7 +473,7 @@ flowchart LR
 
 ## 4.9 Độ phức tạp và khả năng tái lập
 
-Tầng kết hợp 705 tham số; chi phí chủ yếu nằm ở ALS/SASRec được huấn luyện một lần. Mọi bước chấm đều có seed cố định (42 cho MLP, 2027 cho ứng viên), file cấu hình `model_demo/model_config.json` ghi rõ kiến trúc, đặc trưng, fit/scored-on và metric. Kết quả được chạy lại trên Kaggle T4×2 (mục 6.3.4). Artifact lớn nằm ngoài git, được kéo qua Git LFS; hướng dẫn tải và chạy demo ở `DEMO_REQUIREMENTS.md`.
+Tầng kết hợp 705 tham số; chi phí chủ yếu nằm ở ALS/SASRec được huấn luyện một lần. Mọi bước chấm đều có seed cố định (42 cho MLP, 2027 cho ứng viên), file cấu hình `model_demo/model_config.json` ghi rõ kiến trúc, đặc trưng, fit/scored-on và metric. Kết quả được chạy lại trên Kaggle T4×2 (mục 6.3.4). Artifact lớn nằm ngoài git, được kéo qua Git LFS; hướng dẫn tải và chạy demo ở `README.md`.
 
 ---
 
@@ -659,7 +659,7 @@ Bảng 5.2 là số liệu offline trên ma trận 1+100 cố định. Demo onli
 
 ### 5.5.4 Cài đặt và chạy
 
-Hướng dẫn đầy đủ (Git LFS ~16 GB artifact, metadata 8,1 GB từ Hugging Face, Python 3.10+, RAM 8 GB, không cần GPU/Node vì frontend đã build sẵn) nằm ở `DEMO_REQUIREMENTS.md`. Lệnh chạy:
+Hướng dẫn đầy đủ (Git LFS ~16 GB artifact, metadata 8,1 GB từ Hugging Face, Python 3.10+, RAM 8 GB, không cần GPU/Node vì frontend đã build sẵn) nằm ở `README.md`. Lệnh chạy:
 
 ```bash
 cd /home/clyde/DATN

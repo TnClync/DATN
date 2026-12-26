@@ -59,7 +59,7 @@ Nguồn `model_demo/model_config.json`:
 | `model_demo/model_config.json`, `model_demo/listwise_mlp_10ep.pt` | Model chốt và cấu hình |
 | `New Data/5core_prepped/5core_prepped/split_metadata.json` | Số liệu split theo domain |
 | `docs/results/data_pipeline.md`, `docs/assets/data_pipeline.png` | Sơ đồ/schema xử lý dữ liệu |
-| `DEMO_REQUIREMENTS.md` | Hướng dẫn tải artifact và chạy demo |
+| `README.md` | Hướng dẫn tải artifact và chạy demo |
 
 Artifact lớn nằm ngoài git: `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt`, `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz`. Các file `.pt/.npy/.npz` đi qua Git LFS (`.gitattributes`); giữ working tree sạch, không stage các bản `.pt` bị LFS thay đổi ngoài ý muốn.
 
@@ -69,7 +69,7 @@ Artifact lớn nằm ngoài git: `Kaggle/outputs/best_sasrec_Books_Electronics_1
 |---|---|---|
 | `/recommend` và `/users/sample` trả 500 | File `app/artifacts_combined/customer_mapping.db` tồn tại nhưng 0 byte (tạo nhầm bởi `sqlite3.connect`) → query bảng `users` lỗi | Xóa file 0 byte đó; API tự fallback |
 | `FileNotFoundError: Kaggle/...` | Chưa kéo Git LFS | `git lfs pull` |
-| Ảnh/tên sản phẩm trống | Thiếu `item_metadata.db` | Tải từ HF theo `DEMO_REQUIREMENTS.md` |
+| Ảnh/tên sản phẩm trống | Thiếu `item_metadata.db` | Tải từ HF theo `README.md` |
 | Port 8000 bận | Process uvicorn khác | `ps -ef | grep uvicorn`, đổi `--port 8001` |
 | Kết quả tab Gợi ý không đổi khi nhập history | history < 5 item → fallback most-popular (thiết kế) | Nhập ≥ 5 item ID |
 
