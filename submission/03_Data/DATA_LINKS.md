@@ -34,6 +34,7 @@ Danh sách đầy đủ: https://huggingface.co/datasets/Clync/datn-deep-hybrid-
 | `minhteonguyn/data-prep` (Kaggle, 0,55 GB) | Ánh xạ `item_idx` 1..930.677 và split chuẩn dùng trong thí nghiệm. | https://www.kaggle.com/datasets/minhteonguyn/data-prep |
 | `nguynteo/mateea` (Kaggle) | Metadata sản phẩm (`combined_cb_prep/meta_text.parquet`) phục vụ nhánh SBERT/content. | https://www.kaggle.com/datasets/nguynteo/mateea |
 | `minhteonguyn/sbertclean-eval` (Kaggle) | SBERT clean eval output (embedding/score 930,677 item) để tái lập/đối chiếu nhánh SBERT. | https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval |
+| `nguynteo/sact` (Kaggle model) | Model SBERT/SACT dùng trong kernel SBERT clean. | https://www.kaggle.com/models/nguynteo/sact |
 
 ```bash
 kaggle datasets download -d minhteonguyn/data-prep -p "New Data" --unzip

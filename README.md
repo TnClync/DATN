@@ -71,6 +71,7 @@ Không cần cho demo. Nguồn gốc: **Amazon Review Data (2018)**, Ni et al. �
 | [minhteonguyn/data-prep](https://www.kaggle.com/datasets/minhteonguyn/data-prep) | 0,55 GB | ánh xạ `item_idx` 1..930.677, split chuẩn |
 | [nguynteo/mateea](https://www.kaggle.com/datasets/nguynteo/mateea) | — | metadata sản phẩm `combined_cb_prep/meta_text.parquet` |
 | [minhteonguyn/sbertclean-eval](https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval) | — | SBERT clean eval output (embedding/score 930,677 item) |
+| [nguynteo/sact](https://www.kaggle.com/models/nguynteo/sact) | — | model SBERT/SACT dùng trong kernel SBERT clean |
 
 Tải bằng CLI (cần `KAGGLE_API_TOKEN` hoặc `~/.kaggle/kaggle.json`; đã có `kaggle` trong `requirements.txt`):
 
