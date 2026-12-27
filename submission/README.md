@@ -61,7 +61,7 @@ submission/           # gói nộp
 | `app/artifacts_combined/item_metadata.db` (8,1 GB) | Ảnh/tên sản phẩm thật | [HF](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db) |
 | `app/artifacts_combined/user_history.db` (358 MB) | Lịch sử user demo | [HF](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db) |
 | `artifacts/sbert/sbert_item_embeddings_f16.npy` (682 MB) | Nhánh SBERT realtime | [HF](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy) |
-| `New Data/` (~15 GB) | Dữ liệu đã xử lý để train | [HF](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data) |
+| `New Data/` (~16 GB) | Tương tác 5-core, tập train/val/test, metadata gốc | [HF](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data) |
 
 Nguồn dữ liệu gốc: https://nijianmo.github.io/amazon/index.html. Kaggle tham khảo: [minhteonguyn/data-prep](https://www.kaggle.com/datasets/minhteonguyn/data-prep), [nguynteo/mateea](https://www.kaggle.com/datasets/nguynteo/mateea), [minhteonguyn/sbertclean-eval](https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval).
 

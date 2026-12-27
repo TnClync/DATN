@@ -8,7 +8,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-BASE = Path("/home/clyde/DATN")
+BASE = Path(__file__).resolve().parents[2]
 OUT = BASE / "Kaggle/outputs"
 sys.path.insert(0, str(OUT))
 from score_sasrec_clean import SASRec  # noqa: E402

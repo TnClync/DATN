@@ -659,7 +659,7 @@ Bảng 5.2 là số liệu offline trên ma trận 1+100 cố định. Demo onli
 
 ### 5.5.4 Cài đặt và chạy
 
-Hướng dẫn đầy đủ (Git LFS ~16 GB artifact, metadata 8,1 GB từ Hugging Face, Python 3.10+, RAM 8 GB, không cần GPU/Node vì frontend đã build sẵn) nằm ở `README.md`. Lệnh chạy:
+Hướng dẫn đầy đủ (Git LFS ~6 GB artifact, metadata 8,1 GB từ Hugging Face, Python 3.10+, RAM 8 GB, không cần GPU/Node vì frontend đã build sẵn) nằm ở `README.md`. Lệnh chạy:
 
 ```bash
 cd /home/clyde/DATN

@@ -7,7 +7,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-BASE = Path('/home/clyde/DATN')
+BASE = Path(__file__).resolve().parents[2]
 O = BASE / 'Kaggle/outputs'
 z = np.load(BASE / 'Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz')
 users = z['eval_users']

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-BASE = Path("/home/clyde/DATN")
+BASE = Path(__file__).resolve().parents[2]
 O = BASE / "Kaggle/outputs"
 z = np.load(BASE / "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz")
 

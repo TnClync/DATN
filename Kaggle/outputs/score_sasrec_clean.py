@@ -7,7 +7,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-BASE = Path("/home/clyde/DATN")
+BASE = Path(__file__).resolve().parents[2]
 NPZ = BASE / "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz"
 CKPT = BASE / "Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt"
 OUT = BASE / "Kaggle/outputs"

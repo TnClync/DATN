@@ -4,7 +4,7 @@ Hệ thống gợi ý lai cho Amazon Reviews (Books + Electronics). Model chốt
 
 ![Demo UI](docs/assets/demo_ui.png)
 
-> Yêu cầu: Python 3.10+, Git + Git LFS, 8 GB RAM (16 GB khuyến nghị), ~25 GB disk, inference CPU (không cần GPU). Frontend đã build sẵn ở `app/frontend/dist/`, không cần Node.js.
+> Yêu cầu: Python 3.10+, Git + Git LFS, 8 GB RAM (16 GB khuyến nghị), ~20 GB disk, inference CPU (không cần GPU). Frontend đã build sẵn ở `app/frontend/dist/`, không cần Node.js.
 
 ## 1) Cài đặt
 
@@ -12,7 +12,7 @@ Hệ thống gợi ý lai cho Amazon Reviews (Books + Electronics). Model chốt
 git lfs install
 git clone https://github.com/TnClync/DATN.git
 cd DATN
-git lfs pull            # ~16 GB artifact LFS
+git lfs pull            # ~6 GB artifact LFS
 uv sync                 # hoặc: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
@@ -20,7 +20,7 @@ uv sync                 # hoặc: python3 -m venv .venv && .venv/bin/pip install
 
 Không cần script riêng: toàn bộ dữ liệu chạy demo tải được qua **2 nguồn** sau (`git lfs` + Hugging Face). Dữ liệu thô để huấn luyện lại là tuỳ chọn (mục 3).
 
-### 2.1) Artifact demo qua Git LFS (~16 GB, bắt buộc)
+### 2.1) Artifact demo qua Git LFS (~6 GB, bắt buộc)
 
 Nguồn: [github.com/TnClync/DATN](https://github.com/TnClync/DATN). Repo git chỉ chứa file pointer `.npy/.npz/.pt` (bấm vào file trên GitHub sẽ chỉ thấy pointer, không tải được nội dung thật); chạy lệnh này để kéo nội dung (nếu đã clone trước khi cài LFS thì chỉ cần `git lfs pull`):
 
@@ -53,17 +53,25 @@ Cách 1 (khuyến nghị, tự động):
 python scripts/download_demo_data.py
 ```
 
-Script tải đúng 3 file HF vào đúng đường dẫn (bỏ qua file đã có) và tải `sbert_clean_test_scores_fp16.npy` (bản clean) từ Kaggle `minhteonguyn/sbertclean-eval` để thay file score cũ.
+Script tải đúng 3 file HF vào đúng đường dẫn (bỏ qua file đã có) và tải `sbert_clean_test_scores_fp16.npy` (bản clean) từ Kaggle `minhteonguyn/sbertclean-eval`. File này đã có sẵn trong Git LFS, bước Kaggle chỉ để đối chiếu.
 
-> Lưu ý: nếu không có Kaggle API (`~/.kaggle/kaggle.json`), tải thủ công file `sbert_clean_test_scores_fp16.npy` từ https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval và chép vào `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy`.
+> Không có Kaggle API vẫn chạy demo bình thường. Nếu cần bản gốc, tải thủ công file `sbert_clean_test_scores_fp16.npy` từ https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval và chép vào `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy`.
 
 Cách 2 (không cần Python): bấm link tải trực tiếp ở bảng trên, rồi chép vào đúng đường dẫn.
 
 ### 2.3) Dữ liệu gốc / dữ liệu huấn luyện (chỉ cần nếu tự huấn luyện lại)
 
-Không cần cho demo. Nguồn gốc: **Amazon Review Data (2018)**, Ni et al. — https://nijianmo.github.io/amazon/index.html (tải category *Books* và *Electronics*, bản 5-core).
+Không cần cho demo. Nguồn gốc: **Amazon Review Data (2018)**, Ni et al. — https://nijianmo.github.io/amazon/index.html (tải dữ liệu review đầy đủ của *Books* và *Electronics*; bước lọc 5-core do nhóm tự làm).
 
-- **`New Data/` (dữ liệu đã xử lý dùng để train, ~15 GB):** https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data
+- **`New Data/` trên Hugging Face (~16 GB):** https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data
+
+| Thư mục | Loại | Nội dung |
+|---|---|---|
+| `Interactions_5core/` | Đã xử lý | 37.356.341 tương tác sau lọc 5-core hai chiều (200 file parquet) |
+| `5core_prepped/5core_prepped/` | Đã xử lý, **dùng để train/đánh giá** | Tập train/val/test của Books và Electronics (~0,55 GB) |
+| `Metadata/` | Gốc | `meta_Books.json`, `meta_Electronics.json`: mô tả sản phẩm (~15 GB) |
+| `dataset_statistics.json`, `kcore_history.json` | Thống kê | Số liệu trước/sau lọc và từng vòng 5-core |
+
 - Dữ liệu tham khảo trên Kaggle:
 
 | Dataset | Link | Dùng cho |

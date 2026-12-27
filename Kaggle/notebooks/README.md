@@ -9,9 +9,10 @@ Sắp xếp theo mục đích/tài khoản nguồn.
   - `als-sasrec(4).ipynb`
   - `train-als-datn-combined(4).ipynb`
   - `asaav.ipynb` (audit/eval)
+  - `clean-rerank-2gpu-als-sasrec.ipynb` (chạy lại reranker 2 nhánh)
+  - `sbert-clean-930k-eval.ipynb` (embedding và điểm SBERT của model chốt)
 - `nguynteo/` — notebook liên quan tài khoản Kaggle nguynteo
-  - `sbert_clean_930k_nguynteo.ipynb`
-  - `sbert_clean_930k.ipynb` / `sbert_clean_930k.py`
+  - `sbert_clean_930k.ipynb` (bản `.py`: `Kaggle/kernels/sbert_clean_930k/`)
   - `sbert_fusion_suite.ipynb`
   - `train-bpr-datn-combined(1).ipynb`
 

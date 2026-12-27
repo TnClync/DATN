@@ -4,7 +4,7 @@ Kết quả/báo cáo sạch (cùng ma trận ứng viên 1+100, seed 2027, N=2.
 
 ## Model được chọn
 - `listwise_mlp_3b_sbert` (ALS + SASRec + SBERT, 14 đặc trưng, 1.025 tham số, fit 500k val users) — HR@10 **0.8009** / NDCG@10 **0.6122** (test).
-- Demo hiện đóng gói bản 2 nhánh `listwise_mlp_10ep` (ALS + SASRec, 9 đặc trưng, 705 tham số): HR@10 0.7661 / NDCG@10 0.5830.
+- Demo chạy model chốt 3 nhánh. Bản 2 nhánh `listwise_mlp_10ep` (ALS + SASRec, 9 đặc trưng, 705 tham số, HR@10 0.7661 / NDCG@10 0.5830) giữ lại để so sánh.
 
 ## Báo cáo
 - `BAO_CAO_DATN.md` — báo cáo chính.
@@ -23,4 +23,4 @@ Kết quả/báo cáo sạch (cùng ma trận ứng viên 1+100, seed 2027, N=2.
 
 ## Ghi chú
 - Không dùng số cũ có leak history/train-on-test làm kết luận.
-- File lớn (`*.npy/*.npz/*.pt` model/score) và `task.txt` (token) không push.
+- Kết quả các thí nghiệm trước: `Kaggle/results_archive/`. File lớn (`*.npy/*.npz/*.pt`) lưu bằng Git LFS.
