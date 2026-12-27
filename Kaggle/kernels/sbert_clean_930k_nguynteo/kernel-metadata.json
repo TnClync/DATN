@@ -1,0 +1,21 @@
+{
+  "id": "nguynteo/sbert-clean-930k-eval",
+  "title": "sbert-clean-930k-eval",
+  "code_file": "sbert_clean_930k.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": ["gpu"],
+  "dataset_sources": [
+    "nguynteo/mateea",
+    "minhteonguyn/data-prep"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": [
+    "nguynteo/sact/PyTorch/default/1"
+  ]
+}
