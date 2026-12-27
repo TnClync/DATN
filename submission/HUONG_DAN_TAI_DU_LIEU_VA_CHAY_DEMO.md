@@ -49,18 +49,28 @@ for src, dst in files.items():
     p = hf_hub_download(repo_id=repo, filename=src, repo_type="dataset")
     shutil.copy(p, dst)
     print("ok", dst)
+
+# metadata + SBERT embedding (cho ảnh/tên thật và realtime 3 nhánh)
+extra = {
+    "artifacts/item_metadata.db": "app/artifacts_combined/item_metadata.db",
+    "artifacts/user_history.db": "app/artifacts_combined/user_history.db",  # tuỳ chọn
+    "artifacts/sbert/sbert_item_embeddings_f16.npy": "artifacts/sbert/sbert_item_embeddings_f16.npy",
+}
+for src, dst in extra.items():
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    p = hf_hub_download(repo_id=repo, filename=src, repo_type="dataset")
+    shutil.copy(p, dst)
+    print("ok", dst)
 PY
 ```
 
-### 2.2. Metadata sản phẩm (bắt buộc để có ảnh/tên thật, ~8,1 GB)
+### 2.2. Metadata + SBERT embedding (từ Hugging Face)
 
-Tải trực tiếp (không cần git):
-- https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db
-
-Chép vào: `app/artifacts_combined/item_metadata.db`
-
-Tuỳ chọn:
-- https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db -> `app/artifacts_combined/user_history.db`
+| File | Bắt buộc | Link tải trực tiếp | Đặt tại |
+|---|---|---|---|
+| `item_metadata.db` (8,1 GB) | Có (ảnh/tên thật) | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db | `app/artifacts_combined/item_metadata.db` |
+| `user_history.db` (358 MB) | Tuỳ chọn | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db | `app/artifacts_combined/user_history.db` |
+| `sbert_item_embeddings_f16.npy` (1,76 GB) | Để `/recommend` chạy 3 nhánh realtime | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy | `artifacts/sbert/sbert_item_embeddings_f16.npy` |
 
 ### 2.3. Dữ liệu gốc / dữ liệu huấn luyện (không cần cho demo)
 

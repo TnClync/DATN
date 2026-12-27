@@ -35,29 +35,38 @@ git lfs ls-files --size | head        # kiểm tra đã có nội dung thật
 | Offline `/demo/clean` (3 nhánh, chốt) | `Kaggle/outputs/{sasrec,als}_clean_test_scores_fp16.npy`, `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy`, `Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz` |
 | Realtime `/recommend` (2 nhánh) | `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy`, `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz`, `model_demo/listwise_mlp_10ep.pt` |
 
-### 2.2) Metadata sản phẩm (ảnh/tên thật) từ Hugging Face (~8,1 GB)
+### 2.2) Metadata + SBERT embedding từ Hugging Face
 
-`app/artifacts_combined/item_metadata.db` **không nằm trong git**, tải 1 lần tại:
-- [item_metadata.db (8,1 GB, bắt buộc để có ảnh/tên thật)](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db)
-- [user_history.db (358 MB, tuỳ chọn)](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db)
+Nguồn: [HF dataset · Clync/datn-deep-hybrid-recommender-data](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data)
 
-Danh sách đầy đủ: [HF dataset · artifacts](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/artifacts). Thiếu `item_metadata.db` thì API vẫn chạy nhưng UI không hiện ảnh/tên sản phẩm thật.
+| File | Kích thước | Bắt buộc | Link tải trực tiếp |
+|---|---:|---|---|
+| `app/artifacts_combined/item_metadata.db` | 8,1 GB | Có (ảnh/tên thật) | [item_metadata.db](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db) |
+| `app/artifacts_combined/user_history.db` | 358 MB | Tuỳ chọn | [user_history.db](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db) |
+| `artifacts/sbert/sbert_item_embeddings_f16.npy` | 1,76 GB | Để `/recommend` chạy 3 nhánh realtime | [sbert_item_embeddings_f16.npy](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy) |
 
-Cách 1 (tự động, cần `huggingface_hub` đã có trong `requirements.txt`):
+Thiếu `item_metadata.db` thì API vẫn chạy nhưng không có ảnh/tên thật. Thiếu SBERT embedding thì `/recommend` tự fallback 2 nhánh.
+
+Cách 1 (tự động, cần `huggingface_hub`):
 
 ```bash
 python - <<'PY'
 from huggingface_hub import hf_hub_download
-import shutil
+import os, shutil
 repo = "Clync/datn-deep-hybrid-recommender-data"
-for name in ("item_metadata.db", "user_history.db"):  # user_history.db tuỳ chọn
-    p = hf_hub_download(repo_id=repo, filename=f"artifacts/{name}", repo_type="dataset")
-    shutil.copy(p, f"app/artifacts_combined/{name}")
-    print("ok", name)
+for src, dst in [
+    ("artifacts/item_metadata.db", "app/artifacts_combined/item_metadata.db"),
+    ("artifacts/user_history.db", "app/artifacts_combined/user_history.db"),      # tuỳ chọn
+    ("artifacts/sbert/sbert_item_embeddings_f16.npy", "artifacts/sbert/sbert_item_embeddings_f16.npy"),  # realtime 3 nhánh
+]:
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    p = hf_hub_download(repo_id=repo, filename=src, repo_type="dataset")
+    shutil.copy(p, dst)
+    print("ok", dst)
 PY
 ```
 
-Cách 2 (không cần Python): bấm trực tiếp vào link `item_metadata.db` / `user_history.db` ở trên để tải, rồi chép vào `app/artifacts_combined/`.
+Cách 2 (không cần Python): bấm link tải trực tiếp ở bảng trên, rồi chép vào đúng đường dẫn.
 
 ### 2.3) Dữ liệu gốc / dữ liệu huấn luyện (chỉ cần nếu tự huấn luyện lại)
 
