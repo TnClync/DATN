@@ -25,8 +25,7 @@ Ket qua (test, 2.428.022 user)
 Cau truc thu muc nop
 --------------------
 - baocao.docx / baocao.pdf: bao cao
-- kehoach.pdf: ke hoach (ban scan co chu ky GVHD) [can bo sung]
-- baocao - turnitin.pdf: ket qua Turnitin [can bo sung]
+- baocao - turnitin.pdf: ket qua Turnitin
 - source_code/: ma nguon da loai bo file rac
 - submission/03_Data/DATA_LINKS.md: link tai du lieu lon
 - readme.txt: huong dan chay
