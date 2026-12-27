@@ -260,8 +260,8 @@ def models():
             {"id": "bpr", "name": "BPR (pairwise MF)", "type": "Collaborative", "desc": "5-core combined, factors=64, sampled 1+100 Hit@10=0.5397"},
             {"id": "sbert", "name": "SBERT Content-Based", "type": "Content", "desc": "all-MiniLM-L6-v2, 768-d (384 meta + 384 review), 930,677 items"},
             {"id": "late_fusion", "name": "Late Fusion (ALS + SBERT)", "type": "Hybrid", "desc": "Linear α·ALS + (1−α)·SBERT over the combined item space"},
-            {"id": "listwise_mlp_10ep", "name": "Listwise MLP 2-branch (ALS+SASRec)", "type": "Hybrid Rerank (realtime)", "desc": "Realtime demo / 2-branch: HR@10 0.7661, NDCG@10 0.5830 (1+100)"},
-            {"id": "listwise_mlp_3b_sbert", "name": "Listwise MLP 3-branch + SBERT (chốt)", "type": "Hybrid Rerank (offline demo)", "desc": "Model chốt offline: HR@10 0.8009, NDCG@10 0.6122 (1+100, clean test 2,428,022 users)"}
+            {"id": "listwise_mlp_10ep", "name": "Listwise MLP 2-branch (ALS+SASRec)", "type": "Hybrid Rerank (fallback realtime)", "desc": "Fallback realtime khi thiếu SBERT embedding: HR@10 0.7661, NDCG@10 0.5830 (1+100)"},
+            {"id": "listwise_mlp_3b_sbert", "name": "Listwise MLP 3-branch + SBERT (chốt)", "type": "Hybrid Rerank (offline + realtime)", "desc": "Model chốt: HR@10 0.8009, NDCG@10 0.6122 (1+100, clean test 2,428,022 users). Realtime dùng được khi có sbert_item_embeddings_f16.npy."}
         ]
     }
 
@@ -479,9 +479,9 @@ def recommend(req: RecommendRequest):
     alpha = max(0.0, min(0.8, float(req.alpha)))
     min_interactions = max(1, int(req.min_interactions))
 
-    # Best model: score the submitted interaction history with the chosen
-    # listwise ALS+SASRec reranker. Empty history => cold-start mostpop.
-    if req.model in ("listwise_mlp_10ep", "best"):
+    # Best model: score the submitted interaction history with the listwise reranker.
+    # Prefers 3-branch (+SBERT) when SBERT embeddings exist; else 2-branch. Empty history => mostpop.
+    if req.model in ("listwise_mlp_10ep", "listwise_mlp_3b_sbert", "best"):
         if req.history is not None:
             history = list(dict.fromkeys(int(i) for i in req.history))
             history_source = "request"
@@ -491,19 +491,21 @@ def recommend(req: RecommendRequest):
         else:
             history, history_source = [], "none"
         t0 = time.perf_counter()
+        svc = get_listwise_service()
         try:
-            raw_items, rank_source = get_listwise_service().recommend(
+            raw_items, rank_source = svc.recommend(
                 history, req.k, min_interactions=min_interactions
             )
         except Exception:
             raw_items, rank_source = list(range(min(req.k, 50))), "fallback"
         raw_meta = [get_item_metadata(it) for it in raw_items]
         items, items_meta = _dedup_listings(raw_items, raw_meta, req.k)
+        model_name = getattr(svc, "model_name", "listwise_mlp_10ep")
         return {
             "customer_id": cid,
             "user_idx": uidx,
             "user_status": user_status,
-            "model": "listwise_mlp_10ep",
+            "model": model_name,
             "alpha": alpha,
             "k": req.k,
             "latency_ms": round((time.perf_counter() - t0) * 1000, 2),
@@ -515,7 +517,7 @@ def recommend(req: RecommendRequest):
             "min_interactions": min_interactions,
             "enough_history": rank_source == "listwise",
             "message": (
-                f"Đã dùng listwise_mlp_10ep (ALS+SASRec) trên {len(history)} tương tác."
+                f"Đã dùng {model_name} trên {len(history)} tương tác."
                 if rank_source == "listwise" else
                 f"User mới ({len(history)}/{min_interactions} tương tác) — gợi ý phổ biến (mostpop)."
             ),

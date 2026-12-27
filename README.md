@@ -1,6 +1,6 @@
 # Deep Hybrid Recommender System (DATN)
 
-Hệ thống gợi ý lai cho Amazon Reviews (Books + Electronics). Model chốt offline: `listwise_mlp_3b_sbert` (ALS + SASRec + SBERT, 14 features, 1.025 params, HR@10 0.8009 / NDCG@10 0.6122). Realtime `/recommend` dùng `listwise_mlp_10ep` (2 nhánh, 9 features).
+Hệ thống gợi ý lai cho Amazon Reviews (Books + Electronics). Model chốt: `listwise_mlp_3b_sbert` (ALS + SASRec + SBERT, 14 features, 1.025 params, HR@10 0.8009 / NDCG@10 0.6122). `/recommend` realtime tự dùng 3 nhánh khi có `artifacts/sbert/sbert_item_embeddings_f16.npy`; nếu thiếu thì fallback `listwise_mlp_10ep` (2 nhánh).
 
 ![Demo UI](docs/assets/demo_ui.png)
 

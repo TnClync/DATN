@@ -1,14 +1,15 @@
-"""Realtime serving for the 2-branch listwise reranker (ALS + SASRec).
+"""Realtime serving for the listwise reranker (ALS + SASRec [+ SBERT]).
 
-This serves `listwise_mlp_10ep` (9 features, 705 params) for interactive requests.
-The offline selected model is `listwise_mlp_3b_sbert` (14 features, +SBERT), but
-that model needs precomputed SBERT candidate scores and is served via /demo/clean.
+Prefers the 3-branch model `listwise_mlp_3b_sbert` (14 features) when SBERT item
+embeddings are available locally; falls back to 2-branch `listwise_mlp_10ep`.
 
 Data sources (local artifacts):
   - ALS item factors: Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy
   - SASRec checkpoint: Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt
   - Prepped npz: Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz
-  - Reranker state: model_demo/listwise_mlp_10ep.pt
+  - Reranker state: model_demo/listwise_mlp_10ep.pt (2b) or
+    Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt (3b)
+  - SBERT embeddings (optional, enables 3b): artifacts/sbert/sbert_item_embeddings_f16.npy
 """
 from __future__ import annotations
 
@@ -22,13 +23,16 @@ import numpy as np
 from ..models.early_mlp_reranker import load_listwise_reranker, score_candidates
 
 ROOT = Path(__file__).resolve().parents[3]
-MODEL_NAME = "listwise_mlp_10ep"
-MODEL_ROLE = "realtime_2branch"
+MODEL_2B = ROOT / "model_demo/listwise_mlp_10ep.pt"
+MODEL_3B = ROOT / "Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt"
 # Data sources
 ALS_ITEM = ROOT / "Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy"
 SAS_CKPT = ROOT / "Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt"
 SAS_NPZ = ROOT / "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz"
-MLP_STATE = ROOT / "model_demo/listwise_mlp_10ep.pt"
+SBERT_EMB = [
+    ROOT / "artifacts/sbert/sbert_item_embeddings_f16.npy",
+    ROOT / "app/artifacts_combined/sbert_item_embeddings_f16.npy",
+]
 
 _LOCK = threading.Lock()
 _SERVICE = None
@@ -60,9 +64,18 @@ class ListwiseService:
         self.sas.load_state_dict(ck["model_state_dict"])
         self.sas.eval()
         self.seq_len = int(cfg["seq_len"])
-        self.mlp = load_listwise_reranker(MLP_STATE)
-        self.model_name = MODEL_NAME
-        self.status = f"{MODEL_NAME} loaded ({MODEL_ROLE}, ALS aligned + SASRec 1head)"
+
+        self.sbert_emb = None
+        for p in SBERT_EMB:
+            if p.exists():
+                self.sbert_emb = np.load(p, mmap_mode="r")
+                break
+        use_3b = self.sbert_emb is not None and MODEL_3B.exists()
+        model_path = MODEL_3B if use_3b else MODEL_2B
+        self.mlp = load_listwise_reranker(model_path)
+        self.model_name = "listwise_mlp_3b_sbert" if use_3b else "listwise_mlp_10ep"
+        branch = "3-branch ALS+SASRec+SBERT" if use_3b else "2-branch ALS+SASRec (SBERT embedding not found)"
+        self.status = f"{self.model_name} loaded ({branch})"
 
     def mostpop(self, k: int, exclude: set[int]) -> list[int]:
         out = [int(i) for i in self.popular if int(i) not in exclude]
@@ -94,8 +107,22 @@ class ListwiseService:
         with self.torch.inference_mode():
             sas = self.sas("score", self.torch.from_numpy(seq), candidates=cand_t).numpy()
         als = np.asarray(items[cand] @ user_vec, dtype=np.float32)[None, :]
-        rerank = score_candidates(self.mlp, sas.astype(np.float32), als,
-                                  hist_len=np.asarray([len(hist)], dtype=np.float32))[0]
+
+        sbert = None
+        if self.sbert_emb is not None:
+            sb = np.asarray(self.sbert_emb, dtype=np.float32)
+            if rows.max() < len(sb) and cand.max() < len(sb):
+                u_sb = sb[rows].mean(axis=0)
+                sbert = np.asarray(sb[cand] @ u_sb, dtype=np.float32)[None, :]
+
+        try:
+            rerank = score_candidates(self.mlp, sas.astype(np.float32), als,
+                                      hist_len=np.asarray([len(hist)], dtype=np.float32),
+                                      sbert_scores=sbert)[0]
+        except ValueError:
+            # model/feature mismatch: fall back to 2-branch scoring
+            rerank = score_candidates(self.mlp, sas.astype(np.float32), als,
+                                      hist_len=np.asarray([len(hist)], dtype=np.float32))[0]
         top = np.argsort(-rerank)[:k]
         return [int(cand[i]) for i in top], "listwise"
 
