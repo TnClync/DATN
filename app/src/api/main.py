@@ -953,7 +953,7 @@ def clean_demo(n: int = 10, offset: int = 0, model: str = "3b"):
                 meta = get_item_metadata(item_idx)
             else:
                 meta = prods[cid] if cid < len(prods) else {"candidate": cid, "name": f"Sản phẩm #{cid}", "category": "Product", "brand": "", "price": "", "image": ""}
-            top_products.append({**meta, "candidate": cid, "item_idx": item_idx_1b, "rank": len(top_products) + 1, "is_ground_truth": cid == 0})
+            top_products.append({**meta, "name": meta.get("name") or meta.get("title", ""), "image": meta.get("image") or meta.get("image_url", ""), "candidate": cid, "item_idx": item_idx_1b, "rank": len(top_products) + 1, "is_ground_truth": cid == 0})
         gt_item_idx = int(row_cands[0]) if row_cands is not None else None
         rows.append({
             "row": offset + i,

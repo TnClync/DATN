@@ -81,14 +81,14 @@ class ListwiseService:
         self.status = f"{self.model_name} loaded ({branch})"
 
     def mostpop(self, k: int, exclude: set[int]) -> list[int]:
-        out = [int(i) for i in self.popular if int(i) not in exclude]
+        out = [int(i) + 1 for i in self.popular if int(i) + 1 not in exclude]
         if len(out) < k:
-            out += [i for i in range(min(self.num_items, k + len(exclude))) if i not in exclude and i not in out]
+            out += [i for i in range(1, min(self.num_items, k + len(exclude)) + 1) if i not in exclude and i not in out]
         return out[:k]
 
     def recommend(self, history: list[int] | None, k: int,
                   min_interactions: int = 5) -> tuple[list[int], str]:
-        hist = list(dict.fromkeys(int(i) for i in (history or []) if 0 <= int(i) < self.num_items))
+        hist = list(dict.fromkeys(int(i) for i in (history or []) if 1 <= int(i) <= self.num_items))
         if len(hist) < min_interactions:
             return self.mostpop(k, set(hist)), "mostpop"
         if self.item_factors is None:
@@ -134,7 +134,7 @@ class ListwiseService:
             rerank = score_candidates(self.mlp, sas.astype(np.float32), als,
                                       hist_len=np.asarray([len(hist)], dtype=np.float32))[0]
         top = np.argsort(-rerank)[:k]
-        return [int(cand[i]) for i in top], "listwise"
+        return [int(cand[i]) + 1 for i in top], "listwise"
 
 
 def get_listwise_service() -> ListwiseService:
