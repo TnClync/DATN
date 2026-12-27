@@ -1,6 +1,6 @@
 # Deep Hybrid Recommender System (DATN)
 
-Hệ thống gợi ý lai cho Amazon Reviews (Books + Electronics). Model chốt: `listwise_mlp_3b_sbert` (ALS + SASRec + SBERT, 14 features, 1.025 params, HR@10 0.8009 / NDCG@10 0.6122). `/recommend` realtime tự dùng 3 nhánh khi có `artifacts/sbert/sbert_item_embeddings_f16.npy`; nếu thiếu thì fallback `listwise_mlp_10ep` (2 nhánh).
+Hệ thống gợi ý lai cho Amazon Reviews (Books + Electronics). Model chốt (offline 1+100): `listwise_mlp_3b_sbert` (ALS + SASRec + SBERT, 14 features, 1.025 params, HR@10 0.8009 / NDCG@10 0.6122 trên báo cáo). `/demo/clean` rerank từ điểm precompute; `/recommend` realtime tính điểm ALS+SASRec trực tiếp (và dùng thêm SBERT nếu có `artifacts/sbert/sbert_item_embeddings_f16.npy` đúng ánh xạ 930,677 item, nếu thiếu thì fallback 2 nhánh).
 
 ![Demo UI](docs/assets/demo_ui.png)
 
@@ -32,8 +32,8 @@ git lfs ls-files --size | head        # kiểm tra đã có nội dung thật
 
 | Mục đích | File tải về từ LFS |
 |---|---|
-| Offline `/demo/clean` (3 nhánh, chốt) | `Kaggle/outputs/{sasrec,als}_clean_test_scores_fp16.npy`, `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy`, `Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz` |
-| Realtime `/recommend` (2 nhánh) | `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy`, `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz`, `model_demo/listwise_mlp_10ep.pt` |
+| Offline `/demo/clean` (3 nhánh, chốt) | `Kaggle/outputs/{sasrec,als}_clean_test_scores_fp16.npy`, `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy`, `Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz`, `Kaggle/outputs/sasrec_clean_test_cands_i32.npy` |
+| Realtime `/recommend` | `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy`, `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz`, `model_demo/listwise_mlp_10ep.pt` |
 
 ### 2.2) Metadata + SBERT embedding từ Hugging Face
 
@@ -43,9 +43,9 @@ Nguồn: [HF dataset · Clync/datn-deep-hybrid-recommender-data](https://hugging
 |---|---:|---|---|
 | `app/artifacts_combined/item_metadata.db` | 8,1 GB | Có (ảnh/tên thật) | [item_metadata.db](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db) |
 | `app/artifacts_combined/user_history.db` | 358 MB | Tuỳ chọn | [user_history.db](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db) |
-| `artifacts/sbert/sbert_item_embeddings_f16.npy` | 1,76 GB | Để `/recommend` chạy 3 nhánh realtime | [sbert_item_embeddings_f16.npy](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy) |
+| `artifacts/sbert/sbert_item_embeddings_f16.npy` | 682 MB | Để `/recommend` dùng thêm nhánh SBERT (3 nhánh) | [sbert_item_embeddings_f16.npy](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy) |
 
-Thiếu `item_metadata.db` thì API vẫn chạy nhưng không có ảnh/tên thật. Thiếu SBERT embedding thì `/recommend` tự fallback 2 nhánh.
+Thiếu `item_metadata.db` thì API vẫn chạy nhưng không có ảnh/tên thật. Thiếu SBERT embedding (hoặc sai ánh xạ/shape) thì `/recommend` tự fallback 2 nhánh.
 
 Cách 1 (tự động, cần `huggingface_hub`):
 

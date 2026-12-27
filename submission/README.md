@@ -43,7 +43,7 @@ Các file cần có:
 |---|---|---|---|
 | `item_metadata.db` (8,1 GB) | Có (ảnh/tên thật) | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db | `app/artifacts_combined/item_metadata.db` |
 | `user_history.db` (358 MB) | Tuỳ chọn | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db | `app/artifacts_combined/user_history.db` |
-| `sbert_item_embeddings_f16.npy` (1,76 GB) | Để `/recommend` chạy 3 nhánh realtime | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy | `artifacts/sbert/sbert_item_embeddings_f16.npy` |
+| `sbert_item_embeddings_f16.npy` (682 MB) | Để `/recommend` dùng thêm nhánh SBERT (3 nhánh) | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy | `artifacts/sbert/sbert_item_embeddings_f16.npy` |
 
 ### 2.3. Dữ liệu gốc / dữ liệu huấn luyện (không cần cho demo)
 

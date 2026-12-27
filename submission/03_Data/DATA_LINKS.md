@@ -21,7 +21,7 @@ Nguồn: https://github.com/TnClync/DATN (`git lfs pull`).
 |---|---|---|
 | `app/artifacts_combined/item_metadata.db` (8,1 GB) | Hiển thị ảnh/tên/brand/category thật cho sản phẩm trong UI/API. | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db |
 | `app/artifacts_combined/user_history.db` (358 MB, tuỳ chọn) | Lịch sử user demo/login để gợi ý realtime có ngữ cảnh. | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db |
-| `artifacts/sbert/sbert_item_embeddings_f16.npy` (1,76 GB) | Embedding SBERT item để `/recommend` tính điểm nhánh SBERT realtime (bật model 3 nhánh). | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy |
+| `artifacts/sbert/sbert_item_embeddings_f16.npy` (682 MB) | Embedding SBERT item (930,677 item, 384d) để `/recommend` tính điểm nhánh SBERT realtime. | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy |
 
 Danh sách đầy đủ: https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/artifacts
 
