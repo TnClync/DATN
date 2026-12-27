@@ -947,12 +947,13 @@ def clean_demo(n: int = 10, offset: int = 0, model: str = "3b"):
         row_cands = cands[offset + i] if cands is not None else None
         top_products = []
         for cid in top_demo:
-            item_idx = int(row_cands[cid]) if row_cands is not None and cid < len(row_cands) else None
+            item_idx_1b = int(row_cands[cid]) if row_cands is not None and cid < len(row_cands) else None
+            item_idx = (item_idx_1b - 1) if item_idx_1b is not None else None  # 0-based for metadata lookup
             if item_idx is not None:
                 meta = get_item_metadata(item_idx)
             else:
                 meta = prods[cid] if cid < len(prods) else {"candidate": cid, "name": f"Sản phẩm #{cid}", "category": "Product", "brand": "", "price": "", "image": ""}
-            top_products.append({**meta, "candidate": cid, "item_idx": item_idx, "rank": len(top_products) + 1, "is_ground_truth": cid == 0})
+            top_products.append({**meta, "candidate": cid, "item_idx": item_idx_1b, "rank": len(top_products) + 1, "is_ground_truth": cid == 0})
         gt_item_idx = int(row_cands[0]) if row_cands is not None else None
         rows.append({
             "row": offset + i,
