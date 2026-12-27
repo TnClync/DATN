@@ -70,3 +70,7 @@ sasrec_metrics_*.json
 .opencode/
 
 AGENTS.md
+
+# local drafts / large submission zips
+docs/drafts/REPORT_DATN_TEMPLATE_EN.md
+submission/02_SourceCode/523H0191_523H0149_source.zip

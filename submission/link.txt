@@ -1,0 +1,3 @@
+Source code (GitHub): https://github.com/TnClync/DATN
+Source zip (LFS/clone): https://github.com/TnClync/DATN/archive/refs/heads/main.zip
+Data/artifacts (Hugging Face): https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data
