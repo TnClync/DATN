@@ -2,7 +2,8 @@
 
 ## 1) Artifact chạy demo (Git LFS, ~16 GB)
 
-Nguồn: https://github.com/TnClync/DATN (`git lfs pull`).
+Nguồn: https://github.com/TnClync/DATN (`git lfs pull`).  
+Bản sao Kaggle folder (notebook/output/model) cũng có trên HF: https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/Kaggle
 
 | File | Mục đích |
 |---|---|
@@ -22,6 +23,7 @@ Nguồn: https://github.com/TnClync/DATN (`git lfs pull`).
 | `app/artifacts_combined/item_metadata.db` (8,1 GB) | Hiển thị ảnh/tên/brand/category thật cho sản phẩm trong UI/API. | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db |
 | `app/artifacts_combined/user_history.db` (358 MB, tuỳ chọn) | Lịch sử user demo/login để gợi ý realtime có ngữ cảnh. | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db |
 | `artifacts/sbert/sbert_item_embeddings_f16.npy` (682 MB) | Embedding SBERT item (930,677 item, 384d) để `/recommend` tính điểm nhánh SBERT realtime. | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy |
+| `artifacts/sbert_fusion_suite/*` | Bộ model/biến thể SBERT fusion (listwise/early_mlp/inblock) + report. | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/artifacts/sbert_fusion_suite |
 
 Danh sách đầy đủ: https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/artifacts
 
