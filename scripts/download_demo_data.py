@@ -87,15 +87,15 @@ def download_kaggle(force: bool = False) -> None:
             api.dataset_download_file(dataset, file_name=fname, path=str(dst.parent), quiet=False)
             # kaggle may save as .zip
             zipped = dst.parent / (fname + ".zip")
-            if zipped.exists() and not dst.exists():
+            src = dst.parent / fname
+            if zipped.exists() and not src.exists():
                 with zipfile.ZipFile(zipped) as z:
                     z.extract(fname, path=str(dst.parent))
                 zipped.unlink()
-            if not dst.exists():
-                # sometimes kaggle names differently
-                candidates = list(dst.parent.glob(fname + "*"))
-                if candidates:
-                    candidates[0].rename(dst)
+            if not src.exists():
+                raise FileNotFoundError(f"Kaggle did not return {fname}")
+            os.replace(src, dst)  # overwrite the old score file
+            marker.write_text("ok\n")
             print(f"ok: {dst} ({dst.stat().st_size/1024/1024:.1f} MB)")
         except Exception as e:
             if required:

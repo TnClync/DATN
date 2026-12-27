@@ -143,10 +143,23 @@ def _load_demo_products():
     return _DEMO_PRODUCTS
 
 
+_META_MAP = None
+
+
+def _metadata_idx(item_idx: int) -> int:
+    """0-based model item id -> item_idx in item_metadata.db (matched by ASIN). -1 if unknown."""
+    global _META_MAP
+    if _META_MAP is None:
+        import gzip
+        with gzip.open(Path(__file__).resolve().parents[1] / "serving" / "item_idx_to_metadata.npy.gz") as f:
+            _META_MAP = np.load(f)
+    return int(_META_MAP[item_idx]) if 0 <= item_idx < len(_META_MAP) else -1
+
+
 def get_item_metadata(item_idx: int) -> dict[str, Any]:
     # Public API uses ORIGINAL item ids: pipeline.recommend already maps compact rows
     # through item_ids before returning. Do not map again (double mapping shows wrong items).
-    orig_idx = int(item_idx)
+    orig_idx = _metadata_idx(int(item_idx))
     # Real metadata from SQLite DB (built from raw nguynteo/item-profile). No fabrication.
     try:
         conn = sqlite3.connect(str(ARTIFACTS_DIR / "item_metadata.db"))
