@@ -82,7 +82,8 @@ flowchart LR
   * `Kaggle/bpr/bpr_best_Books+Electronics.pt` (860 MB) — checkpoint BPR gốc.
   * `Kaggle/bpr/bpr_clean_compat.pt` & `bpr_clean_val_compat.pt` (824 MB × 2) — bản retrain khớp ID chuẩn `data-prep`.
   * `Kaggle/outputs/bpr_clean_val_scores_fp16.npy` & `bpr_clean_test_scores_fp16.npy` (468 MB × 2) — điểm BPR precompute.
-  * Metric & log: `Kaggle/bpr/bpr_clean_local_test.json`, `Kaggle/bpr/bpr_clean_val_local.json` (history ep 1→5), `Kaggle/bpr/bpr_clean_benchmark.json` (history ep 1→10), `Kaggle/bpr/bpr-clean-benchmark.log`.
+  * Metric & log: `Kaggle/bpr/bpr_clean_local_test.json` (**số báo cáo chính**: HR@10 `0.7444` / NDCG@10 `0.5403`, `SparseAdam lr=0.005`, `batch=131072`, `best_epoch=5`, loss hội tụ `0.1064`), `Kaggle/bpr/bpr_clean_val_local.json` (history ep 1→5).
+  * *Lưu ý phân biệt:* `Kaggle/bpr/bpr_clean_benchmark.json` (HR@10 `0.5412`, `bpr-clean-benchmark.log`) là **lần thử Kaggle dùng dense optimizer `lr=1e-3, weight_decay=1e-4` nên bị kẹt/chưa hội tụ (loss `0.6625`)**, **không dùng làm số báo cáo chính**.
 
 ### `05_sbert` — Content-based (`all-MiniLM-L6-v2`, 384d, coverage 99.98%)
 * **Lấy từ đâu:** Kaggle `minhteonguyn/sbert-clean-930k-eval` & `nguynteo/sbert-clean-930k-eval` (input: `nguynteo/mateea` + `minhteonguyn/data-prep`).

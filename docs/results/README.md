@@ -22,5 +22,8 @@ Kết quả/báo cáo sạch (cùng ma trận ứng viên 1+100, seed 2027, N=2.
 - `Kaggle/outputs/kaggle_v5_clean_rerank_report.json` — xác nhận Kaggle v5.
 
 ## Ghi chú
+- **Phân biệt 2 file kết quả BPR-MF (tránh nhầm lẫn):**
+  - `Kaggle/bpr/bpr_clean_local_test.json` (**số báo cáo chính**): HR@10 **`0.7444`** / NDCG@10 **`0.5403`** (`SparseAdam`, `lr=0.005`, `batch=131072`, `best_epoch=5`, train loss hội tụ xuống `0.1064`).
+  - `Kaggle/bpr/bpr_clean_benchmark.json` (**lần thử Kaggle chưa hội tụ, không dùng làm số báo cáo**): HR@10 `0.5412` / NDCG@10 `0.3577` (dense optimizer `lr=1e-3`, `weight_decay=1e-4`, `batch=65536`; loss kẹt ở `0.6625`).
 - Không dùng số cũ có leak history/train-on-test làm kết luận.
 - Kết quả các thí nghiệm trước: `Kaggle/results_archive/`. File lớn (`*.npy/*.npz/*.pt`) lưu bằng Git LFS.
