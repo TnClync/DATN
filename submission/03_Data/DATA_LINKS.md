@@ -1,31 +1,38 @@
-# Nguồn tải dữ liệu (đầy đủ trong `README.md` mục 2)
+# Nguồn tải dữ liệu và mục đích từng bộ (đầy đủ trong `README.md` mục 2)
 
-## 1) Artifact chạy demo qua Git LFS (~16 GB)
+## 1) Artifact chạy demo (Git LFS, ~16 GB)
 
-Nguồn: https://github.com/TnClync/DATN
+Nguồn: https://github.com/TnClync/DATN (`git lfs pull`).
 
-```bash
-git lfs install
-git lfs pull
-git lfs ls-files --size | head
-```
+| File | Mục đích |
+|---|---|
+| `Kaggle/outputs/sasrec_clean_test_scores_fp16.npy` | Điểm SASRec precompute cho `/demo/clean` (ma trận 1+100). |
+| `Kaggle/outputs/als_clean_test_scores_fp16.npy` | Điểm ALS precompute cho `/demo/clean` (ma trận 1+100). |
+| `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy` | Điểm SBERT precompute cho `/demo/clean` nhánh 3 (1+100). |
+| `Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt` | Trọng số model chốt 3 nhánh (ALS+SASRec+SBERT, 14 feat) cho offline demo. |
+| `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz` | Dữ liệu đã prep (split/ánh xạ/candidate matrix) dùng cho demo và đánh giá. |
+| `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy` | ALS item factors để `/recommend` realtime tính điểm ALS. |
+| `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt` | Checkpoint SASRec để `/recommend` realtime tính điểm SASRec. |
+| `model_demo/listwise_mlp_10ep.pt` | Trọng số reranker 2 nhánh (fallback realtime khi thiếu SBERT embedding). |
 
-Gồm: `Kaggle/outputs/{sasrec,als}_clean_test_scores_fp16.npy`, `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy`, `Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt`, `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz`, `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy`, `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt`, `model_demo/listwise_mlp_10ep.pt`.
+## 2) Metadata + SBERT embedding (Hugging Face)
 
-## 2) Metadata + SBERT embedding từ Hugging Face
+| File | Mục đích | Link |
+|---|---|---|
+| `app/artifacts_combined/item_metadata.db` (8,1 GB) | Hiển thị ảnh/tên/brand/category thật cho sản phẩm trong UI/API. | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db |
+| `app/artifacts_combined/user_history.db` (358 MB, tuỳ chọn) | Lịch sử user demo/login để gợi ý realtime có ngữ cảnh. | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db |
+| `artifacts/sbert/sbert_item_embeddings_f16.npy` (1,76 GB) | Embedding SBERT item để `/recommend` tính điểm nhánh SBERT realtime (bật model 3 nhánh). | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy |
 
-- [item_metadata.db (8,1 GB, bắt buộc để có ảnh/tên thật)](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db) → chép vào `app/artifacts_combined/item_metadata.db`
-- [user_history.db (358 MB, tuỳ chọn)](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db) → `app/artifacts_combined/user_history.db`
-- [sbert_item_embeddings_f16.npy (1,76 GB, để `/recommend` chạy 3 nhánh realtime)](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy) → `artifacts/sbert/sbert_item_embeddings_f16.npy`
-- [Danh sách đầy đủ artifacts](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/artifacts)
+Danh sách đầy đủ: https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/artifacts
 
-Có thể tải tự động bằng snippet `hf_hub_download` trong `README.md` mục 2.2.
+## 3) Dữ liệu gốc / huấn luyện (không cần cho demo)
 
-## 3) Dữ liệu gốc / dữ liệu huấn luyện (không cần cho demo)
-
-- Nguồn gốc Amazon Review Data (2018), Ni et al.: https://nijianmo.github.io/amazon/index.html (chọn category *Books* và *Electronics*, bản 5-core).
-- `New Data/` (dữ liệu đã xử lý dùng để train, ~15 GB): https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data
-- Dữ liệu tham khảo trên Kaggle: [minhteonguyn/data-prep](https://www.kaggle.com/datasets/minhteonguyn/data-prep) (0,55 GB), [nguynteo/mateea](https://www.kaggle.com/datasets/nguynteo/mateea) (metadata).
+| Bộ dữ liệu | Mục đích | Link |
+|---|---|---|
+| Amazon Review Data (2018) — Books, Electronics (5-core) | Nguồn gốc thô để dựng lại pipeline (review/metadata gốc). | https://nijianmo.github.io/amazon/index.html |
+| `New Data/` (~15 GB, đã xử lý) | Dữ liệu đã lọc/chuẩn bị dùng cho train/eval (5-core, split, metadata). | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data |
+| `minhteonguyn/data-prep` (Kaggle, 0,55 GB) | Ánh xạ `item_idx` 1..930.677 và split chuẩn dùng trong thí nghiệm. | https://www.kaggle.com/datasets/minhteonguyn/data-prep |
+| `nguynteo/mateea` (Kaggle) | Metadata sản phẩm (`combined_cb_prep/meta_text.parquet`) phục vụ nhánh SBERT/content. | https://www.kaggle.com/datasets/nguynteo/mateea |
 
 ```bash
 kaggle datasets download -d minhteonguyn/data-prep -p "New Data" --unzip
