@@ -38,6 +38,13 @@ Danh sách đầy đủ: https://huggingface.co/datasets/Clync/datn-deep-hybrid-
 | `minhteonguyn/sbertclean-eval` (Kaggle) | SBERT clean eval output (embedding/score 930,677 item) để tái lập/đối chiếu nhánh SBERT. | https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval |
 | `nguynteo/sact` (Kaggle model) | Model SBERT/SACT dùng trong kernel SBERT clean. | https://www.kaggle.com/models/nguynteo/sact |
 
+### Kernel/output liên quan (nếu cần tái lập)
+
+| Nguồn | Mục đích | Link |
+|---|---|---|
+| `minhteonguyn/clean-rerank-2gpu-als-sasrec` (Kaggle kernel) | Bộ output clean rerank (`als/sasrec_*_scores_fp16.npy`, `early_mlp_clean.pt`, `listwise_mlp_clean.pt`, `report_clean_rerank.json`, `test/val_cands_i32.npy`) | https://www.kaggle.com/code/minhteonguyn/clean-rerank-2gpu-als-sasrec |
+| `minhteonguyn/sbert-clean-930k-eval` (Kaggle kernel) | Tạo embedding/score SBERT clean 930k | https://www.kaggle.com/code/minhteonguyn/sbert-clean-930k-eval |
+
 ```bash
 kaggle datasets download -d minhteonguyn/data-prep -p "New Data" --unzip
 kaggle datasets download -d nguynteo/mateea -p "New Data" --unzip
