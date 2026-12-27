@@ -11,7 +11,7 @@ Thong tin
 Mo ta
 -----
 He goi y lai ALS + SASRec + SBERT, rerank bang Listwise MLP 3 nhanh (14 feature, 1.025 params)
-tren Amazon Reviews 2018 (Books & Electronics), danh gia giao thuc 1+100.
+tren Amazon Reviews 2018 (Books & Electronics), danh gia giao thuc 1+100 (seed 2027).
 
 Ket qua (test, 2.428.022 user)
 ------------------------------
@@ -22,57 +22,37 @@ Ket qua (test, 2.428.022 user)
 - Listwise MLP 2 nhanh: HR@10 0.7661, NDCG@10 0.5830
 - Listwise MLP + SBERT (chot): HR@10 0.8009, NDCG@10 0.6122
 
-Cau truc thu muc nop
---------------------
-- baocao.docx / baocao.pdf: bao cao
-- baocao - turnitin.pdf: ket qua Turnitin
-- source_code/: ma nguon da loai bo file rac
-- submission/03_Data/DATA_LINKS.md: link tai du lieu lon
-- readme.txt: huong dan chay
-
-Tai du lieu / artifact lon
---------------------------
-1. Artifact demo (Git LFS, ~6 GB) - tu repo:
-   git lfs install
-   git clone https://github.com/TnClync/DATN.git
-   cd DATN
-   git lfs pull
-
-2. Metadata/embedding (Hugging Face):
-   - item_metadata.db (8.1 GB): https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/item_metadata.db
-     -> dat vao app/artifacts_combined/item_metadata.db
-   - user_history.db (358 MB, tuy chon): https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/user_history.db
-   - sbert_item_embeddings_f16.npy (682 MB): https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy
-     -> dat vao artifacts/sbert/sbert_item_embeddings_f16.npy
-
-3. Du lieu goc / tham khao:
-   - Amazon Review Data 2018: https://nijianmo.github.io/amazon/index.html (Books, Electronics, 5-core)
-   - New Data: tuong tac 5-core, tap train/val/test, metadata (~16 GB): https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data
-   - SBERT clean eval (Kaggle): https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval
-   - Danh sach day du: submission/03_Data/DATA_LINKS.md
+Cau truc luu tru
+----------------
+- GitHub (code demo, notebooks, tai lieu): https://github.com/TnClync/DATN
+- Hugging Face (toan bo data, model, ket qua): https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data
+  + New Data/  : du lieu Amazon Books + Electronics 5-core da xu ly
+  + artifacts/ : item_metadata.db, user_history.db, sbert_item_embeddings_f16.npy, listwise_mlp_3b_sbert.pt
+  + models/    : trong so & diem precompute theo tung buoc (01_data_prep -> 07_hybrid_bpr)
+  + results/   : JSON metrics, CI95, history.csv, log huan luyen va audit chong leak
 
 Huong dan chay demo
 -------------------
-Yeu cau: Python 3.10+, Git + Git LFS.
+Yeu cau: Python 3.10+, Git, RAM 8 GB+ (khuyen nghi 16 GB), ~15 GB o dia. Khong can GPU.
 
-Buoc 1: Lay code + artifact LFS
-   git lfs install && git clone https://github.com/TnClync/DATN.git && cd DATN && git lfs pull
+Buoc 1: Lay ma nguon
+   git clone https://github.com/TnClync/DATN.git
+   cd DATN
 
 Buoc 2: Cai moi truong
    python3 -m venv .venv
-   . .venv/bin/activate
+   . .venv/bin/activate        (Windows: .venv\Scripts\activate)
    pip install -r requirements.txt
+   (Hoac: uv sync)
 
-Buoc 3: Tai metadata/embedding/score clean
+Buoc 3: Tai toan bo du lieu & mo hinh chay demo tu Hugging Face
    python scripts/download_demo_data.py
-   (File diem SBERT da co san trong Git LFS. Ban goc: tai sbert_clean_test_scores_fp16.npy tu
-   https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval
-   va chep vao Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy)
+   (Tu dong bo qua file da co; khong can Kaggle token hay Git LFS.)
 
-Buoc 4: Chay
+Buoc 4: Chay server
    uvicorn app.src.api.main:app --host 0.0.0.0 --port 8000
 
-- Web UI: http://localhost:8000
+- Web UI: http://localhost:8000 (dang nhap: demo / demo123)
 - Demo model chot (offline): http://localhost:8000/demo/clean?n=10&offset=0&model=3b
 - CLI: python scripts/demo_clean_rerank.py --n 10
 
@@ -80,3 +60,4 @@ Luu y
 -----
 - /demo/clean dung diem precompute 1+100 (offline). /recommend la realtime theo history nhap vao.
 - Neu thieu SBERT embedding dung anh xa 930.677 item thi /recommend tu fallback 2 nhanh.
+- Xem ban do day du tai MODEL_GUIDE.md trong repo GitHub.
