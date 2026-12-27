@@ -888,29 +888,34 @@ def _load_clean_demo(use_3b: bool = True):
         _CLEAN["error"] = f"missing clean demo data: {', '.join(Path(m).name for m in missing)}"
         _CLEAN["missing_paths"] = missing
         return _CLEAN
-    import numpy as _np
-    from ..models.early_mlp_reranker import load_listwise_reranker, score_candidates
-    _CLEAN["sas"] = _np.load(sas_p, mmap_mode="r")
-    _CLEAN["als"] = _np.load(als_p, mmap_mode="r")
-    _CLEAN["sbert"] = _np.load(sb_p, mmap_mode="r") if use_3b else None
-    _CLEAN["model"] = load_listwise_reranker(state_p)
-    _CLEAN["model_name"] = "listwise_mlp_3b_sbert" if use_3b else "listwise_mlp_10ep"
-    _CLEAN["score_fn"] = score_candidates
-    _CLEAN["n"] = len(_CLEAN["sas"])
-    _CLEAN["hist"] = None
-    if npz_p.exists():
-        z = _np.load(npz_p)
-        users = z["eval_users"]
-        tr_off, va_off = z["tr_off"], z["va_off"]
-        _CLEAN["hist"] = _np.array([int(tr_off[u + 1] - tr_off[u]) + int(va_off[u + 1] - va_off[u]) for u in users], dtype=_np.int32)
-        _CLEAN["users"] = users
-    cands_p = root / _DEMO_DATA["cands"]
-    _CLEAN["cands"] = _np.load(cands_p, mmap_mode="r") if cands_p.exists() else None
-    prod_p = root / _DEMO_DATA["products"]
-    _CLEAN["products"] = json.loads(prod_p.read_text()) if prod_p.exists() else []
-    _CLEAN["loaded"] = True
-    _CLEAN["error"] = None
-    _CLEAN["key"] = key
+    try:
+        import numpy as _np
+        from ..models.early_mlp_reranker import load_listwise_reranker, score_candidates
+        _CLEAN["sas"] = _np.load(sas_p, mmap_mode="r")
+        _CLEAN["als"] = _np.load(als_p, mmap_mode="r")
+        _CLEAN["sbert"] = _np.load(sb_p, mmap_mode="r") if use_3b else None
+        _CLEAN["model"] = load_listwise_reranker(state_p)
+        _CLEAN["model_name"] = "listwise_mlp_3b_sbert" if use_3b else "listwise_mlp_10ep"
+        _CLEAN["score_fn"] = score_candidates
+        _CLEAN["n"] = len(_CLEAN["sas"])
+        _CLEAN["hist"] = None
+        if npz_p.exists():
+            z = _np.load(npz_p)
+            users = z["eval_users"]
+            tr_off, va_off = z["tr_off"], z["va_off"]
+            _CLEAN["hist"] = _np.array([int(tr_off[u + 1] - tr_off[u]) + int(va_off[u + 1] - va_off[u]) for u in users], dtype=_np.int32)
+            _CLEAN["users"] = users
+        cands_p = root / _DEMO_DATA["cands"]
+        _CLEAN["cands"] = _np.load(cands_p, mmap_mode="r") if cands_p.exists() else None
+        prod_p = root / _DEMO_DATA["products"]
+        _CLEAN["products"] = json.loads(prod_p.read_text()) if prod_p.exists() else []
+        _CLEAN["loaded"] = True
+        _CLEAN["error"] = None
+        _CLEAN["key"] = key
+    except Exception as e:
+        _CLEAN["loaded"] = True
+        _CLEAN["error"] = f"cannot load clean demo data (run git lfs pull?): {e}"
+        _CLEAN["key"] = key
     return _CLEAN
 
 

@@ -94,18 +94,19 @@ class ListwiseService:
         if self.item_factors is None:
             return self.mostpop(k, set(hist)), "mostpop"
 
-        rows = np.asarray(hist[-self.seq_len:], dtype=np.int64)
+        rows = np.asarray(hist[-self.seq_len:], dtype=np.int64)  # 1-based item ids
+        idx = rows - 1  # 0-based into factor/embedding arrays
         items = np.asarray(self.item_factors, dtype=np.float32)
-        user_vec = items[rows].mean(axis=0).astype(np.float32)
+        user_vec = items[idx].mean(axis=0).astype(np.float32)
 
         all_scores = items @ user_vec
-        all_scores[rows] = -np.inf
+        all_scores[idx] = -np.inf
         pool = min(max(k * 6, 200), 600)
         cand = np.argpartition(-all_scores, min(pool, len(all_scores) - 1))[:pool]
-        cand = cand[np.argsort(-all_scores[cand])]
+        cand = cand[np.argsort(-all_scores[cand])]  # 0-based indices
 
         seq = np.zeros((1, self.seq_len), dtype=np.int64)
-        seq[0, -len(rows):] = rows + 1  # SASRec uses 1-based compact item ids
+        seq[0, -len(rows):] = rows  # 1-based item ids for SASRec
         cand_t = self.torch.from_numpy((cand + 1).astype(np.int64)[None, :])
         with self.torch.inference_mode():
             sas = self.sas("score", self.torch.from_numpy(seq), candidates=cand_t).numpy()
@@ -113,10 +114,16 @@ class ListwiseService:
 
         sbert = None
         if self.sbert_emb is not None:
-            sb = np.asarray(self.sbert_emb, dtype=np.float32)
-            if rows.max() < len(sb) and cand.max() < len(sb):
-                u_sb = sb[rows].mean(axis=0)
-                sbert = np.asarray(sb[cand] @ u_sb, dtype=np.float32)[None, :]
+            sb = self.sbert_emb
+            # rows are 1-based ids; cand are 0-based indices. embedding is 0-based (930677 rows).
+            idx_rows = rows - 1 if len(sb) == self.num_items else rows
+            idx_cand = cand if len(sb) == self.num_items else cand + 1
+            if idx_rows.max() < len(sb) and idx_cand.max() < len(sb) and idx_rows.min() >= 0:
+                u_sb = np.asarray(sb[idx_rows], dtype=np.float32).mean(axis=0)
+                n = np.linalg.norm(u_sb)
+                if n > 1e-6:
+                    u_sb = u_sb / n
+                sbert = np.asarray(np.asarray(sb[idx_cand], dtype=np.float32) @ u_sb, dtype=np.float32)[None, :]
 
         try:
             rerank = score_candidates(self.mlp, sas.astype(np.float32), als,
