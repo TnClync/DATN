@@ -8,7 +8,7 @@ Nguồn: https://github.com/TnClync/DATN (`git lfs pull`).
 |---|---|
 | `Kaggle/outputs/sasrec_clean_test_scores_fp16.npy` | Điểm SASRec precompute cho `/demo/clean` (ma trận 1+100). |
 | `Kaggle/outputs/als_clean_test_scores_fp16.npy` | Điểm ALS precompute cho `/demo/clean` (ma trận 1+100). |
-| `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy` | Điểm SBERT precompute cho `/demo/clean` nhánh 3 (1+100). |
+| `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy` | Điểm SBERT precompute cho `/demo/clean` nhánh 3 (1+100). **Dùng bản clean từ** https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval (script `scripts/download_demo_data.py` sẽ tải). |
 | `Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt` | Trọng số model chốt 3 nhánh (ALS+SASRec+SBERT, 14 feat) cho offline demo. |
 | `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz` | Dữ liệu đã prep (split/ánh xạ/candidate matrix) dùng cho demo và đánh giá. |
 | `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy` | ALS item factors để `/recommend` realtime tính điểm ALS. |
@@ -33,6 +33,7 @@ Danh sách đầy đủ: https://huggingface.co/datasets/Clync/datn-deep-hybrid-
 | `New Data/` (~15 GB, đã xử lý) | Dữ liệu đã lọc/chuẩn bị dùng cho train/eval (5-core, split, metadata). | https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data |
 | `minhteonguyn/data-prep` (Kaggle, 0,55 GB) | Ánh xạ `item_idx` 1..930.677 và split chuẩn dùng trong thí nghiệm. | https://www.kaggle.com/datasets/minhteonguyn/data-prep |
 | `nguynteo/mateea` (Kaggle) | Metadata sản phẩm (`combined_cb_prep/meta_text.parquet`) phục vụ nhánh SBERT/content. | https://www.kaggle.com/datasets/nguynteo/mateea |
+| `minhteonguyn/sbertclean-eval` (Kaggle) | SBERT clean eval output (embedding/score 930,677 item) để tái lập/đối chiếu nhánh SBERT. | https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval |
 
 ```bash
 kaggle datasets download -d minhteonguyn/data-prep -p "New Data" --unzip

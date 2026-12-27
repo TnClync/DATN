@@ -46,9 +46,11 @@ Tai du lieu / artifact lon
    - sbert_item_embeddings_f16.npy (682 MB): https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy
      -> dat vao artifacts/sbert/sbert_item_embeddings_f16.npy
 
-3. Du lieu goc:
+3. Du lieu goc / tham khao:
    - Amazon Review Data 2018: https://nijianmo.github.io/amazon/index.html (Books, Electronics, 5-core)
    - New Data da xu ly (~15 GB): https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data
+   - SBERT clean eval (Kaggle): https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval
+   - Danh sach day du: submission/03_Data/DATA_LINKS.md
 
 Huong dan chay demo
 -------------------
@@ -62,7 +64,11 @@ Buoc 2: Cai moi truong
    . .venv/bin/activate
    pip install -r requirements.txt
 
-Buoc 3: Tai metadata (muc 2 o tren) vao dung duong dan.
+Buoc 3: Tai metadata/embedding/score clean
+   python scripts/download_demo_data.py
+   (Neu khong co Kaggle API: tai sbert_clean_test_scores_fp16.npy tu
+   https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval
+   va chep vao Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy)
 
 Buoc 4: Chay
    uvicorn app.src.api.main:app --host 0.0.0.0 --port 8000

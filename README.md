@@ -47,24 +47,15 @@ Nguồn: [HF dataset · Clync/datn-deep-hybrid-recommender-data](https://hugging
 
 Thiếu `item_metadata.db` thì API vẫn chạy nhưng không có ảnh/tên thật. Thiếu SBERT embedding (hoặc sai ánh xạ/shape) thì `/recommend` tự fallback 2 nhánh.
 
-Cách 1 (tự động, cần `huggingface_hub`):
+Cách 1 (khuyến nghị, tự động):
 
 ```bash
-python - <<'PY'
-from huggingface_hub import hf_hub_download
-import os, shutil
-repo = "Clync/datn-deep-hybrid-recommender-data"
-for src, dst in [
-    ("artifacts/item_metadata.db", "app/artifacts_combined/item_metadata.db"),
-    ("artifacts/user_history.db", "app/artifacts_combined/user_history.db"),      # tuỳ chọn
-    ("artifacts/sbert/sbert_item_embeddings_f16.npy", "artifacts/sbert/sbert_item_embeddings_f16.npy"),  # realtime 3 nhánh
-]:
-    os.makedirs(os.path.dirname(dst), exist_ok=True)
-    p = hf_hub_download(repo_id=repo, filename=src, repo_type="dataset")
-    shutil.copy(p, dst)
-    print("ok", dst)
-PY
+python scripts/download_demo_data.py
 ```
+
+Script tải đúng 3 file HF vào đúng đường dẫn (bỏ qua file đã có) và tải `sbert_clean_test_scores_fp16.npy` (bản clean) từ Kaggle `minhteonguyn/sbertclean-eval` để thay file score cũ.
+
+> Lưu ý: nếu không có Kaggle API (`~/.kaggle/kaggle.json`), tải thủ công file `sbert_clean_test_scores_fp16.npy` từ https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval và chép vào `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy`.
 
 Cách 2 (không cần Python): bấm link tải trực tiếp ở bảng trên, rồi chép vào đúng đường dẫn.
 
@@ -79,6 +70,7 @@ Không cần cho demo. Nguồn gốc: **Amazon Review Data (2018)**, Ni et al. �
 |---|---|---|
 | [minhteonguyn/data-prep](https://www.kaggle.com/datasets/minhteonguyn/data-prep) | 0,55 GB | ánh xạ `item_idx` 1..930.677, split chuẩn |
 | [nguynteo/mateea](https://www.kaggle.com/datasets/nguynteo/mateea) | — | metadata sản phẩm `combined_cb_prep/meta_text.parquet` |
+| [minhteonguyn/sbertclean-eval](https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval) | — | SBERT clean eval output (embedding/score 930,677 item) |
 
 Tải bằng CLI (cần `KAGGLE_API_TOKEN` hoặc `~/.kaggle/kaggle.json`; đã có `kaggle` trong `requirements.txt`):
 

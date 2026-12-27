@@ -63,27 +63,15 @@ submission/           # gói nộp
 | `artifacts/sbert/sbert_item_embeddings_f16.npy` (682 MB) | Nhánh SBERT realtime | [HF](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/resolve/main/artifacts/sbert/sbert_item_embeddings_f16.npy) |
 | `New Data/` (~15 GB) | Dữ liệu đã xử lý để train | [HF](https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data/tree/main/New%20Data) |
 
-Nguồn dữ liệu gốc: https://nijianmo.github.io/amazon/index.html. Kaggle tham khảo: [minhteonguyn/data-prep](https://www.kaggle.com/datasets/minhteonguyn/data-prep), [nguynteo/mateea](https://www.kaggle.com/datasets/nguynteo/mateea).
+Nguồn dữ liệu gốc: https://nijianmo.github.io/amazon/index.html. Kaggle tham khảo: [minhteonguyn/data-prep](https://www.kaggle.com/datasets/minhteonguyn/data-prep), [nguynteo/mateea](https://www.kaggle.com/datasets/nguynteo/mateea), [minhteonguyn/sbertclean-eval](https://www.kaggle.com/datasets/minhteonguyn/sbertclean-eval).
 
-Tải nhanh metadata/SBERT:
+Tải nhanh (khuyến nghị):
 
 ```bash
-pip install huggingface_hub
-python - <<'PY'
-from huggingface_hub import hf_hub_download
-import os, shutil
-repo = "Clync/datn-deep-hybrid-recommender-data"
-for src, dst in [
-    ("artifacts/item_metadata.db", "app/artifacts_combined/item_metadata.db"),
-    ("artifacts/user_history.db", "app/artifacts_combined/user_history.db"),
-    ("artifacts/sbert/sbert_item_embeddings_f16.npy", "artifacts/sbert/sbert_item_embeddings_f16.npy"),
-]:
-    os.makedirs(os.path.dirname(dst), exist_ok=True)
-    p = hf_hub_download(repo_id=repo, filename=src, repo_type="dataset")
-    shutil.copy(p, dst)
-    print("ok", dst)
-PY
+python scripts/download_demo_data.py
 ```
+
+Script tải đúng 3 file HF vào đúng đường dẫn và tải `sbert_clean_test_scores_fp16.npy` (clean) từ Kaggle `minhteonguyn/sbertclean-eval` (cần Kaggle API). Nếu không có Kaggle API, tải thủ công file đó và chép vào `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy`.
 
 ## 7. Chạy demo
 
