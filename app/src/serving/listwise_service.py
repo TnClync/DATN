@@ -68,13 +68,16 @@ class ListwiseService:
         self.sbert_emb = None
         for p in SBERT_EMB:
             if p.exists():
-                self.sbert_emb = np.load(p, mmap_mode="r")
-                break
+                emb = np.load(p, mmap_mode="r")
+                # accept only embeddings aligned to this item index space
+                if len(emb) in (self.num_items, self.num_items + 1) and emb.shape[1] in (384, 768):
+                    self.sbert_emb = emb
+                    break
         use_3b = self.sbert_emb is not None and MODEL_3B.exists()
         model_path = MODEL_3B if use_3b else MODEL_2B
         self.mlp = load_listwise_reranker(model_path)
         self.model_name = "listwise_mlp_3b_sbert" if use_3b else "listwise_mlp_10ep"
-        branch = "3-branch ALS+SASRec+SBERT" if use_3b else "2-branch ALS+SASRec (SBERT embedding not found)"
+        branch = "3-branch ALS+SASRec+SBERT" if use_3b else "2-branch ALS+SASRec (SBERT embedding missing/misaligned)"
         self.status = f"{self.model_name} loaded ({branch})"
 
     def mostpop(self, k: int, exclude: set[int]) -> list[int]:

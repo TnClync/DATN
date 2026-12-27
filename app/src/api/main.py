@@ -864,6 +864,7 @@ _DEMO_DATA = {
     "als_scores": "Kaggle/outputs/als_clean_test_scores_fp16.npy",
     "sbert_scores": "Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy",
     "prepped_npz": "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz",
+    "cands": "Kaggle/outputs/sasrec_clean_test_cands_i32.npy",
     "products": "model_demo/demo_products.json",
     "model_2b": "model_demo/listwise_mlp_10ep.pt",
     "model_3b": "Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt",
@@ -903,6 +904,8 @@ def _load_clean_demo(use_3b: bool = True):
         tr_off, va_off = z["tr_off"], z["va_off"]
         _CLEAN["hist"] = _np.array([int(tr_off[u + 1] - tr_off[u]) + int(va_off[u + 1] - va_off[u]) for u in users], dtype=_np.int32)
         _CLEAN["users"] = users
+    cands_p = root / _DEMO_DATA["cands"]
+    _CLEAN["cands"] = _np.load(cands_p, mmap_mode="r") if cands_p.exists() else None
     prod_p = root / _DEMO_DATA["products"]
     _CLEAN["products"] = json.loads(prod_p.read_text()) if prod_p.exists() else []
     _CLEAN["loaded"] = True
@@ -929,18 +932,26 @@ def clean_demo(n: int = 10, offset: int = 0, model: str = "3b"):
     model_name = d.get("model_name") or ("listwise_mlp_3b_sbert" if use_3b else "listwise_mlp_10ep")
     rows = []
     hits = {"ALS": 0, "SASRec": 0, model_name: 0}
+    cands = d.get("cands")
     for i in range(n):
         r_sas = int((sas[i, 1:] > sas[i, 0]).sum())
         r_als = int((als[i, 1:] > als[i, 0]).sum())
         r_demo = int((rerank[i, 1:] > rerank[i, 0]).sum())
         top_demo = _np.argsort(-rerank[i])[:10].tolist()  # candidate ids (0=ground truth)
         prods = d.get("products") or []
+        row_cands = cands[offset + i] if cands is not None else None
         top_products = []
         for cid in top_demo:
-            pmeta = prods[cid] if cid < len(prods) else {"candidate": cid, "name": f"Sản phẩm #{cid}", "category": "Product", "brand": "", "price": "", "image": ""}
-            top_products.append({**pmeta, "rank": len(top_products) + 1, "is_ground_truth": cid == 0})
+            item_idx = int(row_cands[cid]) if row_cands is not None and cid < len(row_cands) else None
+            if item_idx is not None:
+                meta = get_item_metadata(item_idx)
+            else:
+                meta = prods[cid] if cid < len(prods) else {"candidate": cid, "name": f"Sản phẩm #{cid}", "category": "Product", "brand": "", "price": "", "image": ""}
+            top_products.append({**meta, "candidate": cid, "item_idx": item_idx, "rank": len(top_products) + 1, "is_ground_truth": cid == 0})
+        gt_item_idx = int(row_cands[0]) if row_cands is not None else None
         rows.append({
             "row": offset + i,
+            "gt_item_idx": gt_item_idx,
             "gt_rank_sasrec": r_sas,
             "gt_rank_als": r_als,
             "gt_rank_demo_model": r_demo,

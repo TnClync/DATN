@@ -11,58 +11,31 @@ cd DATN
 
 ### 2.1. Artifact model (bắt buộc, ~16 GB, đặt đúng đường dẫn)
 
-Tải từ Hugging Face dataset: https://huggingface.co/datasets/Clync/datn-deep-hybrid-recommender-data
+Các file `.npy/.npz/.pt` lớn nằm trong **Git LFS** của repo: https://github.com/TnClync/DATN (không có trên Hugging Face).
+
+Cách tải đúng (cần Git + Git LFS):
+
+```bash
+git lfs install
+git clone https://github.com/TnClync/DATN.git
+cd DATN
+git lfs pull
+```
 
 Các file cần có:
 
-| File | Đặt tại |
-|---|---|
-| `sasrec_clean_test_scores_fp16.npy` | `Kaggle/outputs/sasrec_clean_test_scores_fp16.npy` |
-| `als_clean_test_scores_fp16.npy` | `Kaggle/outputs/als_clean_test_scores_fp16.npy` |
-| `sbert_test_scores_fp16.npy` | `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy` |
-| `listwise_mlp_3b_sbert.pt` | `Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt` |
-| `prepped_Books_Electronics_m0.npz` | `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz` |
-| `als_item_factors_aligned.npy` | `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy` |
-| `best_sasrec_Books_Electronics_1plus100_full.pt` | `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt` |
-| `listwise_mlp_10ep.pt` | `model_demo/listwise_mlp_10ep.pt` |
+| File | Đặt tại | Mục đích |
+|---|---|---|
+| `sasrec_clean_test_scores_fp16.npy` | `Kaggle/outputs/sasrec_clean_test_scores_fp16.npy` | Điểm SASRec precompute (demo offline) |
+| `als_clean_test_scores_fp16.npy` | `Kaggle/outputs/als_clean_test_scores_fp16.npy` | Điểm ALS precompute (demo offline) |
+| `sbert_test_scores_fp16.npy` | `Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy` | Điểm SBERT precompute (demo offline 3 nhánh) |
+| `listwise_mlp_3b_sbert.pt` | `Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt` | Trọng số model chốt 3 nhánh |
+| `prepped_Books_Electronics_m0.npz` | `Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz` | Dữ liệu prep/split/candidate |
+| `als_item_factors_aligned.npy` | `Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy` | ALS factors cho realtime |
+| `best_sasrec_Books_Electronics_1plus100_full.pt` | `Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt` | Checkpoint SASRec cho realtime |
+| `listwise_mlp_10ep.pt` | `model_demo/listwise_mlp_10ep.pt` | Reranker 2 nhánh fallback |
 
-Cách tải nhanh bằng Python (không cần git):
-
-```bash
-pip install huggingface_hub
-python - <<'PY'
-from huggingface_hub import hf_hub_download
-import os, shutil
-repo = "Clync/datn-deep-hybrid-recommender-data"
-files = {
-    "Kaggle/outputs/sasrec_clean_test_scores_fp16.npy": "Kaggle/outputs/sasrec_clean_test_scores_fp16.npy",
-    "Kaggle/outputs/als_clean_test_scores_fp16.npy": "Kaggle/outputs/als_clean_test_scores_fp16.npy",
-    "Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy": "Kaggle/models/fusion_sbert_rerank/sbert_test_scores_fp16.npy",
-    "Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt": "Kaggle/outputs/sbert_fusion_suite/listwise_mlp_3b_sbert.pt",
-    "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz": "Kaggle/cache_prepped/prepped_Books_Electronics_m0.npz",
-    "Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy": "Kaggle/models/als_implicit_cpu/als_item_factors_aligned.npy",
-    "Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt": "Kaggle/outputs/best_sasrec_Books_Electronics_1plus100_full.pt",
-    "model_demo/listwise_mlp_10ep.pt": "model_demo/listwise_mlp_10ep.pt",
-}
-for src, dst in files.items():
-    os.makedirs(os.path.dirname(dst), exist_ok=True)
-    p = hf_hub_download(repo_id=repo, filename=src, repo_type="dataset")
-    shutil.copy(p, dst)
-    print("ok", dst)
-
-# metadata + SBERT embedding (cho ảnh/tên thật và realtime 3 nhánh)
-extra = {
-    "artifacts/item_metadata.db": "app/artifacts_combined/item_metadata.db",
-    "artifacts/user_history.db": "app/artifacts_combined/user_history.db",  # tuỳ chọn
-    "artifacts/sbert/sbert_item_embeddings_f16.npy": "artifacts/sbert/sbert_item_embeddings_f16.npy",
-}
-for src, dst in extra.items():
-    os.makedirs(os.path.dirname(dst), exist_ok=True)
-    p = hf_hub_download(repo_id=repo, filename=src, repo_type="dataset")
-    shutil.copy(p, dst)
-    print("ok", dst)
-PY
-```
+> Nếu chỉ có zip source (không clone git): vẫn cần lấy các file LFS trên từ repo GitHub bằng `git lfs pull` (trình duyệt web không tải được nội dung LFS pointer).
 
 ### 2.2. Metadata + SBERT embedding (từ Hugging Face)
 
