@@ -92,8 +92,10 @@ Yêu cầu: Python 3.10+, Git + Git LFS. (Frontend đã build sẵn `app/fronten
 ```bash
 git lfs install && git clone https://github.com/TnClync/DATN.git && cd DATN && git lfs pull
 python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
-cd app && uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+uvicorn app.src.api.main:app --host 0.0.0.0 --port 8000
 ```
+
+(hoặc `cd app && uvicorn src.api.main:app --host 0.0.0.0 --port 8000`)
 
 - Web UI: http://localhost:8000
 - Offline (model chốt): http://localhost:8000/demo/clean?n=10&offset=0&model=3b

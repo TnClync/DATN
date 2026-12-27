@@ -94,9 +94,10 @@ Chi tiết cấu hình/số liệu: `model_demo/model_config.json`, `model_demo/
 ## 3) Chạy demo
 
 ```bash
-cd app
-uv run uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+uv run uvicorn app.src.api.main:app --host 0.0.0.0 --port 8000
 ```
+
+(hoặc `cd app && uv run uvicorn src.api.main:app --host 0.0.0.0 --port 8000`)
 
 - Web UI: http://localhost:8000 · Swagger: http://localhost:8000/docs · Health: http://localhost:8000/health
 - Model chốt (offline): http://localhost:8000/demo/clean?n=10&offset=0&model=3b (`model=2b` để xem lại 2 nhánh)
