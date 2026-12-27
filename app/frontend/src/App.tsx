@@ -113,7 +113,7 @@ export default function App() {
     setLoading(true);
     try {
       const history = histOverride ?? parseHistory(historyText);
-      const data = await fetchRecommendations({ customer_id: customer, model: 'listwise_mlp_10ep', k: 10, alpha: 0.65, history });
+      const data = await fetchRecommendations({ customer_id: customer, model: 'best', k: 10, alpha: 0.65, history });
       setItems(data.items_meta || []);
       setStoreMsg(data.message || '');
     } catch { setItems([]); setStoreMsg('Không tải được gợi ý'); }
@@ -234,7 +234,7 @@ export default function App() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h1 className="text-xl font-black">Gợi ý cho bạn</h1>
-                <p className="mt-1 text-xs text-slate-500">Realtime demo: <b className="text-indigo-600">listwise_mlp_10ep</b> (2 nhánh ALS+SASRec) · nhập lịch sử hoặc click sản phẩm để gợi ý lại. (Model chốt offline: listwise_mlp_3b_sbert.)</p>
+                <p className="mt-1 text-xs text-slate-500">Realtime demo: <b className="text-indigo-600">best</b> (tự dùng 3 nhánh ALS+SASRec+SBERT khi có embedding; thiếu thì fallback 2 nhánh) · nhập lịch sử hoặc click sản phẩm để gợi ý lại.</p>
               </div>
               <button onClick={() => loadRecs()} className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600"><RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Gợi ý từ lịch sử</button>
             </div>
