@@ -107,7 +107,17 @@ export default function App() {
     }).catch(() => {});
   }, []);
 
-  const parseHistory = (text: string) => Array.from(new Set(text.split(/[\s,]+/).map(s => Number(s.trim())).filter(n => Number.isInteger(n) && n >= 0)));
+  const parseHistory = (text: string) =>
+    Array.from(
+      new Set(
+        text
+          .split(/[\s,]+/)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .map(s => Number(s))
+          .filter(n => Number.isInteger(n) && n >= 0)
+      )
+    );
 
   const loadRecs = async (histOverride?: number[], customer = cid) => {
     setLoading(true);

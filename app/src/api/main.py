@@ -167,7 +167,10 @@ def get_item_metadata(item_idx: int) -> dict[str, Any]:
         row = conn.execute("SELECT * FROM items WHERE item_idx = ?", (orig_idx,)).fetchone()
         conn.close()
         if row:
-            meta = {k: ("" if row[k] is None else row[k]) for k in row.keys()}
+            meta = {
+                k: ("" if row[k] is None else (html.unescape(row[k]) if isinstance(row[k], str) and k in ("title", "category", "brand", "description") else row[k]))
+                for k in row.keys()
+            }
             meta["item_idx"] = int(item_idx)
             meta["orig_item_idx"] = int(orig_idx)
             if not meta.get("title"):
@@ -495,16 +498,19 @@ def recommend(req: RecommendRequest):
     # Best model: score the submitted interaction history with the listwise reranker.
     # Prefers 3-branch (+SBERT) when SBERT embeddings exist; else 2-branch. Empty history => mostpop.
     if req.model in ("listwise_mlp_10ep", "listwise_mlp_3b_sbert", "best"):
+        t0 = time.perf_counter()
+        svc = get_listwise_service()
         if req.history is not None:
-            history = list(dict.fromkeys(int(i) for i in req.history))
+            history = list(dict.fromkeys(int(i) for i in req.history if 0 <= int(i) < svc.num_items))
             history_source = "request"
         elif req.token is not None:
-            history = list(dict.fromkeys(_demo_history(uidx) + get_user_history(uidx)))
+            history = list(dict.fromkeys(
+                int(i) for i in (_demo_history(uidx) + get_user_history(uidx))
+                if 0 <= int(i) < svc.num_items
+            ))
             history_source = "demo_login"
         else:
             history, history_source = [], "none"
-        t0 = time.perf_counter()
-        svc = get_listwise_service()
         try:
             raw_items, rank_source = svc.recommend(
                 history, req.k, min_interactions=min_interactions
