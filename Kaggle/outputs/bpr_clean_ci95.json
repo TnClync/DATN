@@ -1,0 +1,25 @@
+{
+  "model": "BPR-MF",
+  "source_scores": "Kaggle/outputs/bpr_clean_test_scores_fp16.npy",
+  "n": 2428022,
+  "bootstrap_resamples": 2000,
+  "seed": 2026,
+  "tie_handling": "midpoint_fp16_matching_fp32_report",
+  "hit@10": 0.7444145679473877,
+  "hit@10_ci95": [
+    0.7438552558422089,
+    0.7449700206518173
+  ],
+  "ndcg@10": 0.5403206944465637,
+  "ndcg@10_ci95": [
+    0.5398152276873589,
+    0.5408247843384743
+  ],
+  "strict_gt_tie_rule": {
+    "ndcg@10": 0.5404767990112305,
+    "ndcg@10_ci95": [
+      0.5399724379181862,
+      0.5409825578331947
+    ]
+  }
+}
